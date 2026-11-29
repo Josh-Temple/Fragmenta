@@ -1,3 +1,10 @@
+import { retiredCompositionRedirects } from './composition-redirects.mjs';
+
+function resolveCompositionId(rawId) {
+  const normalized = rawId.replace(/^c-(\d{3})$/i, 'C-$1');
+  return retiredCompositionRedirects[normalized] || normalized;
+}
+
 export function canonicalLocation(input) {
   const u = new URL(input),
     legacy = u.hash.startsWith('#/'),
@@ -7,14 +14,14 @@ export function canonicalLocation(input) {
   const q = new URLSearchParams(route.search);
   if (path === '/composition') {
     const rawId = q.get('id'),
-      id = rawId ? rawId.replace(/^c-(\d{3})$/i, 'C-$1') : null,
+      id = rawId ? resolveCompositionId(rawId) : null,
       atlas = q.get('view') === 'atlas';
     if (id && !atlas) path += '/' + encodeURIComponent(id);
     q.delete('id');
     q.delete('view');
   }
-  const compMatch = /^\/composition\/c-(\d{3})$/.exec(path);
-  if (compMatch) path = '/composition/C-' + compMatch[1];
+  const compMatch = /^\/composition\/([cC]-\d{3})$/.exec(path);
+  if (compMatch) path = '/composition/' + resolveCompositionId(compMatch[1]);
   if (path === '/styles' && q.has('style')) {
     const id = q.get('style');
     q.delete('style');

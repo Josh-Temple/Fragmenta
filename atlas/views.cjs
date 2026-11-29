@@ -38,53 +38,11 @@ function header(path) {
     '</button></div></header>'
   );
 }
-const primaryPurposeIds = ['placement', 'gaze', 'depth', 'text-space', 'grouping'];
 const footer =
   '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/">展示室</a><a href="/composition">構図</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form></dialog>';
-const coordinates = [
-  ['solitude', 19, 24],
-  ['calm', 24, 70],
-  ['grouping', 52, 78],
-  ['depth', 68, 26],
-  ['sequence', 80, 62],
-];
-function compass() {
-  const primaryPurposes = primaryPurposeIds
-    .map((id) => compositionPurposes.find((p) => p.id === id))
-    .filter(Boolean);
-  const restPurposes = compositionPurposes.filter((p) => !primaryPurposeIds.includes(p.id));
-  return (
-    '<aside class="compass" aria-labelledby="compass-heading"><div class="compass-head"><h2 id="compass-heading">意図から探す</h2><span>2軸の印象マップ</span></div><div class="map"><span class="axis top">広がり</span><span class="axis bottom">まとまり</span><span class="axis left">静</span><span class="axis right">動</span>' +
-    coordinates
-      .map(([id, x, y]) => {
-        const p = compositionPurposes.find((v) => v.id === id);
-        return (
-          '<a style="left:' +
-          x +
-          '%;top:' +
-          y +
-          '%" href="/composition?purpose=' +
-          id +
-          '" aria-label="' +
-          e(p.titleJa) +
-          'の構図を探す"><i></i><b>' +
-          e(p.titleJa) +
-          '</b></a>'
-        );
-      })
-      .join('') +
-    '</div><div class="purpose-compact"><p class="purpose-caption">主要な目的</p><div class="purpose-primary">' +
-    primaryPurposes.map((p) => link('/composition?purpose=' + p.id, p.titleJa)).join('') +
-    '</div><details class="purpose-more"><summary>すべての目的を選ぶ（他' +
-    restPurposes.length +
-    '種）</summary><div class="purpose-list">' +
-    restPurposes.map((p) => link('/composition?purpose=' + p.id, p.titleJa)).join('') +
-    '</div></details></div></aside>'
-  );
-}
 function home() {
   const groups = [
-    ['composition', '120件 · 比較模式図240点', 'draft'],
+    ['composition', '36件 · 比較模式図72点 ＋ 作例36点', 'draft'],
     ['styles', '24系統 · 比較と配合', 'live'],
     ['browse', '18実演 · 動作とコード', 'live'],
   ];
@@ -178,7 +136,7 @@ function listing(section, page = 1) {
       ['/upcoming', 'UIパターンの企画（12件）'],
     ],
     tools: [['/tools/upcoming', 'ツールの企画一覧（10件）']],
-    knowledge: [['/composition', '構図の比較図鑑（120件）']],
+    knowledge: [['/composition', '構図の比較図鑑（36件）']],
   };
   const catStrip =
     visual && categories.length
@@ -303,4 +261,4 @@ function listing(section, page = 1) {
     '</div>'
   );
 }
-module.exports = { header, footer, home, listing, compass };
+module.exports = { header, footer, home, listing };

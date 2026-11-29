@@ -58,16 +58,6 @@ const art = require('./art.cjs');
 const { guidesToPath } = require('../scripts/composition/render.cjs');
 const { styleGuide } = require('./style-art.cjs');
 const { guides: patternGuides } = require('./pattern-art.cjs');
-const english = {
-  'C-001': 'Rule of thirds',
-  'C-002': 'central composition centered',
-  'C-003': 'symmetry symmetrical',
-  'C-004': 'asymmetry asymmetrical',
-  'C-005': 'diagonal',
-  'C-006': 'triangle',
-  'C-007': 'radial',
-  'C-008': 'S curve',
-};
 for (const g of compositionGuides) {
   const choices = getCompositionChoices(g.id),
     discovery = getCompositionDiscovery(g);
@@ -82,7 +72,9 @@ for (const g of compositionGuides) {
     purposes: choices.map((c) => c.purposeId),
     guide: guidePath || undefined,
     keywords: [
-      english[g.id],
+      g.titleEn,
+      ...(g.aliases || []),
+      ...(g.mergedIds || []),
       labels[g.categoryId],
       ...choices.map((c) => c.titleJa),
       g.whyItWorks,

@@ -41,7 +41,7 @@ fs.writeFileSync(path.join(root, 'public', 'llms.txt'), [
   '- [Markdown catalog](/knowledge/ideas.md): generated from the same canonical JSON, including draft and source status.',
   '- [Browse the catalog](/#/knowledge): search and follow related proposals.',
   '- Individual page: /#/knowledge/<stable-id>. Automated collection or use by any AI service is not guaranteed.',
-  '- [Composition draft guides](/knowledge/composition-guides.json): 120 draft composition guides, 240 diagrams, '+discovery.purposes.length+' purpose-based filters, reasons, cautions, alternatives and source scope.',
+  '- [Composition draft guides](/knowledge/composition-guides.json): '+composition.guides.length+' curated draft composition guides ('+composition.categories.length+' categories), '+(composition.guides.length*2)+' comparison diagrams, '+composition.guides.length+' woodblock examples, '+discovery.purposes.length+' purpose-based filters, reasons, cautions, alternatives and source scope.',
   '- [Browse composition guides](/#/composition): independent draft collection.',
   '- [Design style selection guide](/knowledge/style-guides.json): reasons to choose or avoid 24 styles, alternatives, and checks.',
   '- [UI pattern selection guide](/knowledge/pattern-guides.json): conditions, checks, alternatives and reuse status for 18 examples.',

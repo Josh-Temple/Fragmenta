@@ -122,12 +122,12 @@ export async function verifyAtlas({
   await click('[data-copy]');
   await wait('document.querySelector(".copy-text").open', 'copy fallback');
   const covered = new Set();
-  for (let p = 1; p <= 5; p++) {
+  for (let p = 1; p <= 2; p++) {
     await go(p === 1 ? '/composition' : '/composition/page/' + p);
     for (const id of await js('[...document.querySelectorAll(".specimen")].map(x=>x.id)'))
       covered.add(id);
   }
-  assert.equal(covered.size, 120);
+  assert.equal(covered.size, 36);
   for (const { id } of filters.purposes) {
     await go('/composition?purpose=' + id);
     await wait('!!document.querySelector("#active-filters a")', 'purpose ' + id);
@@ -149,27 +149,17 @@ export async function verifyAtlas({
   await go('/search?q=' + encodeURIComponent('文字の余白'));
   await wait('!!document.querySelector("#active-filters a")', 'purpose search');
   assert(await js('document.querySelector(".ledger a").href.includes("purpose=text-space")'));
-  await go('/composition/C-110');
-  assert.deepEqual(
-    await js('[...document.querySelectorAll("figcaption strong")].map(x=>x.textContent)'),
-    ['画風A', '画風B'],
-  );
-  await go('/composition/C-119');
-  for (const mode of ['quarter', 'tiny', 'silhouette', 'outline', 'grayscale']) {
-    await poll(async () => {
-      await js(
-        '(()=>{const el=document.querySelector("[data-inspection-select]");el.value=' +
-          JSON.stringify(mode) +
-          ';el.dispatchEvent(new Event("change",{bubbles:true}));})()',
-      );
-      return js(
-        'document.querySelector("[data-inspection-transform]").dataset.inspectionTransform===' +
-          JSON.stringify(mode),
-      );
-    }, 'C-119 ' + mode);
+  await go('/composition/C-061');
+  assert(await js('!!document.querySelector(".woodblock-stage img") && document.querySelectorAll(".pair figure svg").length===2'));
+  await click('[data-compare-mode="slider"]');
+  assert.equal(await js('document.querySelector(".pair").dataset.mode'), 'slider');
+  for (const mode of ['gray', 'silhouette', 'quarter', 'normal']) {
+    await click('[data-inspect-mode="' + mode + '"]');
+    assert.equal(await js('document.querySelector(' + JSON.stringify('[data-inspect-mode="' + mode + '"]') + ').getAttribute("aria-pressed")'), 'true');
   }
+  await go('/#/composition?id=C-106', '/composition/C-001');
   console.log(
-    'PASS Stage 2: 120 catalogue links, 15 purposes, C-001 clipboard, C-110 labels, C-119 five transformations, keyboard search and focus.',
+    'PASS Stage 2: 36 curated catalogue links, 15 purposes, C-001 clipboard, C-061 woodblock/compare/inspect modes, retired ID redirect, keyboard search and focus.',
   );
   await go('/styles?style=swiss', '/styles/swiss');
   await click('.compare-settings summary');
