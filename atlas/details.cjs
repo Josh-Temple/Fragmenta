@@ -12,6 +12,7 @@ const {
   getReview,
   compositionBrief,
 } = require('./catalog.cjs');
+const { woodblockExamples } = require('./art.cjs');
 const Diagram = load('components/CompositionDiagram').default;
 const h = React.createElement;
 const pageComponents = {
@@ -127,6 +128,21 @@ function composition(item) {
     compIdx = compList.indexOf(item);
   const a = g.id === 'C-110' ? '画風A' : g.id === 'C-119' ? '元図' : '配置例',
     b = g.id === 'C-110' ? '画風B' : g.id === 'C-119' ? '検査表示' : '対照例';
+  const wb = woodblockExamples[g.id];
+  const woodblockStage = wb
+    ? '<div class="woodblock-stage" data-woodblock="' +
+      e(g.id) +
+      '"><div class="woodblock-head"><span class="woodblock-kicker"><i class="wb-dot" aria-hidden="true"></i>実戦作例（版画調）＋ <span lang="en">X-RAY</span> 構造線</span><button class="action xray-btn" type="button" data-wb-xray aria-pressed="false"><span lang="en">X-RAY</span> 強調</button></div><div class="woodblock-frame"><div class="woodblock-scaler"><img src="' +
+      e(wb.src) +
+      '" alt="' +
+      e(g.titleJa) +
+      'の版画調実戦作例" width="960" height="640"><svg class="woodblock-overlay" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="var(--cobalt)">' +
+      wb.overlay +
+      '</g></svg></div></div><p class="woodblock-caption"><strong>作例のポイント</strong>' +
+      e(wb.caption) +
+      '</p></div>'
+    : '';
+  const isSpecial = ['C-093', 'C-119'].includes(g.id);
   const toolbar =
     '<div class="diagram-bar"><span class="diagram-caption">比較模式図（左：' +
     a +
@@ -134,13 +150,31 @@ function composition(item) {
     b +
     '）' +
     (g.changed ? '　<span class="changed-chip">変えた1要素：' + e(g.changed) + '</span>' : '') +
-    '</span><button class="action xray-btn" type="button" data-thirds-toggle aria-pressed="false"><span lang="en">X-RAY</span> 構造補助線を強調</button></div>';
+    '</span><div class="diagram-tools">' +
+    (!isSpecial
+      ? '<div class="seg-group" role="group" aria-label="比較表示モード"><button type="button" data-compare-mode="side" aria-pressed="true">並列</button><button type="button" data-compare-mode="toggle" aria-pressed="false">切替</button><button type="button" data-compare-mode="slider" aria-pressed="false">スライダー</button></div>'
+      : '') +
+    (g.id !== 'C-119'
+      ? '<div class="seg-group" role="group" aria-label="構図検査モード"><button type="button" data-inspect-mode="normal" aria-pressed="true">通常</button><button type="button" data-inspect-mode="gray" aria-pressed="false">白黒</button><button type="button" data-inspect-mode="silhouette" aria-pressed="false">シルエット</button><button type="button" data-inspect-mode="quarter" aria-pressed="false">縮小25%</button></div>'
+      : '') +
+    '<button class="action xray-btn" type="button" data-thirds-toggle aria-pressed="false"><span lang="en">X-RAY</span> 構造補助線を強調</button></div></div>' +
+    (!isSpecial
+      ? '<div class="compare-subbar" data-compare-subbar hidden><div class="seg-group" data-toggle-controls role="group" aria-label="表示する例の切替"><button type="button" data-variant-btn="example" aria-pressed="true">' +
+        a +
+        'を見る</button><button type="button" data-variant-btn="comparison" aria-pressed="false">' +
+        b +
+        'を見る</button></div><label class="slider-control" data-slider-controls hidden><span>' +
+        a +
+        ' ↔ ' +
+        b +
+        '</span><input type="range" min="0" max="100" value="50" data-split-range aria-label="配置例と対照例の比較スライダー"></label></div>'
+      : '');
   const pair =
     '<div class="pair' +
-    (['C-093', 'C-119'].includes(g.id) ? ' stacked' : '') +
+    (isSpecial ? ' stacked' : '') +
     '" data-thirds="' +
     e(g.id) +
-    '">' +
+    '" data-mode="side" data-active-variant="example" style="--split:50%">' +
     [
       [a, 'example', g.example],
       [b, 'comparison', g.contrast],
@@ -240,7 +274,7 @@ function composition(item) {
       },
     ]),
   );
-  const visual = toolbar + pair + summarySheet;
+  const visual = woodblockStage + toolbar + pair + summarySheet;
   return (
     heading(item, true) +
     '<div id="purpose-context"></div>' +

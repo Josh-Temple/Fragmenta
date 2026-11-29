@@ -40,9 +40,7 @@ function header(path) {
 }
 const primaryPurposeIds = ['placement', 'gaze', 'depth', 'text-space', 'grouping'];
 const footer =
-  '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/">展示室</a><a href="/composition">構図</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form><div class="dialog-purposes"><p class="dialog-sub">目的から構図を探す</p><div class="purpose-chips">' +
-  compositionPurposes.map((p) => link('/composition?purpose=' + p.id, p.titleJa)).join('') +
-  '</div></div></dialog>';
+  '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/">展示室</a><a href="/composition">構図</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form></dialog>';
 const coordinates = [
   ['solitude', 19, 24],
   ['calm', 24, 70],
@@ -94,8 +92,7 @@ function home() {
   return (
     '<div class="home-heading"><div class="home-title-group"><p class="eyebrow" lang="en">Design Knowledge Atlas</p><h1>デザインの展示室</h1><p class="home-lead">構図・様式・UI実演を、人間とAIが同じ語彙で選び実装に活かすための視覚知識ベース。</p></div><form class="home-search" action="/search" role="search"><label class="visually-hidden" for="home-q">名称・用途・IDで検索</label><span class="home-search-box">' +
     searchIcon +
-    '<input id="home-q" name="q" type="search" placeholder="名称・用途・IDで探す"><kbd aria-hidden="true">⌘K /</kbd></span><button type="submit">検索</button></form></div><div class="exhibit">' +
-    compass() +
+    '<input id="home-q" name="q" type="search" placeholder="名称・用途・IDで探す"><kbd aria-hidden="true">⌘K /</kbd></span><button type="submit">検索</button></form></div><div class="exhibit exhibit-solo">' +
     '<section class="exhibit-section" aria-label="視覚図鑑を選ぶ"><div class="exhibit-track">' +
     groups
       .map(
@@ -195,7 +192,7 @@ function listing(section, page = 1) {
       : '';
   const statusStatement =
     section === 'composition'
-      ? '<p class="catalog-note">全120件は公開中の編集下書きです。各カードのドット記号は検証ステータスを示します。</p>'
+      ? '<p class="catalog-note">1要素を変えた比較設計図と版画調の実戦作例で、視線の流れと空間の力学を確かめる構図図鑑。</p>'
       : section === 'knowledge'
         ? '<p class="catalog-note">全180件（15分類）の企画台帳インデックスです。企画段階（○）と、公開済み標本と接続する項目（●）を区別して表示します。</p>'
         : section === 'tools'
@@ -285,7 +282,7 @@ function listing(section, page = 1) {
     '><summary>' +
     searchIcon +
     ' <span>' +
-    (section === 'composition' ? '目的・検索' : '検索・絞り込み') +
+    '検索・絞り込み' +
     '</span><b class="filter-badge" id="filter-badge" hidden>0</b></summary>' +
     filters +
     '</details>' +

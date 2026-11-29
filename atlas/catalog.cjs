@@ -72,9 +72,11 @@ for (const g of compositionGuides) {
   const choices = getCompositionChoices(g.id),
     discovery = getCompositionDiscovery(g);
   const sources = g.sourceIds.map((id) => ({ id, ...compositionCatalog.sources[id] }));
-  const guidePath = g.diagram.guides?.example?.length
-    ? guidesToPath(g.diagram.guides.example, 300, 200)
-    : art.guides[g.id];
+  const guidePath = art.covers[g.id]
+    ? art.guides[g.id]
+    : g.diagram.guides?.example?.length
+      ? guidesToPath(g.diagram.guides.example, 300, 200)
+      : art.guides[g.id];
   add('composition', g.id, g.titleJa, g.definition, 'draft', g, {
     category: g.categoryId,
     purposes: choices.map((c) => c.purposeId),
