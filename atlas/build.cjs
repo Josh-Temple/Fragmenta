@@ -14,6 +14,7 @@ const { header, footer, home, listing } = require('./views.cjs');
 const { detail, diagram, island, json } = require('./details.cjs');
 const { poster, covers } = require('./art.cjs');
 const { toSvg } = require('../scripts/composition/render.cjs');
+const { retiredRedirects } = require('../scripts/composition/curated36.cjs');
 const { styleArt } = require('./style-art.cjs');
 const { patternArt } = require('./pattern-art.cjs');
 const origin = 'https://fragmenta-6ke.pages.dev';
@@ -205,6 +206,13 @@ function materialize(template, emit) {
     .filter((i) => i.section === 'composition')
     .map((i) => '/composition/' + i.id.toLowerCase() + ' ' + i.path + ' 301')
     .join('\n');
+  const retiredCompositionRedirects = Object.entries(retiredRedirects)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([oldId, newId]) => [
+      '/composition/' + oldId + ' /composition/' + newId + ' 301',
+      '/composition/' + oldId.toLowerCase() + ' /composition/' + newId + ' 301',
+    ])
+    .join('\n');
   emit(
     '_redirects',
     [
@@ -214,6 +222,7 @@ function materialize(template, emit) {
       '/saved /collections 301',
       '/settings / 301',
       compositionCaseRedirects,
+      retiredCompositionRedirects,
       '',
     ].join('\n'),
   );

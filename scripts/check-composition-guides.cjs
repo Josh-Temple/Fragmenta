@@ -6,23 +6,23 @@ const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const source = JSON.parse(read('data/composition-guides.json'));
 const { build } = require('./composition/build.cjs');
+const { curatedIds } = require('./composition/curated36.cjs');
 function assert(ok, msg) { if (!ok) throw Error('Composition: ' + msg); }
-const expected = Array.from({ length: 120 }, (_, i) => 'C-' + String(i + 1).padStart(3, '0'));
 assert(source.schemaVersion === 2 && source.status === 'draft_unreviewed', 'metadata');
-assert(source.guides.length === 120, 'expected 120 composition entries');
-assert(new Set(source.guides.map(g => g.id)).size === 120, 'duplicate IDs');
-assert(expected.every(id => source.guides.some(g => g.id === id)), 'priority inventory');
-assert(source.categories.length === 10, 'expected 10 categories');
+assert(source.guides.length === 36, 'expected 36 curated composition entries');
+assert(new Set(source.guides.map(g => g.id)).size === 36, 'duplicate IDs');
+assert(curatedIds.every(id => source.guides.some(g => g.id === id)), 'curated inventory');
+assert(source.categories.length === 6, 'expected 6 categories');
 assert(source.kind === 'composition-guides', 'unexpected catalog kind');
 const cats = new Set(source.categories.map(g => g.id));
-assert(cats.size === 10, 'duplicate categories');
+assert(cats.size === 6, 'duplicate categories');
 for (const cat of source.categories)
-  assert(source.guides.filter(g => g.categoryId === cat.id).length === 12, 'expected 12 entries in category: ' + cat.id);
+  assert(source.guides.filter(g => g.categoryId === cat.id).length === 6, 'expected 6 entries in category: ' + cat.id);
 
-// Authored source modules in scripts/composition/entries/*.cjs must stay in sync with the JSON.
+// Authored source modules in scripts/composition/entries/*.cjs + curated36.cjs must stay in sync with the JSON.
 const { text: builtText, authored } = build();
-assert(authored === 120, 'expected 120 authored entry modules, got ' + authored);
-assert(read('data/composition-guides.json') === builtText, 'data/composition-guides.json is out of sync with scripts/composition/entries/*.cjs');
+assert(authored === 36, 'expected 36 curated authored entries, got ' + authored);
+assert(read('data/composition-guides.json') === builtText, 'data/composition-guides.json is out of sync with scripts/composition/build.cjs');
 
 const validColor = (c, allowNone = false) =>
   Number.isInteger(c) && (c >= 0 && c <= 7 || (allowNone && c === -1));
@@ -65,6 +65,8 @@ function checkShape(shape, label) {
 for (const guide of source.guides) {
   assert(cats.has(guide.categoryId), 'unknown category: ' + guide.id);
   assert(typeof guide.titleJa === 'string' && guide.titleJa.length >= 3, 'missing title: ' + guide.id);
+  assert(typeof guide.titleEn === 'string' && guide.titleEn.length >= 3, 'missing English title: ' + guide.id);
+  assert(Array.isArray(guide.aliases) && guide.aliases.length >= 2, 'missing English aliases: ' + guide.id);
   assert([guide.definition, guide.whyItWorks, guide.example, guide.contrast, guide.comparisonPoint, guide.aiInstruction]
     .every(s => typeof s === 'string' && s.length >= 15), 'incomplete editorial guidance: ' + guide.id);
   assert(typeof guide.changed === 'string' && guide.changed.length >= 6, 'missing changed variable: ' + guide.id);
@@ -80,8 +82,7 @@ for (const guide of source.guides) {
     for (const sh of guidesLayer) checkShape(sh, guide.id + '/guides/' + v);
   }
   const sameSource = JSON.stringify(guide.diagram.example) === JSON.stringify(guide.diagram.comparison);
-  assert(guide.id === 'C-119' ? sameSource : !sameSource,
-    guide.id === 'C-119' ? 'inspection must retain the identical source' : 'comparison must differ: ' + guide.id);
+  assert(!sameSource, 'comparison must differ: ' + guide.id);
   for (const id of guide.sourceIds) assert(Object.hasOwn(source.sources, id), 'unknown source: ' + id);
   assert(guide.relatedLegacyIds.every(id => id.startsWith('idea-')), 'legacy ref prefix: ' + guide.id);
 }
@@ -102,68 +103,11 @@ for (const [id, ref] of Object.entries(source.sources)) {
     url.hostname !== 'localhost' && !url.hostname.endsWith('.localhost'), 'unsafe source: ' + id);
 }
 
-const highRisk = ['C-012', 'C-036', 'C-039', 'C-060', 'C-090', 'C-092', 'C-120'];
-for (const id of highRisk) {
-  const guide = source.guides.find(g => g.id === id);
-  assert(guide?.diagramNote?.length >= 28, 'missing limitation on high-risk diagram: ' + id);
-}
-const semanticPairs = {
-  'C-012': ['golden-ratio-review'],
-  'C-039': ['adobe-architecture-perspective'],
-  'C-060': ['camera-perspective-distance'],
-  'C-092': ['adobe-180'],
-};
-for (const [id, refs] of Object.entries(semanticPairs)) {
-  const guide = source.guides.find(g => g.id === id);
-  for (const ref of refs) assert(guide.sourceIds.includes(ref), 'missing scoped evidence: ' + id + '/' + ref);
-}
-
 const at = id => source.guides.find(g => g.id === id);
-const figureA = at('C-036').diagram.example.filter(s => s[0] === 'text').map(s => s[3]);
-const figureB = at('C-036').diagram.comparison.filter(s => s[0] === 'text').map(s => s[3]);
-assert(figureA.join('') === '住住住連連連', 'semantic grouping example labels');
-assert(figureB.join('') === '住連住連住連', 'semantic grouping counterexample labels');
-
-const p39 = at('C-039');
-assert(p39.diagram.example.filter(s => s[0] === 'poly').length >= 2, '3-point perspective faces missing');
-
-const cam = at('C-092');
-const cameras = v => cam.diagram[v].filter(s => s[0] === 'poly' && s[2] === 4).map(s =>
-  s[1].split(' ').map(q => Number(q.split(',')[1])).reduce((a, b) => a + b, 0) / s[1].split(' ').length);
-assert(cameras('example').length >= 2 && cameras('example').every(y => y < 75), 'both cameras must be same side');
-assert(cameras('comparison').some(y => y < 75) && cameras('comparison').some(y => y > 75),
-  'camera must cross axis for comparison');
-
-const scene60 = at('C-060');
-assert(JSON.stringify(scene60.diagram.example.filter(s => s[0] === 'circle')) ===
-  JSON.stringify(scene60.diagram.comparison.filter(s => s[0] === 'circle')),
-  'foreground person must be fixed across camera distance cases');
-
-const copyright = at('C-120');
-assert([copyright.definition, copyright.diagramNote].filter(Boolean).join(' ').includes('判定できない'),
-  'copyright eligibility cannot be inferred from diagrams');
+assert(at('C-012')?.diagramNote?.length >= 28, 'missing limitation on C-012');
+assert(at('C-012').sourceIds.includes('golden-ratio-review'), 'missing scoped evidence: C-012/golden-ratio-review');
 
 const vp037 = at('C-037').diagram.comparison.filter(s => s[0] === 'line').map(s => s[3] + ',' + s[4]);
 assert(new Set(vp037).size > 1, 'C-037 comparison must not converge to one vanishing point');
 
-const p073 = at('C-073');
-const head073 = ['example', 'comparison'].map(v => p073.diagram[v].find(s => s[0] === 'circle' && s[4] === 4));
-assert(head073[0] && head073[1] && head073[0][1] === head073[1][1] && head073[0][3] < head073[1][3],
-  'C-073 only character size should vary, keeping the x anchor fixed');
-
-const p118 = at('C-118'), windows118 = v => p118.diagram[v].filter(s => s[0] === 'rect' && s[5] === 0);
-assert(windows118('comparison').length > windows118('example').length &&
-  JSON.stringify(p118.diagram.example.filter(s => s[0] === 'circle' && s[4] === 4)) ===
-  JSON.stringify(p118.diagram.comparison.filter(s => s[0] === 'circle' && s[4] === 4)),
-  'C-118 window-density comparison must keep character identical');
-
-const eyeline = at('C-093');
-const camera2 = variant => eyeline.diagram[variant].find(s => s[0] === 'line' && s[1] === 122 && s[2] === 58);
-for (const [variant, target] of [['example', [184, 34]], ['comparison', [56, 34]]]) {
-  const line = camera2(variant);
-  assert(line && line[3] === target[0] && line[4] === target[1], 'C-093 camera 2 must aim at the depicted target');
-}
-assert(JSON.stringify(eyeline.diagram.example.slice(0, 8)) === JSON.stringify(eyeline.diagram.comparison.slice(0, 8)),
-  'C-093 person, door, gaze and camera 1 must stay fixed');
-
-console.log('PASS: 120 schemaVersion 2 guides / 10 categories, 240 diagrams + guides, geometry and captions, source sync, route and export hook');
+console.log('PASS: 36 curated schemaVersion 2 guides / 6 categories, 72 diagrams + guides, English aliases, source sync, route and export hook');

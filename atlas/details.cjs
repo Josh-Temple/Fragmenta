@@ -126,8 +126,8 @@ function composition(item) {
     d = item.data.discovery;
   const compList = items.filter((x) => x.section === 'composition'),
     compIdx = compList.indexOf(item);
-  const a = g.id === 'C-110' ? '画風A' : g.id === 'C-119' ? '元図' : '配置例',
-    b = g.id === 'C-110' ? '画風B' : g.id === 'C-119' ? '検査表示' : '対照例';
+  const a = '配置例',
+    b = '対照例';
   const wb = woodblockExamples[g.id];
   const woodblockStage = wb
     ? '<div class="woodblock-stage" data-woodblock="' +
@@ -142,7 +142,7 @@ function composition(item) {
       e(wb.caption) +
       '</p></div>'
     : '';
-  const isSpecial = ['C-093', 'C-119'].includes(g.id);
+  const isSpecial = false;
   const toolbar =
     '<div class="diagram-bar"><span class="diagram-caption">比較模式図（左：' +
     a +
@@ -154,9 +154,7 @@ function composition(item) {
     (!isSpecial
       ? '<div class="seg-group" role="group" aria-label="比較表示モード"><button type="button" data-compare-mode="side" aria-pressed="true">並列</button><button type="button" data-compare-mode="toggle" aria-pressed="false">切替</button><button type="button" data-compare-mode="slider" aria-pressed="false">スライダー</button></div>'
       : '') +
-    (g.id !== 'C-119'
-      ? '<div class="seg-group" role="group" aria-label="構図検査モード"><button type="button" data-inspect-mode="normal" aria-pressed="true">通常</button><button type="button" data-inspect-mode="gray" aria-pressed="false">白黒</button><button type="button" data-inspect-mode="silhouette" aria-pressed="false">シルエット</button><button type="button" data-inspect-mode="quarter" aria-pressed="false">縮小25%</button></div>'
-      : '') +
+    '<div class="seg-group" role="group" aria-label="構図検査モード"><button type="button" data-inspect-mode="normal" aria-pressed="true">通常</button><button type="button" data-inspect-mode="gray" aria-pressed="false">白黒</button><button type="button" data-inspect-mode="silhouette" aria-pressed="false">シルエット</button><button type="button" data-inspect-mode="quarter" aria-pressed="false">縮小25%</button></div>' +
     '<button class="action xray-btn" type="button" data-thirds-toggle aria-pressed="false"><span lang="en">X-RAY</span> 構造補助線を強調</button></div></div>' +
     (!isSpecial
       ? '<div class="compare-subbar" data-compare-subbar hidden><div class="seg-group" data-toggle-controls role="group" aria-label="表示する例の切替"><button type="button" data-variant-btn="example" aria-pressed="true">' +
@@ -181,9 +179,7 @@ function composition(item) {
     ]
       .map(
         ([name, v, desc]) =>
-          '<figure><div class="drawing"' +
-          (g.id === 'C-119' && v === 'comparison' ? ' data-inspection' : '') +
-          '>' +
+          '<figure><div class="drawing">' +
           diagram(g, v) +
           '</div><figcaption><strong>' +
           name +
@@ -234,16 +230,13 @@ function composition(item) {
   const structure =
     block(
       'principle',
-      '配置原理と見比べ方',
-      para(g.definition) +
-        (g.whyItWorks ? para(g.whyItWorks) : '') +
-        (g.changed ? para('比較で変えた1要素：' + g.changed) : '') +
+      '比較設計の着目点と代案',
+      (g.changed ? para('比較で変えた1要素：' + g.changed) : '') +
         para(g.comparisonPoint) +
-        para(g.diagramNote) +
-        (g.useCases?.length ? '<h3>使いどころ</h3>' + bulletList(g.useCases) : '') +
-        (g.pitfalls?.length ? '<h3>よくある失敗</h3>' + bulletList(g.pitfalls) : '') +
-        para(review.checkJa) +
-        '<ul>' +
+        (g.diagramNote ? para(g.diagramNote) : '') +
+        para('確認ポイント：' + review.checkJa) +
+        (g.mergedIds?.length ? para('この項目に統合した関連構図ID：' + g.mergedIds.join(' / ')) : '') +
+        '<h3>近い場面の代案</h3><ul>' +
         itemLink(review.alternativeId, review.alternativeReasonJa) +
         '</ul>',
     ) +
@@ -314,10 +307,7 @@ function composition(item) {
     '</nav>' +
     '<script type="application/json" id="purpose-briefs">' +
     json(briefs) +
-    '</script>' +
-    (g.id === 'C-119'
-      ? '<script type="application/json" id="inspection-guide">' + json(g) + '</script>'
-      : '')
+    '</script>'
   );
 }
 function knowledge(item) {

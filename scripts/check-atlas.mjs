@@ -5,8 +5,10 @@ import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { selectRows, results, pageSize, pageUrl } from '../atlas/list.mjs';
 import { canonicalLocation } from '../atlas/paths.mjs';
+import { retiredCompositionRedirects } from '../atlas/composition-redirects.mjs';
 const require = createRequire(import.meta.url);
 const { items, compositionPurposes, indexRow, exportPath } = require('../atlas/catalog.cjs');
+const { retiredRedirects } = require('./composition/curated36.cjs');
 const root = path.resolve('dist'),
   origin = 'https://fragmenta-6ke.pages.dev';
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
@@ -31,7 +33,7 @@ for (const url of known) {
   }
 }
 const totals = {
-  composition: 120,
+  composition: 36,
   styles: 24,
   browse: 18,
   tools: 2,
@@ -84,6 +86,9 @@ for (const [from, to] of [
   ['/#/composition?id=C-001&purpose=placement', '/composition/C-001?purpose=placement'],
   ['/#/composition?id=c-001', '/composition/C-001'],
   ['/composition/c-001', '/composition/C-001'],
+  ['/composition/C-106', '/composition/C-001'],
+  ['/composition/c-119', '/composition/C-061'],
+  ['/#/composition?id=C-120', '/composition/C-001'],
   ['/styles?style=swiss', '/styles/swiss'],
   ['/composition?view=atlas&id=C-001', '/composition'],
   ['/ui', '/browse'],
@@ -91,15 +96,21 @@ for (const [from, to] of [
   ['/a/elastic-button', '/p/elastic-button'],
 ])
   assert.equal(canonicalLocation(origin + from), to);
+assert.deepEqual(retiredCompositionRedirects, retiredRedirects, 'ESM and CJS retired redirect maps must match');
+assert.equal(Object.keys(retiredRedirects).length, 84, 'expected 84 retired composition redirects');
 const redirects = read('_redirects');
 assert(redirects.includes('/ui /browse 301') && redirects.includes('/composition/c-001 /composition/C-001 301'));
+for (const [oldId, newId] of Object.entries(retiredRedirects)) {
+  assert(redirects.includes('/composition/' + oldId + ' /composition/' + newId + ' 301'), 'missing 301 redirect: ' + oldId);
+  assert(redirects.includes('/composition/' + oldId.toLowerCase() + ' /composition/' + newId + ' 301'), 'missing lowercase 301 redirect: ' + oldId);
+}
 assert(read('_headers').includes('X-Content-Type-Options: nosniff'));
 assert(read('composition/C-001.html').includes('"@type":"TechArticle"'));
 assert.equal(pageUrl('search', 2, new URLSearchParams({ q: 'UI' })), '/search?q=UI&page=2');
 console.log(
   'PASS atlas: ' +
     items.length +
-    ' HTML/JSON pairs, 240 comparison figures, ' +
+    ' HTML/JSON pairs, 72 comparison figures, 84 retired 301 redirects, ' +
     links +
     ' local links, ' +
     paths.length +

@@ -3,11 +3,11 @@ import raw from './composition-guides.json';
 
 export type Shape = (string | number)[];
 export type CompositionGuide = {
-  id: string; titleJa: string; categoryId: string; definition: string;
+  id: string; titleJa: string; titleEn?: string; aliases?: string[]; categoryId: string; definition: string;
   whyItWorks?: string; useCases?: string[]; pitfalls?: string[]; changed?: string;
   example: string; contrast: string; aiInstruction: string;
   diagram: { example: Shape[]; comparison: Shape[]; guides?: { example: Shape[]; comparison: Shape[] }; cover?: Shape[] };
-  relatedLegacyIds: string[]; sourceIds: string[]; sourceNote?: string; comparisonPoint?: string; diagramNote?: string;
+  relatedLegacyIds: string[]; sourceIds: string[]; mergedIds?: string[]; sourceNote?: string; comparisonPoint?: string; diagramNote?: string;
   reviewStatus: 'draft_unreviewed'; evidenceStatus: 'not_checked';
 };
 export type CompositionCatalog = {
@@ -26,7 +26,8 @@ export function matchesComposition(item: CompositionGuide, query: string): boole
   const purpose = purposeFromQuery(query);
   if (purpose) return Boolean(getCompositionChoice(purpose.id, item.id));
   const review = getReview(item.id);
-  const haystack = [item.id, item.titleJa, item.definition, item.whyItWorks ?? '', item.changed ?? '',
+  const haystack = [item.id, item.titleJa, item.titleEn ?? '', ...(item.aliases ?? []), ...(item.mergedIds ?? []),
+    item.definition, item.whyItWorks ?? '', item.changed ?? '',
     ...(item.useCases ?? []), ...(item.pitfalls ?? []), item.example, item.contrast,
     item.aiInstruction, compositionCategoryLabel(item.categoryId), review.checkJa, review.alternativeReasonJa,
     ...getCompositionChoices(item.id).flatMap(c => [c.titleJa, c.reasonJa, c.cautionJa, c.review?.checkJa ?? '', c.review?.alternativeReasonJa ?? ''])].join(' ').normalize('NFKC').toLowerCase();
@@ -37,7 +38,7 @@ export function compositionBrief(guide: CompositionGuide, purposeId?: string): s
   const choice = purposeId ? getCompositionChoice(purposeId, guide.id) : undefined;
   const choices = choice ? [choice] : getCompositionChoices(guide.id);
   return [
-    guide.id + ' ' + guide.titleJa,
+    guide.id + ' ' + guide.titleJa + (guide.titleEn ? ' (' + guide.titleEn + ')' : ''),
     '定義　' + guide.definition,
     ...(guide.whyItWorks ? ['効く理由　' + guide.whyItWorks] : []),
     ...(guide.changed ? ['比較で変えた1要素　' + guide.changed] : []),
