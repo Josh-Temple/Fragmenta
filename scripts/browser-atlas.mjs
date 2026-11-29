@@ -155,7 +155,7 @@ export async function verifyAtlas({
   assert.equal(await js('document.querySelector(".pair").dataset.mode'), 'slider');
   for (const mode of ['gray', 'silhouette', 'quarter', 'normal']) {
     await click('[data-inspect-mode="' + mode + '"]');
-    assert.equal(await js('document.querySelector("[data-inspect-mode=\"' + mode + '\"]").getAttribute("aria-pressed")'), 'true');
+    assert.equal(await js('document.querySelector(' + JSON.stringify('[data-inspect-mode="' + mode + '"]') + ').getAttribute("aria-pressed")'), 'true');
   }
   await go('/#/composition?id=C-106', '/composition/C-001');
   console.log(
