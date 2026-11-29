@@ -1,8 +1,10 @@
 // Editorial covers, pure-abstract 3:2 specimens, and woodblock print artwork metadata.
-// Curated set (18 / 36):
-//   1. Placement & Grid (6): C-001, C-002, C-003, C-004, C-006, C-011
-//   2. Lines & Flow (6):     C-005, C-007, C-008, C-009, C-010, C-012
-//   3. Space & Rhythm (6):   C-014, C-017, C-020, C-021, C-022, C-023
+// Curated set (30 / 36):
+//   1. Placement & Grid (6):   C-001, C-002, C-003, C-004, C-006, C-011
+//   2. Lines & Flow (6):       C-005, C-007, C-008, C-009, C-010, C-012
+//   3. Space & Rhythm (6):     C-014, C-017, C-020, C-021, C-022, C-023
+//   4. Grouping & Gestalt (6): C-013, C-025, C-027, C-028, C-029, C-088
+//   5. Depth & Camera (6):     C-037, C-040, C-041, C-049, C-054, C-056
 const ink = '#141519',
   graphite = '#4C4F57',
   stone = '#9B9890',
@@ -221,6 +223,136 @@ const abstractPaths = {
     '"/><circle cx="38" cy="72" r="11" fill="' +
     red +
     '"/>',
+
+  // 4. Grouping & Gestalt
+  'C-013':
+    '<rect x="0" y="164" width="300" height="36" fill="' +
+    ink +
+    '"/><rect x="34" y="24" width="84" height="140" fill="' +
+    red +
+    '"/><rect x="184" y="88" width="56" height="76" fill="' +
+    mist +
+    '"/><rect x="248" y="116" width="34" height="48" fill="' +
+    graphite +
+    '"/>',
+  'C-025':
+    '<rect x="0" y="170" width="300" height="30" fill="' +
+    mist +
+    '"/><circle cx="164" cy="56" r="24" fill="' +
+    red +
+    '"/><path fill="' +
+    ink +
+    '" d="M104 170 L122 92 L152 62 L134 118 L158 170 Z"/>',
+  'C-027':
+    '<rect x="20" y="42" width="108" height="116" fill="' +
+    mist +
+    '"/><rect x="172" y="42" width="108" height="116" fill="' +
+    mist +
+    '"/><circle cx="56" cy="82" r="15" fill="' +
+    ink +
+    '"/><circle cx="92" cy="86" r="15" fill="' +
+    ink +
+    '"/><circle cx="74" cy="118" r="15" fill="' +
+    ink +
+    '"/><circle cx="234" cy="86" r="20" fill="' +
+    red +
+    '"/><circle cx="204" cy="126" r="12" fill="' +
+    ink +
+    '"/>',
+  'C-028':
+    '<rect x="0" y="166" width="300" height="34" fill="' +
+    mist +
+    '"/><rect x="24" y="24" width="252" height="8" fill="' +
+    ink +
+    '"/><rect x="36" y="32" width="8" height="134" fill="' +
+    ink +
+    '"/><rect x="146" y="32" width="8" height="134" fill="' +
+    ink +
+    '"/><rect x="256" y="32" width="8" height="134" fill="' +
+    ink +
+    '"/><rect x="74" y="46" width="36" height="36" fill="' +
+    red +
+    '"/><rect x="190" y="46" width="36" height="36" fill="' +
+    red +
+    '"/>',
+  'C-029':
+    '<rect x="0" y="160" width="300" height="40" fill="' +
+    mist +
+    '"/><circle cx="198" cy="100" r="52" fill="' +
+    red +
+    '"/><polygon points="0,36 112,72 198,92 198,164 0,164" fill="' +
+    ink +
+    '"/>',
+  'C-088':
+    '<rect x="0" y="168" width="300" height="32" fill="' +
+    mist +
+    '"/><rect x="44" y="48" width="22" height="120" fill="' +
+    ink +
+    '"/><polygon points="66,76 92,86 66,96" fill="' +
+    ink +
+    '"/><rect x="234" y="48" width="22" height="120" fill="' +
+    ink +
+    '"/><rect x="234" y="68" width="22" height="24" fill="' +
+    red +
+    '"/>',
+
+  // 5. Depth & Camera
+  'C-037':
+    '<polygon points="0,0 132,76 132,126 0,200" fill="' +
+    ink +
+    '"/><polygon points="300,0 168,76 168,126 300,200" fill="' +
+    ink +
+    '"/><polygon points="0,200 132,126 168,126 300,200" fill="' +
+    mist +
+    '"/><rect x="142" y="92" width="16" height="18" fill="' +
+    red +
+    '"/>',
+  'C-040':
+    '<rect x="0" y="160" width="300" height="40" fill="' +
+    ink +
+    '"/><rect x="74" y="44" width="226" height="10" fill="' +
+    mist +
+    '"/><path d="M174 160 A28 28 0 0 1 230 160 Z" fill="' +
+    red +
+    '"/>',
+  'C-041':
+    '<polygon points="108,160 212,48 300,98 300,200 108,200" fill="' +
+    mist +
+    '" opacity="0.65"/><polygon points="54,200 214,104 300,152 300,200" fill="' +
+    stone +
+    '"/><rect x="196" y="76" width="34" height="32" fill="' +
+    red +
+    '"/><polygon points="0,0 112,0 92,118 140,200 0,200" fill="' +
+    ink +
+    '"/>',
+  'C-049':
+    '<polygon points="0,56 96,104 150,92 216,108 300,48 300,200 0,200" fill="' +
+    mist +
+    '"/><polygon points="0,68 84,132 134,200 0,200" fill="' +
+    ink +
+    '"/><polygon points="300,62 216,136 166,200 300,200" fill="' +
+    ink +
+    '"/><circle cx="150" cy="172" r="7" fill="' +
+    red +
+    '"/>',
+  'C-054':
+    '<rect x="0" y="176" width="300" height="24" fill="' +
+    mist +
+    '"/><polygon points="44,176 118,32 182,32 256,176" fill="' +
+    ink +
+    '"/><polygon points="118,32 182,32 192,50 108,50" fill="' +
+    red +
+    '"/>',
+  'C-056':
+    '<g transform="rotate(17 150 100)"><rect x="-40" y="-40" width="380" height="280" fill="' +
+    ink +
+    '"/><rect x="134" y="18" width="96" height="148" fill="' +
+    paper +
+    '"/><rect x="-40" y="156" width="380" height="44" fill="' +
+    mist +
+    '"/><rect x="158" y="114" width="18" height="42" fill="' +
+    red +
+    '"/></g>',
 };
 
 const abstractGuides = {
@@ -245,6 +377,20 @@ const abstractGuides = {
   'C-021': 'M36 16v168M74 16v168M112 16v168M150 16v168M188 16v168M226 16v168M264 16v168',
   'C-022': 'M20 100h260M204 48h36v104h-36Z',
   'C-023': 'M56 72h226M270 64l12 8l-12 8',
+  // 4. Grouping & Gestalt
+  'C-013': 'M34 24h84v140H34ZM184 88h56v76h-56ZM118 94L184 126',
+  'C-025': 'M104 170L122 92L152 62L134 118L158 170ZM140 56a24 24 0 1 0 48 0a24 24 0 1 0-48 0',
+  'C-027': 'M20 42h108v116H20ZM172 42h108v116H172Z',
+  'C-028': 'M24 64h252M92 24v142M208 24v142',
+  'C-029': 'M146 100a52 52 0 1 0 104 0a52 52 0 1 0-104 0',
+  'C-088': 'M92 86h136M216 78l12 8l-12 8',
+  // 5. Depth & Camera
+  'C-037': 'M0 0L150 100M300 0L150 100M0 200L150 100M300 200L150 100',
+  'C-040': 'M0 160h300M150 18v132',
+  'C-041': 'M100 0v200M200 0v200',
+  'C-049': 'M16 16h268v168H16ZM136 172a14 14 0 1 0 28 0a14 14 0 1 0-28 0',
+  'C-054': 'M44 176L150 0M256 176L150 0M0 176h300',
+  'C-056': 'M0 124L300 216M150 0L100 200',
 };
 
 // Unified woodblock / linocut editorial artwork examples with aligned X-RAY overlays.
@@ -395,6 +541,95 @@ const woodblockExamples = {
       '<line x1="56" y1="42" x2="278" y2="42" stroke-width="1.5" stroke-dasharray="5 3"/>' +
       '<polyline points="266,35 278,42 266,49" stroke-width="1.5"/>' +
       '<rect x="64" y="16" width="222" height="142" stroke-width="1.1" stroke-dasharray="4 3"/>',
+  },
+  'C-013': {
+    src: '/art/composition/woodblock/C-013.jpg',
+    caption: '左前景の大きく鮮やかな朱の五重塔（主）と、右奥の小さく淡い灰色の社殿（副）に明確な序列をつけ、1→2の読み順を固定する。',
+    overlay:
+      '<rect x="10" y="10" width="144" height="178" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<rect x="160" y="92" width="84" height="74" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+      '<line x1="154" y1="100" x2="168" y2="112" stroke-width="1.4"/>',
+  },
+  'C-025': {
+    src: '/art/composition/woodblock/C-025.jpg',
+    caption: '明るい和紙の地に対して真っ黒な鷺のシルエットと朱の太陽を一切の背景ノイズなしで分離し、一瞬で外形を読ませる。',
+    overlay:
+      '<rect x="58" y="22" width="132" height="156" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+      '<circle cx="162" cy="46" r="24" stroke-width="1.4"/>',
+  },
+  'C-027': {
+    src: '/art/composition/woodblock/C-027.jpg',
+    caption: '2つの灰色の盆（共通領域）と広い間隔によって、左の湯呑み3つと右の急須＋湯呑みが迷わず別グループとして知覚される。',
+    overlay:
+      '<rect x="8" y="52" width="114" height="96" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<rect x="180" y="52" width="112" height="96" stroke-width="1.5" stroke-dasharray="4 3"/>',
+  },
+  'C-028': {
+    src: '/art/composition/woodblock/C-028.jpg',
+    caption: '障子格子の厳密な水平・垂直アラインメント上に、同じ形・色の朱の角提灯2つを揃えることで離れた要素をひと組として関連づける。',
+    overlay:
+      '<line x1="12" y1="46" x2="288" y2="46" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<rect x="74" y="28" width="32" height="36" stroke-width="1.4"/>' +
+      '<rect x="198" y="28" width="32" height="36" stroke-width="1.4"/>',
+  },
+  'C-029': {
+    src: '/art/composition/woodblock/C-029.jpg',
+    caption: '黒い塀に一部を遮られながらも、見る人の脳が欠けた弧を自然に補完して完全な朱の円（閉合）として認識する。',
+    overlay:
+      '<circle cx="202" cy="94" r="46" stroke-width="1.6" stroke-dasharray="5 3"/>',
+  },
+  'C-088': {
+    src: '/art/composition/woodblock/C-088.jpg',
+    caption: '左の人物の視線と指差しが空間を横断する見えない導線となり、右の朱いマフラーの人物へ確実に注意を受け渡す。',
+    overlay:
+      '<line x1="88" y1="68" x2="236" y2="68" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+      '<polyline points="224,61 236,68 224,75" stroke-width="1.6"/>',
+  },
+  'C-037': {
+    src: '/art/composition/woodblock/C-037.jpg',
+    caption: '左右の町家の軒先と石畳の平行線が中央奥の消失点へ鋭く収束し、奥の朱い提灯へ深い奥行きと視線集中を生む。',
+    overlay:
+      '<line x1="8" y1="8" x2="152" y2="112" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<line x1="292" y1="8" x2="152" y2="112" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<line x1="42" y1="196" x2="152" y2="112" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<line x1="258" y1="196" x2="152" y2="112" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<circle cx="152" cy="112" r="14" stroke-width="1.5"/>',
+  },
+  'C-040': {
+    src: '/art/composition/woodblock/C-040.jpg',
+    caption: '地平線を画面下1/5まで低く下げることで、上4/5の広大な空の広がりと開放感を圧倒的に強調する。',
+    overlay:
+      '<line x1="0" y1="152" x2="300" y2="152" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+      '<line x1="24" y1="14" x2="24" y2="146" stroke-width="1.2"/>',
+  },
+  'C-041': {
+    src: '/art/composition/woodblock/C-041.jpg',
+    caption: '手前左の黒の松（前景）、中央の灰色の尾根と朱の鳥居（中景）、淡い遠山（背景）の3層を明度差で重ね、立体的な奥行きを作る。',
+    overlay:
+      '<rect x="8" y="10" width="124" height="180" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+      '<circle cx="216" cy="88" r="24" stroke-width="1.5"/>',
+  },
+  'C-049': {
+    src: '/art/composition/woodblock/C-049.jpg',
+    caption: '大きく引いたロングショットで山谷の全景を示し、下中央の極小の朱衣の旅人と環境との関係をひと目で伝える。',
+    overlay:
+      '<rect x="12" y="42" width="276" height="148" stroke-width="1.1" stroke-dasharray="4 3"/>' +
+      '<circle cx="151" cy="170" r="16" stroke-width="1.6"/>',
+  },
+  'C-054': {
+    src: '/art/composition/woodblock/C-054.jpg',
+    caption: '地面すれすれから急角度で見上げるローアングルにより、黒い櫓の垂直線が上へすぼまり威圧感と高さを強調する。',
+    overlay:
+      '<line x1="42" y1="178" x2="150" y2="24" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+      '<line x1="256" y1="178" x2="150" y2="24" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+      '<line x1="0" y1="178" x2="300" y2="178" stroke-width="1.2" stroke-dasharray="4 3"/>',
+  },
+  'C-056': {
+    src: '/art/composition/woodblock/C-056.jpg',
+    caption: '水平線を約20度傾けたダッチアングルで回廊全体を斜めに揺らし、平常とは異なる不穏さや緊張感を画面に宿らせる。',
+    overlay:
+      '<line x1="10" y1="142" x2="290" y2="196" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+      '<line x1="220" y1="48" x2="180" y2="162" stroke-width="1.4" stroke-dasharray="4 3"/>',
   },
 };
 
