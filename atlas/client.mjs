@@ -257,13 +257,66 @@ function detail() {
     );
   }
   const toggle = $('[data-thirds-toggle]');
-  function toggleDetailXray() {
-    if (!toggle) return;
-    const on = toggle.getAttribute('aria-pressed') !== 'true';
-    toggle.setAttribute('aria-pressed', String(on));
+  const wbToggle = $('[data-wb-xray]');
+  function setDetailXray(on) {
+    if (toggle) toggle.setAttribute('aria-pressed', String(on));
+    if (wbToggle) wbToggle.setAttribute('aria-pressed', String(on));
     $('[data-thirds]')?.classList.toggle('accent-guides', on);
+    $('[data-woodblock]')?.classList.toggle('accent-guides', on);
+  }
+  function toggleDetailXray() {
+    const src = toggle || wbToggle;
+    if (!src) return;
+    setDetailXray(src.getAttribute('aria-pressed') !== 'true');
   }
   toggle?.addEventListener('click', toggleDetailXray);
+  wbToggle?.addEventListener('click', toggleDetailXray);
+
+  const pairEl = $('[data-thirds]');
+  const wbEl = $('[data-woodblock]');
+  const subbar = $('[data-compare-subbar]');
+  const toggleCtrls = $('[data-toggle-controls]');
+  const sliderCtrls = $('[data-slider-controls]');
+  const splitRange = $('[data-split-range]');
+  all('[data-compare-mode]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (!pairEl) return;
+      const mode = btn.dataset.compareMode;
+      pairEl.dataset.mode = mode;
+      all('[data-compare-mode]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn)),
+      );
+      if (subbar) subbar.hidden = mode === 'side';
+      if (toggleCtrls) toggleCtrls.hidden = mode !== 'toggle';
+      if (sliderCtrls) sliderCtrls.hidden = mode !== 'slider';
+    }),
+  );
+  all('[data-variant-btn]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (!pairEl) return;
+      pairEl.dataset.activeVariant = btn.dataset.variantBtn;
+      all('[data-variant-btn]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn)),
+      );
+    }),
+  );
+  splitRange?.addEventListener('input', () => {
+    if (pairEl) pairEl.style.setProperty('--split', splitRange.value + '%');
+  });
+  all('[data-inspect-mode]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.inspectMode;
+      all('[data-inspect-mode]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn)),
+      );
+      for (const el of [pairEl, wbEl].filter(Boolean)) {
+        el.classList.remove('inspect-gray', 'inspect-silhouette', 'inspect-quarter');
+        if (mode === 'gray') el.classList.add('inspect-gray');
+        else if (mode === 'silhouette' && el === pairEl) el.classList.add('inspect-silhouette');
+        else if (mode === 'quarter') el.classList.add('inspect-quarter');
+      }
+    }),
+  );
   if (toggle) {
     document.addEventListener('keydown', (ev) => {
       if (

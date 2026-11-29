@@ -599,13 +599,16 @@ dialog input {
   object-fit: cover;
 }
 .plate .overlay {
-  display: none;
+  display: block;
   position: absolute;
   inset: 0;
   pointer-events: none;
+  opacity: 0.34;
+  transition: opacity 160ms ease;
 }
 .show-guides .plate .overlay {
   display: block;
+  opacity: 0.96;
 }
 .caption {
   display: flex;
@@ -1953,5 +1956,195 @@ aside.compass h2,
   }
   .ledger-end {
     justify-content: flex-start;
+  }
+}
+
+/* === Phase 1: Solo exhibit (compass removed), Woodblock stage, Compare & Inspect tools === */
+.exhibit.exhibit-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.woodblock-stage {
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+.woodblock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.woodblock-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.74rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.wb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  display: inline-block;
+}
+.woodblock-frame {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  aspect-ratio: 3 / 2;
+  background: #F4F1E8;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.woodblock-scaler {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: width 200ms ease, height 200ms ease;
+}
+.woodblock-scaler img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.woodblock-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.34;
+  transition: opacity 160ms ease;
+}
+.woodblock-stage.accent-guides .woodblock-overlay {
+  opacity: 0.96;
+}
+.woodblock-caption {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.woodblock-caption strong {
+  color: var(--fg);
+  margin-right: 8px;
+}
+.diagram-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.seg-group {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+  background: var(--canvas);
+}
+.seg-group button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 36px;
+  padding: 0 10px;
+  font: 500 0.74rem/1 var(--mono);
+  cursor: pointer;
+}
+.seg-group button + button {
+  border-left: 1px solid var(--rule);
+}
+.seg-group button[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--canvas);
+}
+.compare-subbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+.slider-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.76rem/1 var(--mono);
+  color: var(--muted);
+  flex: 1 1 220px;
+}
+.slider-control input[type='range'] {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--cobalt);
+}
+.pair[data-mode='toggle'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pair[data-mode='toggle'][data-active-variant='example'] figure:nth-of-type(2),
+.pair[data-mode='toggle'][data-active-variant='comparison'] figure:nth-of-type(1) {
+  display: none;
+}
+.pair[data-mode='slider'] {
+  position: relative;
+  display: block;
+}
+.pair[data-mode='slider'] figure:nth-of-type(1) {
+  position: relative;
+  margin: 0;
+}
+.pair[data-mode='slider'] figure:nth-of-type(2) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.pair[data-mode='slider'] figure:nth-of-type(2) .drawing {
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+.pair[data-mode='slider'] figure:nth-of-type(2) figcaption {
+  display: none;
+}
+.inspect-gray .drawing svg,
+.inspect-gray .woodblock-scaler img {
+  filter: grayscale(1) contrast(1.06);
+}
+.inspect-quarter .drawing,
+.inspect-quarter .woodblock-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--plate-bg);
+}
+.inspect-quarter .drawing svg {
+  transform: scale(0.25);
+  transform-origin: center;
+}
+.inspect-quarter .woodblock-scaler {
+  width: 25%;
+  height: 25%;
+}
+.inspect-silhouette .drawing svg [data-layer='scene'] * {
+  fill: var(--fg) !important;
+  stroke: none !important;
+}
+.inspect-silhouette .drawing svg [data-layer='guides'] {
+  opacity: 0 !important;
+}
+@media (max-width: 760px) {
+  .seg-group button {
+    padding: 0 8px;
+    font-size: 0.7rem;
   }
 }

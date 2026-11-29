@@ -41,8 +41,8 @@ function toSvg(shapes, opts = {}) {
   const width = opts.width ?? W;
   const height = opts.height ?? H;
   const guides = opts.guides ?? [];
-  // Outer viewBox keeps 240×150 content centred inside the requested aspect.
-  const scale = Math.min(width / W, height / H);
+  // Cover-fit 240×150 inside requested aspect so ground planes never leave letterbox bands.
+  const scale = Math.max(width / W, height / H);
   const vbW = width / scale, vbH = height / scale;
   const ox = -(vbW - W) / 2, oy = -(vbH - H) / 2;
   const vb = [ox, oy, vbW, vbH].map((n) => Math.round(n * 1000) / 1000).join(' ');
@@ -57,7 +57,7 @@ function toSvg(shapes, opts = {}) {
 
 /** Convert guide shapes to a single path "d" (used for the list-page X-RAY overlay at 300×200). */
 function guidesToPath(guides, width = 300, height = 200) {
-  const scale = Math.min(width / W, height / H);
+  const scale = Math.max(width / W, height / H);
   const ox = (width - W * scale) / 2, oy = (height - H * scale) / 2;
   const X = (x) => Math.round((ox + Number(x) * scale) * 10) / 10;
   const Y = (y) => Math.round((oy + Number(y) * scale) * 10) / 10;
