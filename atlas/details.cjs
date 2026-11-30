@@ -226,7 +226,7 @@ function composition(item) {
     para(review.checkJa) +
     '</section></div><div class="sheet-col sheet-ai"><div class="sheet-ai-head"><h2>AIへの配置指示</h2><a class="sheet-jump" href="#ai-code" data-jump-view="ai-code">全文・コピーへ →</a></div><pre class="ai-preview" id="ai-visual-preview">' +
     e(g.aiInstruction) +
-    '</pre><div class="sheet-actions"><a class="action" href="#structure" data-jump-view="structure">構造・用途別条件を見る</a><a class="action" href="#ai-code" data-jump-view="ai-code">AI判断ブリーフを開く</a></div></div></div>';
+    '</pre><div class="sheet-actions"><button class="action" type="button" data-copy="ai-visual-preview">指示文をコピー</button><span class="copy-status" role="status"></span><a class="action" href="#structure" data-jump-view="structure">構造・用途別条件を見る</a></div></div></div>';
   const structure =
     block(
       'principle',

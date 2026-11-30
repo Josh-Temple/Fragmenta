@@ -61,84 +61,105 @@ function person(x, y, h, opts = {}) {
   const fill = opts.fill ?? C.ink;
   const facing = opts.facing ?? 0;
   const pose = opts.pose ?? 'stand';
-  const r = h * 0.115;
-  const lean = pose === 'run' ? h * 0.12 * (facing || 1) : pose === 'walk' ? h * 0.04 * (facing || 1) : 0;
-  const headX = x + lean + facing * r * 0.18;
+  const r = h * 0.105;
+  const lean = pose === 'run' ? h * 0.11 * (facing || 1) : pose === 'walk' ? h * 0.035 * (facing || 1) : 0;
+  const headX = x + lean + facing * r * 0.16;
   const headY = y - h + r;
-  const top = y - h + r * 2.25; // shoulder line
-  const sw = h * 0.27; // shoulder width
-  const hw = h * 0.2; // hip width
-  const hipY = y - h * 0.46;
-  const crotchY = y - h * 0.4;
-  const sx = x + lean * 0.8; // shoulder centre (lean)
-  const hx = x + lean * 0.25; // hip centre
-  let stride = h * 0.05;
-  if (pose === 'walk') stride = h * 0.14;
-  if (pose === 'run') stride = h * 0.24;
-  const footW = h * 0.075;
-  const lx = hx - stride; // left foot centre
-  const rx = hx + stride; // right foot centre
+  const top = y - h + r * 2.45;
+  const sw = h * 0.25;
+  const bw = h * (pose === 'run' ? 0.34 : pose === 'walk' ? 0.26 : 0.21);
+  const sx = x + lean * 0.78;
+  const bx = x + lean * 0.18;
+  const out = [];
+  // Sleek editorial monolithic figure silhouette (Swiss / Bauhaus proportions)
   const d =
-    'M' + pt(sx - sw / 2, top + r * 0.9) +
-    ' Q' + pt(sx - sw / 2, top) + ' ' + pt(sx - sw * 0.2, top) +
-    ' L' + pt(sx + sw * 0.2, top) +
-    ' Q' + pt(sx + sw / 2, top) + ' ' + pt(sx + sw / 2, top + r * 0.9) +
-    ' L' + pt(hx + hw / 2, hipY) +
-    ' L' + pt(rx + footW, y) + ' L' + pt(rx - footW * 0.6, y) +
-    ' L' + pt(hx, crotchY) +
-    ' L' + pt(lx + footW * 0.6, y) + ' L' + pt(lx - footW, y) +
-    ' L' + pt(hx - hw / 2, hipY) + ' Z';
-  const out = [path(d, fill), circle(headX, headY, r, fill)];
+    'M' + pt(sx - sw / 2, top + r * 0.55) +
+    ' Q' + pt(sx - sw / 2, top) + ' ' + pt(sx - sw * 0.22, top) +
+    ' L' + pt(sx + sw * 0.22, top) +
+    ' Q' + pt(sx + sw / 2, top) + ' ' + pt(sx + sw / 2, top + r * 0.55) +
+    ' L' + pt(bx + bw / 2, y) +
+    (pose === 'walk' || pose === 'run'
+      ? ' L' + pt(bx + bw * 0.12, y) + ' L' + pt(bx, y - h * 0.26) + ' L' + pt(bx - bw * 0.12, y)
+      : '') +
+    ' L' + pt(bx - bw / 2, y) + ' Z';
+  out.push(path(d, fill), circle(headX, headY, r, fill));
   if (pose === 'reach') {
-    const ax = sx + (facing || 1) * sw * 1.6;
-    out.push(line(sx + (facing || 1) * sw * 0.35, top + r * 0.4, ax, top - r * 1.2, fill, Math.max(1, h * 0.06)));
+    const ax = sx + (facing || 1) * sw * 1.55;
+    out.push(line(sx + (facing || 1) * sw * 0.32, top + r * 0.35, ax, top - r * 1.15, fill, Math.max(1.2, h * 0.055)));
   }
   return out;
 }
 
 /**
- * Head-and-shoulders bust for close framings.
+ * Architectural modernist bust silhouette for close framings (zero clip-art facial features).
  * cx = centre, y = bottom edge of the shoulders (may lie below the canvas to crop), s = head radius.
- * opts.fill = clothing, opts.hair = hair colour, opts.skin = face colour, opts.facing = -1|0|1
+ * opts.fill = silhouette tone, opts.facing = -1|0|1
  */
 function bust(cx, y, s, opts = {}) {
   const fill = opts.fill ?? C.ink;
-  const hair = opts.hair ?? C.ink;
-  const skin = opts.skin ?? C.mist;
+  const accent = fill === C.ink ? C.graphite : fill === C.red ? C.ink : C.stone;
   const facing = opts.facing ?? 0;
-  const hx = cx + facing * s * 0.15;
-  const headY = y - s * 3.1;
+  const hx = cx + facing * s * 0.14;
+  const headY = y - s * 3.05;
   const out = [];
+  // Clean sculpted shoulder monolith
   out.push(
     path(
-      'M' + pt(cx - s * 2.6, y) +
-        ' Q' + pt(cx - s * 2.5, y - s * 1.55) + ' ' + pt(cx - s * 0.9, y - s * 1.75) +
-        ' L' + pt(cx + s * 0.9, y - s * 1.75) +
-        ' Q' + pt(cx + s * 2.5, y - s * 1.55) + ' ' + pt(cx + s * 2.6, y) + ' Z',
+      'M' + pt(cx - s * 2.55, y) +
+        ' L' + pt(cx - s * 2.15, y - s * 1.28) +
+        ' Q' + pt(cx - s * 1.55, y - s * 1.72) + ' ' + pt(cx - s * 0.65, y - s * 1.76) +
+        ' L' + pt(cx + s * 0.65, y - s * 1.76) +
+        ' Q' + pt(cx + s * 1.55, y - s * 1.72) + ' ' + pt(cx + s * 2.15, y - s * 1.28) +
+        ' L' + pt(cx + s * 2.55, y) + ' Z',
       fill,
     ),
   );
-  out.push(rect(cx - s * 0.36, headY + s * 0.55, s * 0.72, s * 1.05, skin));
-  out.push(path('M' + pt(hx - s * 0.92, headY - s * 0.05) + ' Q' + pt(hx - s * 0.95, headY + s * 1.05) + ' ' + pt(hx, headY + s * 1.08) + ' Q' + pt(hx + s * 0.95, headY + s * 1.05) + ' ' + pt(hx + s * 0.92, headY - s * 0.05) + ' Z', skin));
-  // hair: cap over the top of the head, longer on the back side when in profile
-  const back = facing ? -facing : 0;
-  out.push(
-    path(
-      'M' + pt(hx - s * 1.0, headY + s * (back < 0 ? 0.55 : 0.12)) +
-        ' Q' + pt(hx - s * 1.08, headY - s * 1.12) + ' ' + pt(hx, headY - s * 1.1) +
-        ' Q' + pt(hx + s * 1.08, headY - s * 1.12) + ' ' + pt(hx + s * 1.0, headY + s * (back > 0 ? 0.55 : 0.12)) +
-        ' Q' + pt(hx + s * 0.4 * (facing || 1), headY - s * 0.42) + ' ' + pt(hx - s * 1.0, headY + s * (back < 0 ? 0.55 : 0.12)) + ' Z',
-      hair,
-    ),
-  );
-  const eye = Math.max(0.8, s * 0.09);
+  // Subtle geometric neck column
+  out.push(rect(cx - s * 0.34, headY + s * 0.72, s * 0.68, s * 0.72, fill));
   if (facing) {
-    const fx = hx + facing * s * 0.93;
-    out.push(poly([[fx, headY + s * 0.1], [fx + facing * s * 0.26, headY + s * 0.42], [fx - facing * s * 0.02, headY + s * 0.5]], skin));
-    out.push(circle(hx + facing * s * 0.55, headY + s * 0.18, eye, hair));
+    // Crisp architectural profile silhouette (smooth cranium + angular brow/jaw plane)
+    const dir = facing > 0 ? 1 : -1;
+    out.push(
+      path(
+        'M' + pt(hx - dir * s * 0.88, headY + s * 0.08) +
+          ' C' + pt(hx - dir * s * 0.96, headY - s * 0.95) + ' ' + pt(hx + dir * s * 0.68, headY - s * 1.15) + ' ' + pt(hx + dir * s * 0.92, headY - s * 0.25) +
+          ' L' + pt(hx + dir * s * 1.06, headY + s * 0.18) +
+          ' L' + pt(hx + dir * s * 0.86, headY + s * 0.34) +
+          ' L' + pt(hx + dir * s * 0.84, headY + s * 0.82) +
+          ' Q' + pt(hx + dir * s * 0.35, headY + s * 1.08) + ' ' + pt(hx - dir * s * 0.32, headY + s * 0.95) +
+          ' Q' + pt(hx - dir * s * 0.82, headY + s * 0.72) + ' ' + pt(hx - dir * s * 0.88, headY + s * 0.08) + ' Z',
+        fill,
+      ),
+    );
+    // Minimal modernist directional plane cut on back of cranium
+    out.push(
+      path(
+        'M' + pt(hx - dir * s * 0.84, headY + s * 0.05) +
+          ' Q' + pt(hx - dir * s * 0.78, headY - s * 0.72) + ' ' + pt(hx - dir * s * 0.12, headY - s * 0.92) +
+          ' L' + pt(hx - dir * s * 0.18, headY + s * 0.84) +
+          ' Q' + pt(hx - dir * s * 0.76, headY + s * 0.64) + ' ' + pt(hx - dir * s * 0.84, headY + s * 0.05) + ' Z',
+        accent,
+      ),
+    );
   } else {
-    out.push(circle(hx - s * 0.36, headY + s * 0.2, eye, hair));
-    out.push(circle(hx + s * 0.36, headY + s * 0.2, eye, hair));
+    // Pure geometric frontal bust head with Bauhaus half-tone shadow plane
+    out.push(
+      path(
+        'M' + pt(hx - s * 0.86, headY - s * 0.12) +
+          ' C' + pt(hx - s * 0.88, headY - s * 1.12) + ' ' + pt(hx + s * 0.88, headY - s * 1.12) + ' ' + pt(hx + s * 0.86, headY - s * 0.12) +
+          ' C' + pt(hx + s * 0.84, headY + s * 0.76) + ' ' + pt(hx + s * 0.44, headY + s * 1.08) + ' ' + pt(hx, headY + s * 1.08) +
+          ' C' + pt(hx - s * 0.44, headY + s * 1.08) + ' ' + pt(hx - s * 0.84, headY + s * 0.76) + ' ' + pt(hx - s * 0.86, headY - s * 0.12) + ' Z',
+        fill,
+      ),
+    );
+    out.push(
+      path(
+        'M' + pt(hx, headY - s * 0.98) +
+          ' C' + pt(hx + s * 0.74, headY - s * 0.94) + ' ' + pt(hx + s * 0.82, headY - s * 0.12) + ' ' + pt(hx + s * 0.78, headY + s * 0.56) +
+          ' Q' + pt(hx + s * 0.44, headY + s * 1.02) + ' ' + pt(hx, headY + s * 1.04) + ' Z',
+        accent,
+      ),
+    );
   }
   return out;
 }
@@ -165,18 +186,13 @@ function cyclist(x, y, s, angle = 0, fill = C.red, facing = 1) {
   ];
 }
 
-/** Simple face disc used for extreme close-ups. */
+/** Modernist two-tone geometric head disc for close-ups. */
 function face(cx, cy, r, opts = {}) {
-  const skin = opts.skin ?? C.mist;
-  const ink = opts.fill ?? C.ink;
-  const facing = opts.facing ?? 0;
-  const ox = facing * r * 0.25;
+  const fill = opts.fill ?? C.ink;
+  const accent = fill === C.ink ? C.graphite : C.stone;
   return [
-    circle(cx, cy, r, skin),
-    path('M' + pt(cx - r, cy - r * 0.05) + ' A' + r1(r) + ' ' + r1(r) + ' 0 0 1 ' + pt(cx + r, cy - r * 0.05) + ' Q' + pt(cx, cy - r * 0.55) + ' ' + pt(cx - r, cy - r * 0.05) + ' Z', ink),
-    circle(cx - r * 0.35 + ox, cy + r * 0.1, Math.max(0.9, r * 0.08), ink),
-    circle(cx + r * 0.35 + ox, cy + r * 0.1, Math.max(0.9, r * 0.08), ink),
-    line(cx - r * 0.2 + ox, cy + r * 0.5, cx + r * 0.2 + ox, cy + r * 0.5, ink, Math.max(0.8, r * 0.06)),
+    circle(cx, cy, r, fill),
+    path('M' + pt(cx, cy - r) + ' A' + r1(r) + ' ' + r1(r) + ' 0 0 1 ' + pt(cx, cy + r) + ' Z', accent),
   ];
 }
 
@@ -243,10 +259,10 @@ function skyline(x0, x1, baseY, heights, fill = C.mist, opts = {}) {
   return out;
 }
 
-/** Deciduous tree: trunk + canopy. x = trunk centre, y = ground, h = height. */
+/** Modernist geometric tree: clean circular canopy + architectural trunk. */
 function tree(x, y, h, fill = C.graphite) {
-  const r = h * 0.3;
-  return [rect(x - h * 0.035, y - h * 0.45, h * 0.07, h * 0.45, fill), circle(x, y - h + r, r, fill), circle(x - r * 0.55, y - h + r * 1.5, r * 0.7, fill), circle(x + r * 0.55, y - h + r * 1.5, r * 0.7, fill)];
+  const r = h * 0.34;
+  return [rect(x - h * 0.035, y - h * 0.52, h * 0.07, h * 0.52, fill), circle(x, y - h + r, r, fill)];
 }
 
 /** Conifer: stacked triangles. */

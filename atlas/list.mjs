@@ -51,7 +51,7 @@ export function card(item, index, params = new URLSearchParams()) {
     '</span><span class="caption"><span class="caption-title">' +
     e(item.title) +
     '</span>' +
-    mark(item.status, false) +
+    (item.section === 'composition' ? '' : mark(item.status, false)) +
     '</span></a>'
   );
 }

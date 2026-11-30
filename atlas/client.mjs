@@ -5,7 +5,8 @@ const $ = (sel, base = document) => base.querySelector(sel),
   all = (s, base = document) => Array.from(base.querySelectorAll(s));
 const data = (id) => JSON.parse($(id)?.textContent || 'null');
 function theme() {
-  const button = $('[data-theme]');
+  const button = $('button[data-theme]');
+  if (!button) return;
   function sync() {
     button.setAttribute(
       'aria-label',
@@ -307,9 +308,34 @@ function detail() {
       );
     }),
   );
-  splitRange?.addEventListener('input', () => {
-    if (pairEl) pairEl.style.setProperty('--split', splitRange.value + '%');
-  });
+  function setSplit(pct) {
+    const v = Math.max(2, Math.min(98, Math.round(pct)));
+    if (pairEl) pairEl.style.setProperty('--split', v + '%');
+    if (splitRange) splitRange.value = String(v);
+  }
+  splitRange?.addEventListener('input', () => setSplit(Number(splitRange.value)));
+  if (pairEl) {
+    let dragging = false;
+    const updateFromPointer = (ev) => {
+      const rect = pairEl.getBoundingClientRect();
+      if (rect.width > 0) setSplit(((ev.clientX - rect.left) / rect.width) * 100);
+    };
+    pairEl.addEventListener('pointerdown', (ev) => {
+      if (pairEl.dataset.mode !== 'slider') return;
+      dragging = true;
+      pairEl.setPointerCapture?.(ev.pointerId);
+      updateFromPointer(ev);
+    });
+    pairEl.addEventListener('pointermove', (ev) => {
+      if (!dragging || pairEl.dataset.mode !== 'slider') return;
+      updateFromPointer(ev);
+    });
+    const endDrag = () => {
+      dragging = false;
+    };
+    pairEl.addEventListener('pointerup', endDrag);
+    pairEl.addEventListener('pointercancel', endDrag);
+  }
   all('[data-inspect-mode]').forEach((btn) =>
     btn.addEventListener('click', () => {
       const mode = btn.dataset.inspectMode;
@@ -365,7 +391,8 @@ function detail() {
         await navigator.clipboard.writeText(el.textContent);
         button.nextElementSibling.textContent = 'コピーしました。';
       } catch {
-        el.closest('details').open = true;
+        const d = el.closest('details');
+        if (d) d.open = true;
         const r = document.createRange();
         r.selectNodeContents(el);
         const s = getSelection();
