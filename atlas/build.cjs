@@ -12,7 +12,7 @@ const {
 } = require('./catalog.cjs');
 const { header, footer, home, listing } = require('./views.cjs');
 const { detail, diagram, island, json } = require('./details.cjs');
-const { poster, covers } = require('./art.cjs');
+const { poster, covers, woodblockExamples } = require('./art.cjs');
 const { toSvg } = require('../scripts/composition/render.cjs');
 const { retiredRedirects } = require('../scripts/composition/curated36.cjs');
 const { styleArt } = require('./style-art.cjs');
@@ -51,7 +51,16 @@ function materialize(template, emit) {
       e(full) +
       '"><meta property="og:description" content="' +
       e(description) +
-      '"><meta name="twitter:card" content="summary">' +
+      '">' +
+      (opt.item?.section === 'composition' && woodblockExamples[opt.item.id]
+        ? '<meta property="og:image" content="' +
+          origin +
+          woodblockExamples[opt.item.id].src +
+          '"><meta property="og:image:width" content="954"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' +
+          origin +
+          woodblockExamples[opt.item.id].src +
+          '">'
+        : '<meta name="twitter:card" content="summary">') +
       (opt.item
         ? '<link rel="alternate" type="application/json" href="' + exportPath(opt.item) + '">'
         : '') +
