@@ -18,7 +18,7 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
   const [family, setFamily] = useState<Family>('all');
   const [query, setQuery] = useState('');
   const primary = designStyles.find(style => style.id === requestedStyle)?.id ?? 'swiss';
-  const [compare, setCompare] = useState('neo-brutalism');
+  const [compare, setCompare] = useState(styleId ? 'none' : 'neo-brutalism');
   const [screen, setScreen] = useState<DemoScreen>('dashboard');
   const [copyStatus, setCopyStatus] = useState('');
   const [showCss, setShowCss] = useState(false);
@@ -129,10 +129,10 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
 
       <section id="visual" aria-labelledby="compare-heading" className="pt-4 pb-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="compare-heading" className="text-lg font-bold">同じ内容で見比べる</h2>
+          <h2 id="compare-heading" className="text-lg font-bold">{second ? '同じ内容で見比べる' : '画面プレビュー'}</h2>
           <p className="text-xs text-ink-muted">動きの例：{getStyleMotion(first.id).description}（動きを減らす設定では停止）</p>
         </div>
-        <details className="compare-settings"><summary>比較するスタイル・画面・配合を選ぶ</summary>
+        <details className="compare-settings"><summary>{second ? '比較するスタイル・画面・配合を変更する' : '他のスタイルと比較・配合する（画面切替）'}</summary>
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label htmlFor="style-a" className="block mb-1 text-xs font-semibold">スタイルA</label>
