@@ -136,7 +136,7 @@ function composition(item) {
       e(wb.src) +
       '" alt="' +
       e(g.titleJa) +
-      'の版画調実戦作例" width="960" height="640"><svg class="woodblock-overlay" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="var(--cobalt)">' +
+      'の版画調実戦作例" width="954" height="640"><svg class="woodblock-overlay" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="var(--cobalt)">' +
       wb.overlay +
       '</g></svg></div></div><p class="woodblock-caption"><strong>作例のポイント</strong>' +
       e(wb.caption) +

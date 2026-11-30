@@ -1,5 +1,6 @@
 import { escape as e, link, mark, statuses } from './html.mjs';
 export const pageSize = 24;
+export const pageSizeFor = (section) => (section === 'composition' ? 36 : pageSize);
 const norm = (s) =>
   String(s || '')
     .normalize('NFKC')
@@ -63,9 +64,10 @@ export function pageUrl(section, p, query) {
   return path + (qs.size ? '?' + qs : '');
 }
 export function results(rows, section, p, params, visual) {
-  const pageCount = Math.max(1, Math.ceil(rows.length / pageSize)),
+  const limit = pageSizeFor(section),
+    pageCount = Math.max(1, Math.ceil(rows.length / limit)),
     page = Math.min(pageCount, Math.max(1, Number(p) || 1));
-  const visible = rows.slice((page - 1) * pageSize, page * pageSize);
+  const visible = rows.slice((page - 1) * limit, page * limit);
   let content = visible.length
     ? visual
       ? '<div class="tiles">' + visible.map((r, i) => card(r, i, params)).join('') + '</div>'

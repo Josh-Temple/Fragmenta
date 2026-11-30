@@ -73,9 +73,13 @@ export async function verifyAtlas({
       );
     }
     await go('/composition');
-    assert.equal(await js('document.querySelectorAll(".specimen").length'), 24);
+    assert.equal(await js('document.querySelectorAll(".specimen").length'), 36);
     await click('#xray');
-    await wait('getComputedStyle(document.querySelector(".overlay")).display!=="none"', 'X-Ray');
+    await wait('document.querySelector("#xray").dataset.xrayMode==="strong" && getComputedStyle(document.querySelector(".overlay")).display!=="none"', 'X-Ray strong');
+    await click('#xray');
+    await wait('document.querySelector("#xray").dataset.xrayMode==="off" && getComputedStyle(document.querySelector(".overlay")).display==="none"', 'X-Ray off');
+    await click('#xray');
+    await wait('document.querySelector("#xray").dataset.xrayMode==="subtle" && getComputedStyle(document.querySelector(".overlay")).display!=="none"', 'X-Ray subtle');
     if (width === 1280)
       assert.equal(
         await js(
@@ -121,12 +125,8 @@ export async function verifyAtlas({
   );
   await click('[data-copy]');
   await wait('document.querySelector(".copy-text").open', 'copy fallback');
-  const covered = new Set();
-  for (let p = 1; p <= 2; p++) {
-    await go(p === 1 ? '/composition' : '/composition/page/' + p);
-    for (const id of await js('[...document.querySelectorAll(".specimen")].map(x=>x.id)'))
-      covered.add(id);
-  }
+  await go('/composition');
+  const covered = new Set(await js('[...document.querySelectorAll(".specimen")].map(x=>x.id)'));
   assert.equal(covered.size, 36);
   for (const { id } of filters.purposes) {
     await go('/composition?purpose=' + id);
