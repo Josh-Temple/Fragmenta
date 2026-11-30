@@ -62,106 +62,59 @@ function person(x, y, h, opts = {}) {
   const facing = opts.facing ?? 0;
   const pose = opts.pose ?? 'stand';
   const r = h * 0.105;
-  const lean = pose === 'run' ? h * 0.11 * (facing || 1) : pose === 'walk' ? h * 0.035 * (facing || 1) : 0;
-  const headX = x + lean + facing * r * 0.16;
+  const lean = pose === 'run' ? h * 0.09 * (facing || 1) : pose === 'walk' ? h * 0.03 * (facing || 1) : 0;
+  const headX = x + lean + facing * r * 0.12;
   const headY = y - h + r;
-  const top = y - h + r * 2.45;
-  const sw = h * 0.25;
-  const bw = h * (pose === 'run' ? 0.34 : pose === 'walk' ? 0.26 : 0.21);
-  const sx = x + lean * 0.78;
-  const bx = x + lean * 0.18;
-  const out = [];
-  // Sleek editorial monolithic figure silhouette (Swiss / Bauhaus proportions)
+  // Clean negative-space neck gap (Otl Aicher / architectural pictogram style)
+  const top = y - h + r * 2.55;
+  const sw = h * 0.23;
+  const hipY = y - h * 0.44;
+  const crotchY = y - h * 0.4;
+  const sx = x + lean * 0.72;
+  const hx = x + lean * 0.22;
+  const legW = h * 0.072;
+  const stride = pose === 'run' ? h * 0.17 : pose === 'walk' ? h * 0.1 : h * 0.048;
+  const lx = hx - stride;
+  const rx = hx + stride;
   const d =
-    'M' + pt(sx - sw / 2, top + r * 0.55) +
-    ' Q' + pt(sx - sw / 2, top) + ' ' + pt(sx - sw * 0.22, top) +
-    ' L' + pt(sx + sw * 0.22, top) +
-    ' Q' + pt(sx + sw / 2, top) + ' ' + pt(sx + sw / 2, top + r * 0.55) +
-    ' L' + pt(bx + bw / 2, y) +
-    (pose === 'walk' || pose === 'run'
-      ? ' L' + pt(bx + bw * 0.12, y) + ' L' + pt(bx, y - h * 0.26) + ' L' + pt(bx - bw * 0.12, y)
-      : '') +
-    ' L' + pt(bx - bw / 2, y) + ' Z';
-  out.push(path(d, fill), circle(headX, headY, r, fill));
+    'M' + pt(sx - sw / 2, top + sw * 0.28) +
+    ' Q' + pt(sx - sw / 2, top) + ' ' + pt(sx - sw * 0.18, top) +
+    ' L' + pt(sx + sw * 0.18, top) +
+    ' Q' + pt(sx + sw / 2, top) + ' ' + pt(sx + sw / 2, top + sw * 0.28) +
+    ' L' + pt(hx + sw * 0.42, hipY) +
+    ' L' + pt(rx + legW * 0.55, y) +
+    ' L' + pt(rx - legW * 0.55, y) +
+    ' L' + pt(hx, crotchY) +
+    ' L' + pt(lx + legW * 0.55, y) +
+    ' L' + pt(lx - legW * 0.55, y) +
+    ' L' + pt(hx - sw * 0.42, hipY) + ' Z';
+  const out = [path(d, fill), circle(headX, headY, r, fill)];
   if (pose === 'reach') {
-    const ax = sx + (facing || 1) * sw * 1.55;
-    out.push(line(sx + (facing || 1) * sw * 0.32, top + r * 0.35, ax, top - r * 1.15, fill, Math.max(1.2, h * 0.055)));
+    const ax = sx + (facing || 1) * sw * 1.45;
+    out.push(line(sx + (facing || 1) * sw * 0.34, top + r * 0.35, ax, top - r * 1.05, fill, Math.max(1.2, h * 0.052)));
   }
   return out;
 }
 
 /**
- * Architectural modernist bust silhouette for close framings (zero clip-art facial features).
- * cx = centre, y = bottom edge of the shoulders (may lie below the canvas to crop), s = head radius.
- * opts.fill = silhouette tone, opts.facing = -1|0|1
+ * Minimalist geometric bust pictogram (circle head + smooth shoulder dome, zero hair/facial noise).
+ * cx = centre, y = bottom edge of the shoulders, s = head radius.
  */
 function bust(cx, y, s, opts = {}) {
   const fill = opts.fill ?? C.ink;
-  const accent = fill === C.ink ? C.graphite : fill === C.red ? C.ink : C.stone;
   const facing = opts.facing ?? 0;
   const hx = cx + facing * s * 0.14;
   const headY = y - s * 3.05;
-  const out = [];
-  // Clean sculpted shoulder monolith
-  out.push(
+  const shoulderTop = y - s * 1.82;
+  return [
+    circle(hx, headY, s * 0.86, fill),
     path(
-      'M' + pt(cx - s * 2.55, y) +
-        ' L' + pt(cx - s * 2.15, y - s * 1.28) +
-        ' Q' + pt(cx - s * 1.55, y - s * 1.72) + ' ' + pt(cx - s * 0.65, y - s * 1.76) +
-        ' L' + pt(cx + s * 0.65, y - s * 1.76) +
-        ' Q' + pt(cx + s * 1.55, y - s * 1.72) + ' ' + pt(cx + s * 2.15, y - s * 1.28) +
-        ' L' + pt(cx + s * 2.55, y) + ' Z',
+      'M' + pt(cx - s * 2.25, y) +
+        ' C' + pt(cx - s * 2.18, shoulderTop + s * 0.35) + ' ' + pt(cx - s * 1.28, shoulderTop) + ' ' + pt(cx, shoulderTop) +
+        ' C' + pt(cx + s * 1.28, shoulderTop) + ' ' + pt(cx + s * 2.18, shoulderTop + s * 0.35) + ' ' + pt(cx + s * 2.25, y) + ' Z',
       fill,
     ),
-  );
-  // Subtle geometric neck column
-  out.push(rect(cx - s * 0.34, headY + s * 0.72, s * 0.68, s * 0.72, fill));
-  if (facing) {
-    // Crisp architectural profile silhouette (smooth cranium + angular brow/jaw plane)
-    const dir = facing > 0 ? 1 : -1;
-    out.push(
-      path(
-        'M' + pt(hx - dir * s * 0.88, headY + s * 0.08) +
-          ' C' + pt(hx - dir * s * 0.96, headY - s * 0.95) + ' ' + pt(hx + dir * s * 0.68, headY - s * 1.15) + ' ' + pt(hx + dir * s * 0.92, headY - s * 0.25) +
-          ' L' + pt(hx + dir * s * 1.06, headY + s * 0.18) +
-          ' L' + pt(hx + dir * s * 0.86, headY + s * 0.34) +
-          ' L' + pt(hx + dir * s * 0.84, headY + s * 0.82) +
-          ' Q' + pt(hx + dir * s * 0.35, headY + s * 1.08) + ' ' + pt(hx - dir * s * 0.32, headY + s * 0.95) +
-          ' Q' + pt(hx - dir * s * 0.82, headY + s * 0.72) + ' ' + pt(hx - dir * s * 0.88, headY + s * 0.08) + ' Z',
-        fill,
-      ),
-    );
-    // Minimal modernist directional plane cut on back of cranium
-    out.push(
-      path(
-        'M' + pt(hx - dir * s * 0.84, headY + s * 0.05) +
-          ' Q' + pt(hx - dir * s * 0.78, headY - s * 0.72) + ' ' + pt(hx - dir * s * 0.12, headY - s * 0.92) +
-          ' L' + pt(hx - dir * s * 0.18, headY + s * 0.84) +
-          ' Q' + pt(hx - dir * s * 0.76, headY + s * 0.64) + ' ' + pt(hx - dir * s * 0.84, headY + s * 0.05) + ' Z',
-        accent,
-      ),
-    );
-  } else {
-    // Pure geometric frontal bust head with Bauhaus half-tone shadow plane
-    out.push(
-      path(
-        'M' + pt(hx - s * 0.86, headY - s * 0.12) +
-          ' C' + pt(hx - s * 0.88, headY - s * 1.12) + ' ' + pt(hx + s * 0.88, headY - s * 1.12) + ' ' + pt(hx + s * 0.86, headY - s * 0.12) +
-          ' C' + pt(hx + s * 0.84, headY + s * 0.76) + ' ' + pt(hx + s * 0.44, headY + s * 1.08) + ' ' + pt(hx, headY + s * 1.08) +
-          ' C' + pt(hx - s * 0.44, headY + s * 1.08) + ' ' + pt(hx - s * 0.84, headY + s * 0.76) + ' ' + pt(hx - s * 0.86, headY - s * 0.12) + ' Z',
-        fill,
-      ),
-    );
-    out.push(
-      path(
-        'M' + pt(hx, headY - s * 0.98) +
-          ' C' + pt(hx + s * 0.74, headY - s * 0.94) + ' ' + pt(hx + s * 0.82, headY - s * 0.12) + ' ' + pt(hx + s * 0.78, headY + s * 0.56) +
-          ' Q' + pt(hx + s * 0.44, headY + s * 1.02) + ' ' + pt(hx, headY + s * 1.04) + ' Z',
-        accent,
-      ),
-    );
-  }
-  return out;
+  ];
 }
 
 /** Cyclist seen from the side. (x, y) = ground contact centre, s = wheel radius, angle = slope in degrees (negative = uphill to the right). */
@@ -186,14 +139,9 @@ function cyclist(x, y, s, angle = 0, fill = C.red, facing = 1) {
   ];
 }
 
-/** Modernist two-tone geometric head disc for close-ups. */
+/** Minimalist geometric head disc for close-ups. */
 function face(cx, cy, r, opts = {}) {
-  const fill = opts.fill ?? C.ink;
-  const accent = fill === C.ink ? C.graphite : C.stone;
-  return [
-    circle(cx, cy, r, fill),
-    path('M' + pt(cx, cy - r) + ' A' + r1(r) + ' ' + r1(r) + ' 0 0 1 ' + pt(cx, cy + r) + ' Z', accent),
-  ];
+  return [circle(cx, cy, r, opts.fill ?? C.ink)];
 }
 
 /** A row of small figures (crowd). */

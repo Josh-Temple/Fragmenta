@@ -169,7 +169,10 @@ export async function verifyAtlas({
     'PASS Stage 2: 36 curated catalogue links, 15 purposes, C-001 clipboard, C-061 woodblock/compare/inspect modes, theme-click isolation, retired ID redirect, keyboard search and focus.',
   );
   await go('/styles?style=swiss', '/styles/swiss');
+  assert.equal(await js('document.querySelectorAll(".style-pair > div").length'), 1, 'style page must hide comparison by default');
   await click('.compare-settings summary');
+  await js('(()=>{const s=document.querySelector("#style-b");const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,"value").set;d.call(s,"neo-brutalism");s.dispatchEvent(new Event("change",{bubbles:true}));})()');
+  await wait('document.querySelectorAll(".style-pair > div").length===2', 'enable style comparison');
   await poll(async () => {
     if (await js('!!document.querySelector("#style-mix-weight")')) return true;
     await click('input[type=checkbox]');
