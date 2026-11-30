@@ -123,7 +123,7 @@ function materialize(template, emit) {
   );
   for (const [s, [title]] of Object.entries(sections)) {
     const rows = items.filter((r) => r.section === s);
-    const pages = Math.ceil(rows.length / 24);
+    const pages = Math.ceil(rows.length / (s === 'composition' ? 36 : 24));
     for (let p = 1; p <= pages; p++)
       page(
         '/' + s + (p > 1 ? '/page/' + p : ''),
@@ -217,12 +217,12 @@ function materialize(template, emit) {
     '_redirects',
     [
       '/ui /browse 301',
-      '/ui/:id /p/:id 301',
-      '/a/:id /p/:id 301',
       '/saved /collections 301',
       '/settings / 301',
       compositionCaseRedirects,
       retiredCompositionRedirects,
+      '/ui/:id /p/:id 301',
+      '/a/:id /p/:id 301',
       '',
     ].join('\n'),
   );

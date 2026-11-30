@@ -245,7 +245,7 @@ function listing(section, page = 1) {
     filters +
     '</details>' +
     (visual
-      ? '<button id="xray" type="button" aria-pressed="false"><span lang="en">X-RAY</span><span class="visually-hidden"> 補助線表示</span></button>'
+      ? '<button id="xray" type="button" data-xray-mode="subtle" aria-pressed="false"><span lang="en">X-RAY</span> <span class="xray-state">繊細</span></button>'
       : '') +
     '</div></div>' +
     knowledgeMatrix +

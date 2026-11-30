@@ -200,11 +200,18 @@ function gallery() {
     apply(u.searchParams, current(), true);
   });
   const xray = $('#xray');
+  const xrayModes = ['subtle', 'strong', 'off'];
+  const xrayLabels = { subtle: '繊細', strong: '強調', off: 'OFF' };
   function toggleXray() {
     if (!xray) return;
-    const on = xray.getAttribute('aria-pressed') !== 'true';
-    xray.setAttribute('aria-pressed', String(on));
-    root.classList.toggle('show-guides', on);
+    const cur = xray.dataset.xrayMode || 'subtle';
+    const next = xrayModes[(xrayModes.indexOf(cur) + 1) % xrayModes.length];
+    xray.dataset.xrayMode = next;
+    xray.setAttribute('aria-pressed', String(next === 'strong'));
+    const labelEl = xray.querySelector('.xray-state');
+    if (labelEl) labelEl.textContent = xrayLabels[next];
+    root.classList.toggle('show-guides', next === 'strong');
+    root.classList.toggle('hide-guides', next === 'off');
   }
   xray?.addEventListener('click', toggleXray);
   document.addEventListener('keydown', (ev) => {

@@ -11,15 +11,6 @@ const widgets = {
   licenses: { path: '/licenses', load: () => import('../pages/Licenses') },
 };
 export async function hydrate() {
-  const inspection = document.querySelector<HTMLElement>('[data-inspection]');
-  if (inspection) {
-    const { default: Diagram } = await import('../components/CompositionDiagram');
-    const guide = JSON.parse(document.getElementById('inspection-guide')!.textContent!);
-    hydrateRoot(inspection, <Diagram guide={guide} variant="comparison" />, {
-      identifierPrefix: 'comparison-',
-    });
-    return;
-  }
   const root = document.querySelector<HTMLElement>('[data-widget]');
   if (!root) return;
   const widget = widgets[root.dataset.widget as keyof typeof widgets];

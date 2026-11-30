@@ -38,7 +38,7 @@ const KnowledgeBase: React.FC = () => {
         <a href="/knowledge/ideas.md" className="inline-flex min-h-11 items-center underline underline-offset-4">Markdown一覧</a>
         <a href="/knowledge/style-guides.json" className="inline-flex min-h-11 items-center underline underline-offset-4">デザインスタイルの用途 JSON</a>
         <a href="/knowledge/pattern-guides.json" className="inline-flex min-h-11 items-center underline underline-offset-4">UIパターンの用途 JSON</a>
-        <Link to="/composition" className="inline-flex min-h-11 items-center underline underline-offset-4 font-semibold">構図ガイド（120件・模式図）</Link>
+        <Link to="/composition" className="inline-flex min-h-11 items-center underline underline-offset-4 font-semibold">構図ガイド（36件・模式図）</Link>
       </div>
     </header>
     <section aria-labelledby="knowledge-search-heading" className="border-b border-ink-border py-6">

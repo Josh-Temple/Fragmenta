@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
-import { selectRows, results, pageSize, pageUrl } from '../atlas/list.mjs';
+import { selectRows, results, pageSize, pageSizeFor, pageUrl } from '../atlas/list.mjs';
 import { canonicalLocation } from '../atlas/paths.mjs';
 import { retiredCompositionRedirects } from '../atlas/composition-redirects.mjs';
 const require = createRequire(import.meta.url);
@@ -104,6 +104,14 @@ for (const [oldId, newId] of Object.entries(retiredRedirects)) {
   assert(redirects.includes('/composition/' + oldId + ' /composition/' + newId + ' 301'), 'missing 301 redirect: ' + oldId);
   assert(redirects.includes('/composition/' + oldId.toLowerCase() + ' /composition/' + newId + ' 301'), 'missing lowercase 301 redirect: ' + oldId);
 }
+const redirectLines = redirects.split('\n').map((l) => l.trim()).filter(Boolean);
+const firstDynamicIdx = redirectLines.findIndex((l) => /[:*]/.test(l.split(/\s+/)[0]));
+if (firstDynamicIdx !== -1) {
+  assert(
+    redirectLines.slice(firstDynamicIdx).every((l) => /[:*]/.test(l.split(/\s+/)[0])),
+    '_redirects must place all static rules before dynamic (:param / *) rules for Cloudflare Pages',
+  );
+}
 assert(read('_headers').includes('X-Content-Type-Options: nosniff'));
 assert(read('composition/C-001.html').includes('"@type":"TechArticle"'));
 assert.equal(pageUrl('search', 2, new URLSearchParams({ q: 'UI' })), '/search?q=UI&page=2');
@@ -136,7 +144,7 @@ if (process.argv.includes('--scale')) {
       samples.push(performance.now() - start);
     }
     const page = results(entries, 'composition', 1, new URLSearchParams(), true);
-    assert.equal((page.match(/class="specimen"/g) || []).length, 24);
+    assert.equal((page.match(/class="specimen"/g) || []).length, pageSizeFor('composition'));
     console.log(
       JSON.stringify({
         items: count,

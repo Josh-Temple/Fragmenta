@@ -610,6 +610,10 @@ dialog input {
   display: block;
   opacity: 0.96;
 }
+.hide-guides .plate .overlay {
+  display: none;
+  opacity: 0;
+}
 .caption {
   display: flex;
   align-items: center;
@@ -998,7 +1002,6 @@ dialog input {
   line-height: 1.8;
 }
 .reading h2,
-aside.compass h2,
 .home-band h2 {
   font: 500 1.12rem/1.4 var(--serif);
   margin: 0 0 8px;
@@ -1178,23 +1181,6 @@ aside.compass h2,
   padding-top: 2px;
   color: var(--muted);
 }
-.compass {
-  min-width: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--rule);
-  background: var(--surface);
-}
-.compass-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-.compass-head h2 {
-  margin: 0;
-  font-size: 1rem;
-}
-.compass-head span,
 .purpose-caption,
 .axis {
   font-size: 0.7rem;
@@ -1580,10 +1566,6 @@ aside.compass h2,
   .exhibit-section {
     min-width: 0;
     width: 100%;
-  }
-  .compass {
-    align-self: stretch;
-    padding: 12px;
   }
   .map {
     width: 100%;

@@ -76,7 +76,7 @@ const Composition: React.FC = () => {
     <header className="pt-6 pb-6 border-b border-ink-border">
       <Link to="/knowledge" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">知識ベースに戻る</Link>
       <h1 className="mt-2 text-3xl font-bold">構図を比較して学ぶ</h1>
-      <p className="mt-3 text-sm leading-relaxed text-ink-muted">全120件の編集下書きです。図は模式図で、制作経緯と権利を確認中です。厳密な正解・不正解や実証済みの心理効果を示すものではありません。</p>
+      <p className="mt-3 text-sm leading-relaxed text-ink-muted">厳選36件の編集下書きです。図は模式図で、制作経緯と権利を確認中です。厳密な正解・不正解や実証済みの心理効果を示すものではありません。</p>
       <a href="/knowledge/composition-guides.json" className="mt-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4">AI向け構造化JSON</a>
     </header>
     <section aria-labelledby="composition-find" className="py-5 border-b border-ink-border">
