@@ -2130,3 +2130,20 @@ dialog input {
     font-size: 0.7rem;
   }
 }
+
+.pair[data-mode='slider'] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.pair[data-mode='slider']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: var(--cobalt);
+  pointer-events: none;
+  z-index: 3;
+}

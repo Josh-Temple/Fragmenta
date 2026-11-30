@@ -111,9 +111,9 @@ export async function verifyAtlas({
     origin: new URL(baseUrl).origin,
     permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'],
   });
-  await click('[data-copy]');
+  await click('#ai-code [data-copy]');
   await wait(
-    'document.querySelector(".copy-status").innerText.includes("コピーしました")',
+    'document.querySelector("#ai-code .copy-status").innerText.includes("コピーしました")',
     'native Chromium copy',
   );
   assert.equal(
@@ -123,7 +123,7 @@ export async function verifyAtlas({
   await js(
     'Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("disabled")}}})',
   );
-  await click('[data-copy]');
+  await click('#ai-code [data-copy]');
   await wait('document.querySelector(".copy-text").open', 'copy fallback');
   await go('/composition');
   const covered = new Set(await js('[...document.querySelectorAll(".specimen")].map(x=>x.id)'));
@@ -158,8 +158,15 @@ export async function verifyAtlas({
     assert.equal(await js('document.querySelector(' + JSON.stringify('[data-inspect-mode="' + mode + '"]') + ').getAttribute("aria-pressed")'), 'true');
   }
   await go('/#/composition?id=C-106', '/composition/C-001');
+  await click('button[data-theme]');
+  const savedTheme = await js('document.documentElement.dataset.theme');
+  assert(savedTheme === 'dark' || savedTheme === 'light', 'theme button toggles html[data-theme]');
+  await go('/composition/C-001');
+  await js('document.querySelector("main h1").click()');
+  assert.equal(await js('document.documentElement.dataset.theme'), savedTheme, 'clicking page body must not toggle theme');
+  await js('localStorage.removeItem("fragmenta-theme"); delete document.documentElement.dataset.theme;');
   console.log(
-    'PASS Stage 2: 36 curated catalogue links, 15 purposes, C-001 clipboard, C-061 woodblock/compare/inspect modes, retired ID redirect, keyboard search and focus.',
+    'PASS Stage 2: 36 curated catalogue links, 15 purposes, C-001 clipboard, C-061 woodblock/compare/inspect modes, theme-click isolation, retired ID redirect, keyboard search and focus.',
   );
   await go('/styles?style=swiss', '/styles/swiss');
   await click('.compare-settings summary');
