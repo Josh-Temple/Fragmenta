@@ -66,7 +66,7 @@ for (const item of data.ideas) {
     if (!['style', 'pattern'].includes(ref.kind) || !ref.label) fail('Invalid reference: ' + item.id);
     const registry = ref.kind === 'style' ? styleIds : patternIds;
     if (!registry.has(ref.id)) fail('Reference missing in current source: ' + ref.kind + ':' + ref.id);
-    const href = 'https://fragmenta-brown.vercel.app/#/' +
+    const href = 'https://fragmenta-6ke.pages.dev/#/' +
       (ref.kind === 'style' ? 'styles?style=' + encodeURIComponent(ref.id) : 'p/' + encodeURIComponent(ref.id));
     if (ref.href !== href) fail('Noncanonical existing link: ' + item.id + ' -> ' + ref.href);
     if (!doc.includes('[' + ref.label + '](' + href + ')')) fail('Missing Markdown existing link: ' + item.id);

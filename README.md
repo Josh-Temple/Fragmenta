@@ -10,21 +10,15 @@ The project is intentionally more than an inspiration board. Each gallery item s
 
 ## Production
 
-Fragmenta is deployed to Vercel from the GitHub repository.
+Fragmenta is a UI design reference with illustrated composition guides, design styles, interactive UI patterns, and practical tools.
 
-- Production: https://fragmenta-brown.vercel.app
-- Production branch: `main`
-- Pull requests: manual Vercel Preview Deployments only (see `docs/DEPLOYMENT_POLICY.md`); automatic Git deployments are disabled
-- Production is public; previews require Vercel authentication
-- Framework: Vite
-- Node.js: 22.x
-- Install for this locked candidate: `npm ci` (source-controlled in `vercel.json`)
-- Build: `npm run build`
-- Output: `dist`
+- Public site: [fragmenta-6ke.pages.dev](https://fragmenta-6ke.pages.dev/)
+- Host: Cloudflare Pages, project `fragmenta`
+- Source: this repository, production branch `main`
+- Build: Node.js 22, `npm ci`, then `npm run build` to generate `dist/`
+- Release: manual Direct Upload of an approved revision
 
-GitHub remains the source of truth. Vercel is the deployment and preview environment. The app intentionally remains a standard Vite build rather than depending on Vercel-specific runtime features, so it can be moved to another static host if needed.
-
-The 18-pattern gallery has been published to Production; successful deployment is not independent proof of browser acceptance, license clearance, or CI enforcement. See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for the deployment policy and workflow.
+See the [deployment guide](docs/DEPLOYMENT.md) and [deployment policy](docs/DEPLOYMENT_POLICY.md).
 
 ## Current capabilities
 

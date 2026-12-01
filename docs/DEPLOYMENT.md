@@ -1,84 +1,32 @@
 # Deployment
 
-## Decision
+[Fragmenta production](https://fragmenta-6ke.pages.dev/) is public on Cloudflare Pages. The Pages project is `fragmenta`, and its production branch is `main`. [GitHub](https://github.com/Josh-Temple/Fragmenta) hosts the source, pull requests, and CI.
 
-Fragmenta uses **GitHub as the source of truth** and **Vercel as the deployment platform**.
+## Build and review
 
-The repository should remain deployable as a conventional Vite static application. Vercel is the preferred operational environment, not a required application runtime.
+Check out the exact candidate SHA in a clean working tree using Node.js 22.
 
-## Environments
-
-### Production
-
-- Source branch: `main`
-- URL: https://fragmenta-brown.vercel.app
-- Access: public
-- Deployment: manual only. A Production deployment requires separate, explicit approval of the integrated PR and the exact release SHA (see `docs/DEPLOYMENT_POLICY.md`). Automatic Git deployments are disabled via `git.deploymentEnabled: false` in `vercel.json`.
-
-### Preview
-
-- Source: pull requests / non-production branches
-- Deployment: manual, on-demand Vercel Preview Deployment for one reviewed candidate SHA (see `docs/DEPLOYMENT_POLICY.md`). Automatic Git deployments are disabled.
-- Access: Vercel authentication is enabled
-- Purpose: visual and interaction review before merge
-
-Preview deployments are particularly important for Fragmenta because a successful type-check and build do not prove that a visual pattern looks or behaves correctly on a real browser or mobile device.
-
-## Build contract
-
-The lockfile-bearing candidate declares:
-
-- Framework: Vite
-- Node.js: 22.x
-- Install command: `npm ci`, provided by the candidate's `vercel.json`
-- Build command: `npm run build`
-- Output directory: `dist`
-
-GitHub Actions independently runs:
-
-```bash
+```sh
 npm ci
-npx tsc --noEmit
 npm run build
+npm run preview
 ```
 
-Verify the effective install command in the build events for the exact deployment. A configured command alone does not prove it ran. The existing Production deployment and its older build contract remain separate until a release is verified.
+The build runs the repository's validation scripts and writes the static site to `dist/`. Review key interactions in the built site on desktop and mobile. GitHub CI also runs browser smoke tests.
 
-A change must pass the applicable CI and authenticated Preview acceptance before release. In the current release candidate, dependency-risk handling and rollback/operator confirmation are also required; a green build or a READY deployment does not override those gates.
+The build generates the sitemap, canonical HTML, machine-readable catalog, and Cloudflare Pages redirects in `dist/`. Clean URLs such as `/p/:id` and legacy hash URLs are supported. Upload the entire directory to preserve redirects and assets.
 
-## Routing
+## Manual production release
 
-Fragmenta currently uses `HashRouter`.
+Follow the [deployment policy](DEPLOYMENT_POLICY.md) before uploading. The Pages project uses Direct Upload and has no Git source connected.
 
-This keeps client-side routes such as pattern details usable on static hosting without requiring Vercel-specific rewrite rules. The general detail route is `/p/:id`, with legacy `/a/:id` support retained for compatibility.
+1. Verify the current Pages project and production branch, the approved SHA, and the previous successful production deployment for rollback.
+2. From the clean checkout of the approved SHA, build `dist/` and upload it with an authenticated Wrangler session for the project account.
 
-Do not add a Vercel-specific SPA rewrite merely to support the current router.
+   ```sh
+   npx wrangler pages deploy dist --project-name fragmenta --branch main --commit-hash "$(git rev-parse HEAD)"
+   ```
 
-## Portability
+3. Check that Pages reports a successful production deployment with the approved SHA. Open the public alias and verify the home page, a direct detail URL, and the sitemap. Record the deployment ID and results.
 
-Avoid introducing Vercel-only application dependencies unless a concrete feature requires them.
-
-The preferred boundary is:
-
-- GitHub: source, history, pull requests, review, CI
-- Vercel: Preview Deployments and Production Deployment
-- Vite output: portable static artifact in `dist`
-
-If Fragmenta later needs server-side APIs or other runtime capabilities, evaluate those requirements separately rather than coupling the current static gallery to a hosting vendor in advance.
-
-## Release workflow
-
-1. Create a focused branch.
-2. Implement the pattern or gallery change.
-3. Open a pull request.
-4. Wait for GitHub CI.
-5. Review the exact Vercel Preview Deployment, especially on mobile for visual changes. Keep authentication enabled.
-6. Confirm security-risk handling, the current Production alias, the rollback target, and the authorized operator before merging the single release candidate to `main`.
-7. Confirm the manually requested Production Deployment reaches `READY`, serves the actual new `main` SHA, and ran the locked install/build.
-8. Verify the application and key interactions on Production independently. If rendering differs from the accepted Preview, treat the release as incomplete and follow the verified recovery procedure.
-
-## Source-controlled install command
-
-The candidate contains a small `vercel.json` that sets `installCommand` to `npm ci`. This applies the locked dependency contract to new deployments built from this source without changing project-wide settings for an older source that lacks a lockfile.
-
-No rewrite is needed for `HashRouter`. Do not infer rollback authorization or a successful rollback from this file; recovery must use the confirmed deployment, alias, and operator procedure.
+Cloudflare's [Direct Upload documentation](https://developers.cloudflare.com/pages/get-started/direct-upload/) covers deployment from the CLI and dashboard.

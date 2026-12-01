@@ -146,7 +146,7 @@
           "kind": "style",
           "id": "bauhaus",
           "label": "バウハウス（同時代の造形思想の対照）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=bauhaus"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=bauhaus"
         }
       ],
       "editorial": {
@@ -208,7 +208,7 @@
           "kind": "style",
           "id": "scandinavian",
           "label": "北欧モダン（現代的な方向性との比較）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=scandinavian"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=scandinavian"
         }
       ],
       "editorial": {
@@ -305,7 +305,7 @@
           "kind": "style",
           "id": "memphis",
           "label": "メンフィス（表現豊かな様式の比較）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=memphis"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=memphis"
         }
       ],
       "editorial": {
@@ -543,7 +543,7 @@
           "kind": "style",
           "id": "cyberpunk",
           "label": "サイバーパンク（世界観の対照）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=cyberpunk"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=cyberpunk"
         }
       ],
       "editorial": {
@@ -1260,7 +1260,7 @@
           "kind": "style",
           "id": "minimalism",
           "label": "ミニマリズム（情報密度との比較）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=minimalism"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=minimalism"
         }
       ],
       "relations": [
@@ -1709,7 +1709,7 @@
           "kind": "style",
           "id": "editorial",
           "label": "エディトリアル（文字表現の比較）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=editorial"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=editorial"
         }
       ],
       "editorial": {
@@ -2492,7 +2492,7 @@
           "kind": "style",
           "id": "glass",
           "label": "グラスモーフィズム（質感の例）",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=glass"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=glass"
         }
       ],
       "editorial": {
@@ -3430,7 +3430,7 @@
           "kind": "pattern",
           "id": "inline-validation",
           "label": "入力エラーの実装例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/inline-validation"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/inline-validation"
         }
       ],
       "editorial": {
@@ -4036,7 +4036,7 @@
           "kind": "pattern",
           "id": "morph-fab",
           "label": "形状変化の実装例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/morph-fab"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/morph-fab"
         }
       ],
       "editorial": {
@@ -4218,7 +4218,7 @@
           "kind": "pattern",
           "id": "smart-skeleton",
           "label": "読み込み状態の実装例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/smart-skeleton"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/smart-skeleton"
         }
       ],
       "editorial": {
@@ -4433,7 +4433,7 @@
           "kind": "pattern",
           "id": "metric-summary",
           "label": "数値の表示パターン",
-          "href": "https://fragmenta-brown.vercel.app/#/p/metric-summary"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/metric-summary"
         }
       ],
       "editorial": {
@@ -4647,7 +4647,7 @@
           "kind": "pattern",
           "id": "metric-summary",
           "label": "小さな指標表示の参考",
-          "href": "https://fragmenta-brown.vercel.app/#/p/metric-summary"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/metric-summary"
         }
       ],
       "editorial": {
@@ -5172,7 +5172,7 @@
           "kind": "pattern",
           "id": "readable-article",
           "label": "出典のある読み物の例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/readable-article"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/readable-article"
         }
       ],
       "editorial": {
@@ -5587,7 +5587,7 @@
           "kind": "pattern",
           "id": "breadcrumb-trail",
           "label": "ナビゲーションの実装例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/breadcrumb-trail"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/breadcrumb-trail"
         }
       ],
       "relations": [
@@ -6262,7 +6262,7 @@
           "kind": "pattern",
           "id": "glitch-text",
           "label": "継続アニメーションの注意点",
-          "href": "https://fragmenta-brown.vercel.app/#/p/glitch-text"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/glitch-text"
         }
       ],
       "editorial": {
@@ -7244,7 +7244,7 @@
           "kind": "pattern",
           "id": "article-table-of-contents",
           "label": "長い制度解説の目次例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/article-table-of-contents"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/article-table-of-contents"
         }
       ],
       "editorial": {
@@ -7677,7 +7677,7 @@
           "kind": "pattern",
           "id": "readable-article",
           "label": "読み物レイアウトの例",
-          "href": "https://fragmenta-brown.vercel.app/#/p/readable-article"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/readable-article"
         }
       ],
       "relations": [
@@ -8479,7 +8479,7 @@
           "kind": "pattern",
           "id": "readable-article",
           "label": "文字の読みやすさの比較",
-          "href": "https://fragmenta-brown.vercel.app/#/p/readable-article"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/readable-article"
         }
       ],
       "editorial": {
@@ -9048,7 +9048,7 @@
           "kind": "style",
           "id": "minimalism",
           "label": "既存のスタイル定義例",
-          "href": "https://fragmenta-brown.vercel.app/#/styles?style=minimalism"
+          "href": "https://fragmenta-6ke.pages.dev/#/styles?style=minimalism"
         }
       ],
       "editorial": {
@@ -9531,7 +9531,7 @@
           "kind": "pattern",
           "id": "responsive-data-table",
           "label": "コード・実例の構造",
-          "href": "https://fragmenta-brown.vercel.app/#/p/responsive-data-table"
+          "href": "https://fragmenta-6ke.pages.dev/#/p/responsive-data-table"
         }
       ],
       "editorial": {
