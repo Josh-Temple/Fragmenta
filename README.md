@@ -2,7 +2,7 @@
 
 **A live gallery for inspecting web UI patterns, generated code, and AI prompts.**
 
-**Rights notice:** Viewing or copying an example is not a license. As of this release, none of the 18 patterns has an active reuse grant. MIT is a chosen future license for individually cleared code, not a current blanket permission. See the in-app Licensing information before using an example.
+**Pattern license:** Exported pattern implementation code and its example text are available under MIT. Preserve the copyright and permission notice in copies. This grant excludes the site application and third-party dependencies.
 
 Fragmenta began as a CSS and JavaScript animation gallery. It now uses the same preview-and-copy workflow for motion, microinteractions, visual styles, component treatments, layouts, and text or visual effects.
 

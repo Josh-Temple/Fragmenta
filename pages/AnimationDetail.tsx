@@ -11,7 +11,7 @@ type Props = { relatedEntries?: { id: string; titleJa: string }[] };
 const PatternDetail: React.FC<Props> = ({ relatedEntries = [] }) => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const [activeTab, setActiveTab] = useState<'code' | 'prompt' | 'parameters'>('parameters');
+  const [activeTab, setActiveTab] = useState<'code' | 'prompt' | 'parameters'>('code');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [motionPaused, setMotionPaused] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -177,18 +177,15 @@ const PatternDetail: React.FC<Props> = ({ relatedEntries = [] }) => {
             {copyStatus === 'error' ? 'コピーできませんでした。文章を選択してコピーするか、ブラウザのクリップボード設定を確認してください。' : copyStatus === 'success' ? 'クリップボードにコピーしました。' : ''}
           </p>
           {activeTab === 'code' && (
-            <details className="mb-3 text-xs text-ink-muted">
-              <summary className="cursor-pointer min-h-11 flex items-center">コピーしても再利用の許諾は得られません（原文）</summary>
-              <p lang="en" className="mt-1">No reuse license granted for this code. Copying does not grant rights.</p>
-            </details>
+            <p>MITライセンス · 商用利用・改変・再配布可</p>
           )}
-          <button
+          {activeTab !== 'parameters' && <button
             title={activeTab === 'prompt' ? 'AIへの指示文をコピー' : 'コードをコピー'}
             onClick={() => handleCopy(activeCopyText)}
             className="min-h-11 px-5 py-2.5 border border-ink bg-ink text-paper hover:opacity-90 text-xs font-semibold inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {copyStatus === 'success' ? 'コピーしました' : activeTab === 'prompt' ? 'AIへの指示文をコピー' : 'コードをコピー'}
-          </button>
+          </button>}
         </div>
 
         {activeTab === 'parameters' && (
@@ -289,9 +286,7 @@ const PatternDetail: React.FC<Props> = ({ relatedEntries = [] }) => {
             )}
 
             <div role="note" className="border border-ink-border bg-surface p-3.5 text-xs leading-relaxed text-ink">
-              <details><summary className="cursor-pointer font-semibold min-h-11 flex items-center">このコードの再利用は許諾されていません。コピーしても、利用・改変・再配布の許可は得られません。（原文）</summary>
-                <p lang="en" className="mt-1"><strong>Reuse rights: {rightsStatus}.</strong> This pattern is not currently licensed for reuse. Copying text does not grant permission to use, modify, or redistribute it.</p>
-              </details>
+              <p>コードと例文はMITライセンスで利用できます。配布時には著作権表示と許諾文を保持してください。</p>
               <Link to="/licenses" className="text-primary underline underline-offset-2">権利の確認状況と適用範囲を見る</Link>
             </div>
           </section>
@@ -300,9 +295,7 @@ const PatternDetail: React.FC<Props> = ({ relatedEntries = [] }) => {
         {activeTab === 'code' && (
           <section className="py-2">
             <div role="note" className="mb-3 border border-ink-border bg-surface p-3.5 text-xs leading-relaxed text-ink">
-              <details><summary className="cursor-pointer font-semibold min-h-11 flex items-center">コードの再利用許諾は未確認です。コピーは、表示中の文字列をクリップボードに転送する操作です。（原文）</summary>
-                <p lang="en" className="mt-1"><strong>Reuse permission not verified ({rightsStatus}).</strong> Copy code transfers the displayed text to your clipboard only; it is not a license grant.</p>
-              </details>
+              <p>コードと例文はMITライセンスで利用できます。配布時には著作権表示と許諾文を保持してください。</p>
               <Link to="/licenses" className="text-primary underline underline-offset-2">権利・利用条件を読む</Link>
             </div>
             <div className="bg-surface p-4 border border-ink-border relative">
