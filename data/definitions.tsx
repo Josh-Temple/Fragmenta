@@ -1,3 +1,4 @@
+import { patternLicense } from './pattern-license';
 import { PatternDefinition, PatternKind } from '../types';
 import { elasticButton } from './animations/elastic-button';
 import { smartSkeleton } from './animations/smart-skeleton';
@@ -10,7 +11,7 @@ import { editorialSplitLayout } from './patterns/editorial-split-layout';
 
 import { practicalPatterns } from './patterns/practical-patterns';
 
-export const definitions: Record<string, PatternDefinition> = {
+const originals: Record<string, PatternDefinition> = {
   ...practicalPatterns,
   'elastic-button': elasticButton,
   'smart-skeleton': smartSkeleton,
@@ -21,6 +22,14 @@ export const definitions: Record<string, PatternDefinition> = {
   'warm-neo-brutalist-editorial': warmNeoBrutalistEditorial,
   'editorial-split-layout': editorialSplitLayout,
 };
+
+export const definitions: Record<string, PatternDefinition> = Object.fromEntries(Object.entries(originals).map(([id, def]) => [id, {
+  ...def,
+  generateCode(values: Record<string,number>) {
+    const notice = id === 'glass-tilt' ? '/*\n'+patternLicense+'\n*/' : '<!--\n'+patternLicense+'\n-->';
+    return def.generateCode(values)+'\n\n'+notice;
+  },
+}]));
 
 export const patternKindLabels: Record<PatternKind, string> = {
   motion: '動き', interaction: '操作', style: 'スタイル',

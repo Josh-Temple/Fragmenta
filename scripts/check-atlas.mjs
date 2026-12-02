@@ -69,7 +69,8 @@ for (const i of items) {
     assert.equal(doc.editorial.evidenceStatus, 'not_checked');
   }
   if (i.section === 'browse') {
-    assert.equal(doc.rights.grantActive, false);
+    assert.equal(doc.rights.grantActive, true);
+    assert(doc.defaultCode.includes('Copyright (c) 2026 Josh Temple'));
     assert(doc.defaultCode && doc.defaultPrompt.includes('再利用'));
   }
 }
