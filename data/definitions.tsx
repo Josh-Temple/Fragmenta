@@ -29,6 +29,16 @@ export const definitions: Record<string, PatternDefinition> = Object.fromEntries
     const notice = id === 'glass-tilt' ? '/*\n'+patternLicense+'\n*/' : '<!--\n'+patternLicense+'\n-->';
     return def.generateCode(values)+'\n\n'+notice;
   },
+  ...(def.generateCodes ? {
+    generateCodes(values: Record<string,number>) {
+      const out = def.generateCodes!(values);
+      return {
+        html: out.html + '\n\n<!--\n' + patternLicense + '\n-->',
+        tailwind: out.tailwind + '\n\n<!--\n' + patternLicense + '\n-->',
+        react: out.react + '\n\n/*\n' + patternLicense + '\n*/',
+      };
+    },
+  } : {}),
 }]));
 
 export const patternKindLabels: Record<PatternKind, string> = {
