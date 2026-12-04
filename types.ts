@@ -2,6 +2,43 @@ import React from 'react';
 
 export type ParamType = 'number' | 'color';
 
+export type PatternViewport = 'mobile' | 'tablet' | 'desktop';
+export type PatternTheme = 'light' | 'dark';
+export type PatternCodeFormat = 'html' | 'tailwind' | 'react';
+
+export interface PatternStateOption {
+  id: string;
+  label: string;
+}
+
+export interface PatternComparison {
+  changedElement: string;
+  badLabel?: string;
+  goodLabel?: string;
+  badReason: string;
+  goodReason: string;
+}
+
+export interface PatternVerification {
+  contrastAA: boolean;
+  keyboardTested: boolean;
+  touchTarget44: boolean;
+  reducedMotion: boolean;
+  responsive360: boolean;
+  zeroDepsHtml: boolean;
+  bilingualTested?: boolean;
+  verifiedDate: string;
+}
+
+export interface PatternPreviewProps {
+  values: Record<string, number>;
+  paused?: boolean;
+  theme?: PatternTheme;
+  state?: string;
+  compare?: 'good' | 'bad';
+  xray?: boolean;
+}
+
 export type PatternKind =
   | 'motion'
   | 'interaction'
@@ -45,9 +82,10 @@ export interface PatternDefinition {
   title: string;
   description: string;
   params: PatternParam[];
-  Preview: React.FC<{ values: Record<string, number>; paused?: boolean }>;
+  Preview: React.FC<PatternPreviewProps>;
   continuousMotion?: boolean;
   generateCode: (values: Record<string, number>) => string;
+  generateCodes?: (values: Record<string, number>) => Record<PatternCodeFormat, string>;
   generatePrompt: (values: Record<string, number>) => string;
   tags: string[];
   category: PatternCategory;
@@ -57,6 +95,11 @@ export interface PatternDefinition {
    * legacy animation definitions are mapped from category by getPatternKind().
    */
   kind?: PatternKind;
+
+  states?: PatternStateOption[];
+  comparison?: PatternComparison;
+  xrayNotes?: string[];
+  verification?: PatternVerification;
 
   performanceScore: number;
   a11yScore: string;

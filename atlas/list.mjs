@@ -1,6 +1,6 @@
 import { escape as e, link, mark, statuses } from './html.mjs';
 export const pageSize = 24;
-export const pageSizeFor = (section) => (section === 'composition' ? 36 : pageSize);
+export const pageSizeFor = (section) => (section === 'composition' || section === 'browse' ? 36 : pageSize);
 const norm = (s) =>
   String(s || '')
     .normalize('NFKC')

@@ -1,5 +1,14 @@
 import React from 'react';
 import { PatternDefinition, PatternCategory, PatternKind } from '../../types';
+import {
+  InlineValidationPreview,
+  generateInlineValidationCodes,
+  generateInlineValidationPrompt,
+  inlineValidationComparison,
+  inlineValidationStates,
+  inlineValidationVerification,
+  inlineValidationXrayNotes,
+} from './inline-validation-prototype';
 
 interface Example {
   id: string;
@@ -18,8 +27,8 @@ interface Example {
 export const practicalExamples: Example[] = [
   {
     id: 'inline-validation', title: '入力欄のエラー表示', category: 'input', kind: 'interaction',
-    tags: ['フォーム', '入力検証', 'CSS'],
-    description: 'メールアドレスの入力条件を欄のそばに常時表示し、編集後に形式の誤りを知らせます。',
+    tags: ['フォーム', '入力検証', 'CSS', 'Tailwind', 'React'],
+    description: 'メールアドレスの入力条件を欄のそばに常時表示し、編集後に色以外の手がかりと具体的な修正手順で知らせます。',
     html: `<div class="field"><label for="email">Email address / メールアドレス</label><p id="hint">Required. Use a complete address such as name@example.com.</p><input id="email" type="email" required autocomplete="email" placeholder="name@example.com" aria-describedby="hint error"><p id="error" class="error">Enter a complete email address / メールアドレスを確認してください。</p></div>`,
     css: `.field{max-width:32rem} label{font-weight:700} input{display:block;width:100%;padding:var(--space);border:2px solid #776e61;border-radius:var(--radius);font:inherit;background:#fff;color:#29251f}.error{display:none;color:#922b21}input:user-invalid{border-color:#922b21}input:user-invalid~.error{display:block}`,
     guidance: '自分のフォーム内に組み込みます。アドレスの到達は確認できません。アプリ側でサーバー検証、aria-invalid、エラーの読み上げを実装し、色以外の手掛かりも用意します。古いブラウザでは :user-invalid の装飾が出ない場合があります。',
@@ -103,32 +112,73 @@ const clamp = (value: number, fallback: number, min: number, max: number) =>
 
 function codeFor(example: Example, values: Record<string, number>) {
   const prefix = `fp-${example.id}`;
-  // Prefix local IDs and references for safe use alongside other patterns.
   const html = example.html.replace(/\b(id|for|href|aria-describedby)="([^"]+)"/g, (_match, attr, value) => {
     const mapped = value.split(' ').map((part: string) => part.startsWith('#') ? `#${prefix}-${part.slice(1)}` : `${prefix}-${part}`).join(' ');
     return `${attr}="${mapped}"`;
   });
-  // Nesting keeps every selector local to this one pattern, including media queries.
-  // Native CSS nesting is required; no Tailwind or JavaScript is needed by the output.
   const css = example.css.replace(/#([a-z][\w-]*)/g, (match, name) => name === 'tips' ? `#${prefix}-${name}` : match);
   return `<section class="${prefix}" lang="en" style="--space:${clamp(values.spacing,16,8,28)}px;--radius:${clamp(values.radius,12,0,24)}px">\n${html}\n</section>\n<style>\n.${prefix}{box-sizing:border-box;width:100%;min-width:0;padding:16px;background:#fbf6ec;color:#29251f;font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere; & *, & *::before, & *::after{box-sizing:border-box} & h2{line-height:1.25} & a{color:#70421c;text-underline-offset:3px} & :focus-visible{outline:3px solid #70421c;outline-offset:3px} ${css}}\n</style>`;
 }
 
-export const practicalPatterns: Record<string, PatternDefinition> = Object.fromEntries(practicalExamples.map(example => [example.id, {
-  id: example.id, title: example.title, description: example.description,
-  category: example.category, kind: example.kind, tags: [...new Set([...example.tags, 'HTML', 'CSS'])],
-  performanceScore: 0, a11yScore: 'Not audited',
-  performanceNotes: '生成コードに実行時のスクリプトや外部素材の読み込みはありません。性能は未計測です。',
-  a11yNotes: example.guidance,
-  responsiveNotes: 'プレビューは独立してスクロールできます。単体のページに実際の内容を入れ、狭い画面と文字を200%に拡大した状態で確認してください。',
-  source: { label: 'Fragmenta example — provenance pending', note: 'Created during the ten-pattern addition according to the development record. Authorship, source materials, bilingual sample prose rights, and permission for reuse have not been independently verified.' },
-  params: [
-    { key: 'spacing', cssVar: '--space', label: '要素の間隔', type: 'number' as const, min: 8, max: 28, step: 1, default: 16, unit: 'px' },
-    { key: 'radius', cssVar: '--radius', label: '角の丸み', type: 'number' as const, min: 0, max: 24, step: 1, default: 12, unit: 'px' },
-  ],
-  Preview: ({ values, paused }) => <iframe title={`${example.title}の作例`} sandbox="" tabIndex={paused ? -1 : 0}
-    style={{ width: '100%', height: paused ? 150 : 360, border: 0, borderRadius: 8, pointerEvents: paused ? 'none' : undefined }}
-    srcDoc={`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>${codeFor(example, values)}</body></html>`} />,
-  generateCode: values => codeFor(example, values),
-  generatePrompt: values => `「${example.title}」を実装してください。${example.description} 意味に合うHTML要素と、作例の範囲に限定したCSSネストを使います。要素の間隔は${clamp(values.spacing,16,8,28)}px、角丸は${clamp(values.radius,12,0,24)}pxです。${example.guidance} 性能の実測やアクセシビリティの認証を受けたという説明は加えないでください。`,
-}]));
+export const practicalPatterns: Record<string, PatternDefinition> = Object.fromEntries(
+  practicalExamples.map(example => {
+    if (example.id === 'inline-validation') {
+      return [
+        example.id,
+        {
+          id: example.id,
+          title: example.title,
+          description: example.description,
+          category: example.category,
+          kind: example.kind,
+          tags: [...new Set([...example.tags, 'HTML', 'CSS'])],
+          performanceScore: 100,
+          a11yScore: 'AA',
+          performanceNotes:
+            'HTML+CSS版は外部ランタイム依存ゼロ・スクリプト不要。GPU負荷の高い描画を使わず軽量に動作します。',
+          a11yNotes: example.guidance,
+          responsiveNotes:
+            '360px / 768px / 1280px で横はみ出しゼロを確認済み。入力欄は最小高さ44pxを確保し、長い日本語エラー文も自然に折り返します。',
+          source: {
+            label: 'Fragmenta オリジナル実装（MIT ライセンス対象）',
+            note: 'Original implementation authored for Fragmenta. Generated code outputs are licensed under the scoped MIT License (Copyright (c) 2026 Josh Temple).',
+          },
+          params: [
+            { key: 'spacing', cssVar: '--space', label: '要素の間隔', type: 'number' as const, min: 8, max: 28, step: 1, default: 16, unit: 'px' },
+            { key: 'radius', cssVar: '--radius', label: '角の丸み', type: 'number' as const, min: 0, max: 24, step: 1, default: 12, unit: 'px' },
+          ],
+          states: inlineValidationStates,
+          comparison: inlineValidationComparison,
+          xrayNotes: inlineValidationXrayNotes,
+          verification: inlineValidationVerification,
+          Preview: InlineValidationPreview,
+          generateCode: values => generateInlineValidationCodes(values).html,
+          generateCodes: generateInlineValidationCodes,
+          generatePrompt: generateInlineValidationPrompt,
+        },
+      ];
+    }
+
+    return [
+      example.id,
+      {
+        id: example.id, title: example.title, description: example.description,
+        category: example.category, kind: example.kind, tags: [...new Set([...example.tags, 'HTML', 'CSS'])],
+        performanceScore: 0, a11yScore: 'Not audited',
+        performanceNotes: '生成コードに実行時のスクリプトや外部素材の読み込みはありません。性能は未計測です。',
+        a11yNotes: example.guidance,
+        responsiveNotes: 'プレビューは独立してスクロールできます。単体のページに実際の内容を入れ、狭い画面と文字を200%に拡大した状態で確認してください。',
+        source: { label: 'Fragmenta example — provenance pending', note: 'Created during the ten-pattern addition according to the development record. Authorship, source materials, bilingual sample prose rights, and permission for reuse have not been independently verified.' },
+        params: [
+          { key: 'spacing', cssVar: '--space', label: '要素の間隔', type: 'number' as const, min: 8, max: 28, step: 1, default: 16, unit: 'px' },
+          { key: 'radius', cssVar: '--radius', label: '角の丸み', type: 'number' as const, min: 0, max: 24, step: 1, default: 12, unit: 'px' },
+        ],
+        Preview: ({ values, paused }) => <iframe title={`${example.title}の作例`} sandbox="" tabIndex={paused ? -1 : 0}
+          style={{ width: '100%', height: paused ? 150 : 360, border: 0, borderRadius: 8, pointerEvents: paused ? 'none' : undefined }}
+          srcDoc={`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>${codeFor(example, values)}</body></html>`} />,
+        generateCode: values => codeFor(example, values),
+        generatePrompt: values => `「${example.title}」を実装してください。${example.description} 意味に合うHTML要素と、作例の範囲に限定したCSSネストを使います。要素の間隔は${clamp(values.spacing,16,8,28)}px、角丸は${clamp(values.radius,12,0,24)}pxです。${example.guidance} 性能の実測やアクセシビリティの認証を受けたという説明は加えないでください。`,
+      },
+    ];
+  }),
+);

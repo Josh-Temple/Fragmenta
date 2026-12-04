@@ -47,12 +47,19 @@ const panel = rect(40, 27, 220, 147, '#f8f4e8');
 const shapes = {
   'inline-validation':
     panel +
-    lines(60, 61, 1, 66) +
-    rect(60, 81, 179, 35, ink) +
-    rect(62, 83, 175, 31, paper) +
-    line(186, 97, 191, 104, red) +
-    line(191, 104, 201, 91, red) +
-    lines(60, 130, 1, 100),
+    rect(56, 44, 78, 7, ink, 2) +
+    rect(142, 44, 24, 7, red, 2) +
+    rect(56, 58, 124, 4, '#9b9890', 2) +
+    rect(56, 72, 188, 42, red, 6) +
+    rect(58, 74, 184, 38, paper, 4) +
+    rect(70, 90, 114, 6, ink, 2) +
+    circle(226, 93, 9, red) +
+    rect(224.5, 88, 3, 6, paper, 1) +
+    circle(226, 97.5, 1.5, paper) +
+    rect(56, 124, 188, 28, '#f4e6e2', 4) +
+    rect(56, 124, 4, 28, red, 2) +
+    rect(68, 134, 146, 5, red, 2) +
+    rect(68, 143, 92, 4, '#4c4f57', 2),
   'article-table-of-contents':
     panel + rect(59, 48, 4, 105, red) + lines(73, 55, 3, 45) + lines(145, 58, 9, 85),
   'readable-article': panel + text(66, 78, 'Aa', 43) + lines(67, 96, 6, 150),
@@ -126,7 +133,7 @@ const patternArt = (id) => {
 
 // Structural guides follow the edges, axes or baselines of the specific cover.
 const guides = {
-  'inline-validation': 'M60 0v200M0 81h300',
+  'inline-validation': 'M56 0v200M244 0v200M0 72h300M0 114h300M0 124h300',
   'article-table-of-contents': 'M59 0v200M145 0v200',
   'readable-article': 'M66 0v200M0 78h300',
   'native-faq': 'M60 0v200M0 72h300M0 112h300',
