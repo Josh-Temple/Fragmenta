@@ -48,6 +48,64 @@ const itemLink = (id, reason = '') => {
   const r = byId.get(id);
   return r ? '<li>' + link(r.path, r.title) + ' ' + e(reason) + '</li>' : '';
 };
+function promptToolkit(g) {
+  const spec = g.aiPromptSpec;
+  if (!spec) return '';
+  const tokensText = spec.primaryTokens.join(', ');
+  const modes = [
+    ['tokens', '英語トークン', tokensText],
+    ['still', '静止画EN', spec.templates.stillEn],
+    ...(spec.templates.videoEn ? [['video', '動画EN', spec.templates.videoEn]] : []),
+    ['ja', '日本語', g.aiInstruction],
+  ];
+  const buttons = modes
+    .map(
+      ([key, label, val], i) =>
+        '<button type="button" data-prompt-tab="' +
+        key +
+        '" data-prompt-target="ai-prompt-en" data-prompt-value="' +
+        e(val) +
+        '" aria-pressed="' +
+        (i === 0 ? 'true' : 'false') +
+        '">' +
+        e(label) +
+        '</button>',
+    )
+    .join('');
+  const chips = (arr, cls) =>
+    arr && arr.length
+      ? '<div class="prompt-chips">' +
+        arr.map((t) => '<span class="prompt-chip ' + cls + '">' + e(t) + '</span>').join('') +
+        '</div>'
+      : '';
+  const mods = [
+    ...(spec.modifiers?.lens || []),
+    ...(spec.modifiers?.lighting || []),
+    ...(spec.modifiers?.motion || []),
+  ];
+  return (
+    '<div class="prompt-toolkit" data-prompt-group>' +
+    '<div class="seg-group prompt-tabs" role="group" aria-label="AIプロンプト形式の切替">' +
+    buttons +
+    '</div>' +
+    '<pre class="ai-preview" id="ai-prompt-en" lang="en">' +
+    e(tokensText) +
+    '</pre>' +
+    '<div class="sheet-actions"><button class="action" type="button" data-copy-prompt="ai-prompt-en">英語プロンプトをコピー</button><span class="copy-status" role="status"></span></div>' +
+    '<div class="prompt-meta">' +
+    '<div><h3>避けるべき曖昧語 (Avoid)</h3>' +
+    chips(spec.avoidTokens, 'prompt-chip-avoid') +
+    '</div>' +
+    (spec.negativeHints?.length
+      ? '<div><h3>崩れ防止ヒント (Guard)</h3>' + chips(spec.negativeHints, 'prompt-chip-guard') + '</div>'
+      : '') +
+    (mods.length
+      ? '<div><h3>相性の良い修飾語 (Lens / Light / Motion)</h3>' + chips(mods, 'prompt-chip-mod') + '</div>'
+      : '') +
+    '</div></div>'
+  );
+}
+
 function copy(text, id = 'brief') {
   return (
     '<details class="copy-text"><summary>判断材料の全文</summary><pre id="' +
@@ -224,7 +282,26 @@ function composition(item) {
     '<section class="sheet-block"><h2>よくある失敗・確認点</h2>' +
     (g.pitfalls?.length ? bulletList(g.pitfalls) : primaryCaution ? para(primaryCaution) : '') +
     para(review.checkJa) +
-    '</section></div><div class="sheet-col sheet-ai"><div class="sheet-ai-head"><h2>AIへの配置指示</h2><a class="sheet-jump" href="#ai-code" data-jump-view="ai-code">全文・コピーへ →</a></div><pre class="ai-preview" id="ai-visual-preview">' +
+    '</section></div><div class="sheet-col sheet-ai" data-prompt-group><div class="sheet-ai-head"><h2>AIへの配置指示</h2><a class="sheet-jump" href="#ai-code" data-jump-view="ai-code">全文・英語語彙へ →</a></div>' +
+    (g.aiPromptSpec
+      ? '<div class="seg-group prompt-tabs" role="group" aria-label="表示形式の切替">' +
+        '<button type="button" data-prompt-tab="ja" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+        e(g.aiInstruction) +
+        '" aria-pressed="true">日本語</button>' +
+        '<button type="button" data-prompt-tab="tokens" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+        e(g.aiPromptSpec.primaryTokens.join(', ')) +
+        '" aria-pressed="false">英語語彙</button>' +
+        '<button type="button" data-prompt-tab="still" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+        e(g.aiPromptSpec.templates.stillEn) +
+        '" aria-pressed="false">静止画EN</button>' +
+        (g.aiPromptSpec.templates.videoEn
+          ? '<button type="button" data-prompt-tab="video" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+            e(g.aiPromptSpec.templates.videoEn) +
+            '" aria-pressed="false">動画EN</button>'
+          : '') +
+        '</div>'
+      : '') +
+    '<pre class="ai-preview" id="ai-visual-preview">' +
     e(g.aiInstruction) +
     '</pre><div class="sheet-actions"><button class="action" type="button" data-copy="ai-visual-preview">指示文をコピー</button><span class="copy-status" role="status"></span><a class="action" href="#structure" data-jump-view="structure">構造・用途別条件を見る</a></div></div></div>';
   const structure =
@@ -284,7 +361,8 @@ function composition(item) {
           '</p>' +
           copy(item.data.aiBrief) +
           para('この項目では配置の指示と模式図を提供しています。目的・媒体・提示画像に合わせて条件を補ってください。'),
-      ),
+      ) +
+        (g.aiPromptSpec ? block('ai-prompt-vocab', 'AIプロンプト語彙（英語・静止画／動画）', promptToolkit(g)) : ''),
     ) +
     block(
       'sources',

@@ -19,6 +19,8 @@ const Composition: React.FC = () => {
   const [params, setParams] = useSearchParams();
   const [input, setInput] = useState(params.get('q') ?? '');
   const [copyStatus, setCopyStatus] = useState('');
+  const [promptMode, setPromptMode] = useState<'tokens' | 'still' | 'video'>('tokens');
+  const [enCopyStatus, setEnCopyStatus] = useState('');
   const [visibleCount, setVisibleCount] = useState(24);
   const detailHeadingRef = useRef<HTMLHeadingElement>(null);
   const previousDetailIdRef = useRef<string | null>(null);
@@ -57,7 +59,7 @@ const Composition: React.FC = () => {
   };
   useEffect(() => setInput(query), [query]);
   useEffect(() => setVisibleCount(24), [query, category, purpose?.id]);
-  useEffect(() => setCopyStatus(''), [brief]);
+  useEffect(() => { setCopyStatus(''); setEnCopyStatus(''); }, [brief, promptMode]);
   useEffect(() => {
     if (!atlas && (previousDetailIdRef.current !== guide.id || previousAtlasRef.current)) {
       previousDetailIdRef.current = guide.id;
@@ -208,6 +210,37 @@ const Composition: React.FC = () => {
         } catch { setCopyStatus('コピーできませんでした。文章を選択してコピーしてください。'); } }}
           className="mt-3 min-h-11 rounded-lg border border-ink-border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">指示文をコピー</button>
         <p role="status" aria-live="polite" className="mt-2 text-sm text-ink-muted">{copyStatus}</p>
+        {guide.aiPromptSpec && (() => {
+          const spec = guide.aiPromptSpec;
+          const activePrompt = promptMode === 'tokens'
+            ? spec.primaryTokens.join(', ')
+            : promptMode === 'video' && spec.templates.videoEn
+              ? spec.templates.videoEn
+              : spec.templates.stillEn;
+          return <div className="mt-5 rounded-lg border border-ink-border bg-surface p-4">
+            <h4 className="text-sm font-bold">AIプロンプト語彙（英語・静止画／動画）</h4>
+            <div role="group" aria-label="英語プロンプト形式の切替" className="mt-3 flex flex-wrap gap-2">
+              {([['tokens', '英語トークン'], ['still', '静止画EN'], ...(spec.templates.videoEn ? [['video', '動画EN']] : [])] as const).map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={promptMode === key} onClick={() => setPromptMode(key as 'tokens' | 'still' | 'video')}
+                  className={'min-h-11 rounded-lg border px-3 text-xs font-semibold ' + (promptMode === key ? 'border-ink bg-ink text-paper' : 'border-ink-border bg-paper')}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <pre lang="en" className="mt-3 whitespace-pre-wrap break-words rounded-lg border border-ink-border bg-paper p-3 font-mono text-xs leading-relaxed">{activePrompt}</pre>
+            <button type="button" onClick={async () => { try {
+              if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+              await navigator.clipboard.writeText(activePrompt);
+              setEnCopyStatus('英語プロンプトをコピーしました。');
+            } catch { setEnCopyStatus('コピーできませんでした。文章を選択してコピーしてください。'); } }}
+              className="mt-3 min-h-11 rounded-lg border border-ink-border px-4 text-sm font-semibold">英語プロンプトをコピー</button>
+            <p role="status" aria-live="polite" className="mt-2 text-xs text-ink-muted">{enCopyStatus}</p>
+            <div className="mt-3 space-y-2 text-xs text-ink-muted">
+              <p><strong>避ける曖昧語 (Avoid)：</strong>{spec.avoidTokens.join(' / ')}</p>
+              {spec.negativeHints && spec.negativeHints.length > 0 && <p><strong>崩れ防止 (Guard)：</strong>{spec.negativeHints.join(' / ')}</p>}
+            </div>
+          </div>;
+        })()}
       </section>
       {getCompositionRelations(guide.id).length > 0 && <section className="mt-6 border-t border-ink-border pt-5">
         <h3 className="text-sm font-bold">関連する構図（編集候補）</h3>

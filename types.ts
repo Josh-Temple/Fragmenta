@@ -129,3 +129,30 @@ export interface NavigationItem {
   path: string;
   isActive?: boolean;
 }
+
+export interface AiPromptModifiers {
+  lens?: string[];
+  lighting?: string[];
+  motion?: string[];
+}
+
+export interface AiPromptTemplates {
+  stillEn: string;
+  videoEn?: string;
+  jaGuide: string;
+}
+
+export interface AtlasPairings {
+  compositionIds?: string[];
+  angleIds?: string[];
+  poseIds?: string[];
+}
+
+export interface AiPromptSpec {
+  primaryTokens: string[];
+  modifiers?: AiPromptModifiers;
+  avoidTokens: string[];
+  negativeHints?: string[];
+  templates: AiPromptTemplates;
+  pairings?: AtlasPairings;
+}

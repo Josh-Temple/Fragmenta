@@ -1,3 +1,4 @@
+import type { AiPromptSpec } from '../types';
 import { getCompositionChoices, getCompositionChoice, getReview, purposeFromQuery, scopeNote } from './composition-discovery';
 import raw from './composition-guides.json';
 
@@ -5,7 +6,7 @@ export type Shape = (string | number)[];
 export type CompositionGuide = {
   id: string; titleJa: string; titleEn?: string; aliases?: string[]; categoryId: string; definition: string;
   whyItWorks?: string; useCases?: string[]; pitfalls?: string[]; changed?: string;
-  example: string; contrast: string; aiInstruction: string;
+  example: string; contrast: string; aiInstruction: string; aiPromptSpec?: AiPromptSpec;
   diagram: { example: Shape[]; comparison: Shape[]; guides?: { example: Shape[]; comparison: Shape[] }; cover?: Shape[] };
   relatedLegacyIds: string[]; sourceIds: string[]; mergedIds?: string[]; sourceNote?: string; comparisonPoint?: string; diagramNote?: string;
   reviewStatus: 'draft_unreviewed'; evidenceStatus: 'not_checked';
@@ -29,7 +30,7 @@ export function matchesComposition(item: CompositionGuide, query: string): boole
   const haystack = [item.id, item.titleJa, item.titleEn ?? '', ...(item.aliases ?? []), ...(item.mergedIds ?? []),
     item.definition, item.whyItWorks ?? '', item.changed ?? '',
     ...(item.useCases ?? []), ...(item.pitfalls ?? []), item.example, item.contrast,
-    item.aiInstruction, compositionCategoryLabel(item.categoryId), review.checkJa, review.alternativeReasonJa,
+    item.aiInstruction, ...(item.aiPromptSpec?.primaryTokens ?? []), ...(item.aiPromptSpec?.avoidTokens ?? []), item.aiPromptSpec?.templates.stillEn ?? '', item.aiPromptSpec?.templates.videoEn ?? '', compositionCategoryLabel(item.categoryId), review.checkJa, review.alternativeReasonJa,
     ...getCompositionChoices(item.id).flatMap(c => [c.titleJa, c.reasonJa, c.cautionJa, c.review?.checkJa ?? '', c.review?.alternativeReasonJa ?? ''])].join(' ').normalize('NFKC').toLowerCase();
   return query.trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean).every(term => haystack.includes(term));
 }
@@ -44,6 +45,12 @@ export function compositionBrief(guide: CompositionGuide, purposeId?: string): s
     ...(guide.changed ? ['比較で変えた1要素　' + guide.changed] : []),
     ...(guide.useCases?.length ? ['使いどころ　' + guide.useCases.join(' ／ ')] : []),
     ...(guide.pitfalls?.length ? ['よくある失敗　' + guide.pitfalls.join(' ／ ')] : []),
+    ...(guide.aiPromptSpec ? [
+      'AI英語キーワード　' + guide.aiPromptSpec.primaryTokens.join(', '),
+      '静止画プロンプト例 (EN)　' + guide.aiPromptSpec.templates.stillEn,
+      ...(guide.aiPromptSpec.templates.videoEn ? ['動画プロンプト例 (EN)　' + guide.aiPromptSpec.templates.videoEn] : []),
+      '避ける曖昧語　' + guide.aiPromptSpec.avoidTokens.join(', '),
+    ] : []),
     ...choices.flatMap(c => {
       const r = getReview(guide.id, c);
       return ['用途「' + c.titleJa + '」 ' + c.reasonJa, '注意点　' + c.cautionJa,

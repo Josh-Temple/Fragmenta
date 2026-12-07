@@ -363,6 +363,25 @@
       "changed": "木の位置（右上の交点 → 中央）",
       "comparisonPoint": "交点に置いた左図では木と左の空が対になり、空間の広がりも主題になる。中央の右図は安定するが、木だけを示す記録的な印象になりやすい。",
       "aiInstruction": "横長の画面。主題の一本木を右上の三分割交点付近に配置し、地平線を下から1/3の高さに置く。左側2/3は広い空として残す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["rule of thirds composition","off-center focal point on right third","open negative space on opposite two-thirds"],
+        "modifiers": {
+          "lens": ["35mm prime lens","50mm natural perspective"],
+          "lighting": ["soft directional side light"],
+          "motion": ["slow lateral pan keeping subject on vertical third"]
+        },
+        "avoidTokens": ["balanced photo","nice composition"],
+        "negativeHints": ["no dead-center subject","no competing clutter on empty third"],
+        "templates": {
+          "stillEn": "{subject} positioned along the right vertical third intersection, {setting} stretching across the open left two-thirds, rule of thirds composition, horizon on the lower third, clean visual hierarchy",
+          "videoEn": "Steady tracking shot keeping {subject} locked on the right vertical third as {setting} glides across the open left two-thirds, natural 35mm lens, smooth cinematic motion",
+          "jaGuide": "主題を左右どちらかの1/3線上に寄せ、反対側2/3を空間として開けることで視線の流れと余白を作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-007","A-020"],
+          "poseIds": ["P-001","P-013","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","0,100 0,90 40,82 78,91 120,85 170,93 210,86 240,91 240,100",3],
@@ -418,6 +437,25 @@
       "changed": "胸像の左右位置（中央 → 左の三分線）",
       "comparisonPoint": "中央の左図は見る人と正対し、安定した提示になる。右図は正面を向いたまま片側に寄るため、右の空白に意味が見つからず、置き場所に迷った印象が出やすい。",
       "aiInstruction": "正面を向いた人物の胸像を画面の中心に置く。左右の余白を等しくし、背景は無地で装飾を入れない。目線はカメラに向ける。",
+      "aiPromptSpec": {
+        "primaryTokens": ["dead-center composition","central focal point","equal margins on both sides"],
+        "modifiers": {
+          "lens": ["50mm prime lens","85mm portrait lens"],
+          "lighting": ["even frontal key light","clean rim separation"],
+          "motion": ["slow symmetrical dolly-in toward center"]
+        },
+        "avoidTokens": ["normal framing","simple shot"],
+        "negativeHints": ["no distracting background objects","no accidental off-center drift"],
+        "templates": {
+          "stillEn": "{subject} placed dead-center in the frame, {setting} kept minimal and unobtrusive behind, central composition, equal left and right margins, direct visual authority",
+          "videoEn": "Slow symmetrical push-in keeping {subject} anchored dead-center against {setting}, locked horizon, calm deliberate pacing",
+          "jaGuide": "主題を画面中央に据え、左右の余白と背景ノイズを抑えることで象徴性と正面対峙の強さを出す。"
+        },
+        "pairings": {
+          "angleIds": ["A-005","A-013","A-020"],
+          "poseIds": ["P-003","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,118,240,32,6],
@@ -462,6 +500,25 @@
       "changed": "カメラの左右位置（軸上 → 軸から右へ外す）",
       "comparisonPoint": "左図は左右の重さが釣り合い、視線が中央の門と人物に吸い込まれる。右図は同じ要素なのに左側が重くなり、対称の秩序が崩れて「少しずれた記録写真」に見えやすい。",
       "aiInstruction": "正面から見た左右対称の構図。中心の縦軸上に門を置き、左右に同じ形の松を一本ずつ配置。門の開口部の奥、軸上に小さな人物を一人立たせる。カメラは軸の真上・目の高さ。",
+      "aiPromptSpec": {
+        "primaryTokens": ["strict bilateral symmetry","mirrored left and right architecture","centered vertical axis"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","35mm rectilinear lens"],
+          "lighting": ["balanced overhead or axial light"],
+          "motion": ["dead-level forward dolly along central axis"]
+        },
+        "avoidTokens": ["symmetrical vibes","neat layout"],
+        "negativeHints": ["no tilted horizon","no accidental camera offset from center axis"],
+        "templates": {
+          "stillEn": "{subject} aligned precisely on the vertical center axis of {setting}, strict bilateral symmetry, mirrored architectural geometry left and right, perfectly level horizon",
+          "videoEn": "Perfectly centered forward tracking shot gliding down the symmetry axis of {setting} toward {subject}, rectilinear wide lens, zero camera roll",
+          "jaGuide": "左右が鏡像になる建築や水面の中心軸にカメラを正対させ、傾きをゼロに保って静謐な秩序を作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-007","A-013","A-019"],
+          "poseIds": ["P-003","P-016"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,112,240,38,6],
@@ -526,6 +583,25 @@
       "changed": "小舟の位置（右の離れた位置 → 岩山の隣）",
       "comparisonPoint": "左図は小舟が岩山から遠く、距離が重さの差を補って画面全体が釣り合う。右図は重さが左に集まり、右半分が空いたまま画面が左へ傾いて見える。",
       "aiInstruction": "左側に大きく暗い岩山を画面の4割ほどの幅で置き、右側の離れた位置に小さく鮮やかな赤い舟を一艘。中央付近には何も置かず、水面を広く残す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["asymmetric visual balance","large quiet mass counterbalanced by small high-contrast accent","off-center equilibrium"],
+        "modifiers": {
+          "lens": ["35mm prime lens","50mm standard lens"],
+          "lighting": ["directional sunlight carving distinct shadow mass"],
+          "motion": ["gentle horizontal pan revealing counterweight element"]
+        },
+        "avoidTokens": ["unbalanced look","artistic layout"],
+        "negativeHints": ["no heavy clutter on both sides","no equal-sized competing subjects"],
+        "templates": {
+          "stillEn": "Asymmetric balanced composition pairing a large muted form on one side with {subject} as a small high-contrast focal anchor on the opposite side, {setting}, deliberate visual counterweight",
+          "videoEn": "Slow composed pan across {setting} establishing a large quiet foreground mass balanced by {subject} entering on the opposite third, natural 50mm perspective",
+          "jaGuide": "大きな静的面と小さな強いアクセントを左右に振り分け、非対称のまま視覚的な釣り合いを取る。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-014","A-020"],
+          "poseIds": ["P-001","P-004"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,104,240,46,6],
@@ -577,6 +653,25 @@
       "changed": "三つの品の配置（三角形 → 横一列）",
       "comparisonPoint": "左図は瓶を頂点に視線が上下にも動き、三つが一つのまとまりとして見える。右図は同じ品でも左右に視線が往復するだけで、どれが主役かが弱まる。",
       "aiInstruction": "静物の構図。背の高い赤い瓶を奥の中央に置き、低い果物二つを手前の左右に配置して底辺の広い三角形を作る。背景は無地、台の縁は水平。",
+      "aiPromptSpec": {
+        "primaryTokens": ["triangular composition","stable pyramidal silhouette","broad grounded base tapering to apex"],
+        "modifiers": {
+          "lens": ["35mm prime lens","50mm prime lens"],
+          "lighting": ["key light accentuating apex highlight"],
+          "motion": ["subtle slow push-in toward triangle apex"]
+        },
+        "avoidTokens": ["pyramid shape","stable photo"],
+        "negativeHints": ["no cropped apex at top edge","no floating unstable base"],
+        "templates": {
+          "stillEn": "{subject} arranged in a stable triangular composition with a broad grounded base and clear apex, {setting}, cohesive pyramidal visual structure",
+          "videoEn": "Steady slow dolly-in framing {subject} in a grounded triangular silhouette within {setting}, calm camera stability reinforcing weight",
+          "jaGuide": "底辺を広く取り頂点へ視線を集める三角形の塊を作ることで、安定感や緊張したまとまりを生む。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-008","A-020"],
+          "poseIds": ["P-003","P-005","P-006"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,110,240,40,6],
@@ -630,6 +725,25 @@
       "changed": "手前の枠（アーチの壁）の有無",
       "comparisonPoint": "左図は暗い壁が周囲を消し、明るい開口部の人物へ視線が集まる。右図は同じ人物でも画面全体の丘や空が等しく見え、主題が風景の一部に溶けやすい。",
       "aiInstruction": "手前に暗い室内の壁とアーチ型の開口部を置き、開口部を画面中央に。アーチの向こうに明るい丘と小さな人物を一人。壁はほぼ黒、外は明るく。",
+      "aiPromptSpec": {
+        "primaryTokens": ["frame within a frame composition","foreground doorway or arch framing subject","layered aperture depth"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens with soft foreground blur"],
+          "lighting": ["darker foreground frame silhouette with illuminated inner subject"],
+          "motion": ["slow push-through dolly moving past foreground frame"]
+        },
+        "avoidTokens": ["framed picture","border around photo"],
+        "negativeHints": ["no literal picture frame graphic border","no brighter foreground frame than subject"],
+        "templates": {
+          "stillEn": "Frame within a frame composition looking through a dark foreground architectural opening toward {subject} illuminated inside {setting}, layered spatial depth",
+          "videoEn": "Slow forward dolly gliding through a shadowed foreground archway to reveal {subject} in brightly lit {setting}, crisp rack focus onto subject",
+          "jaGuide": "門・窓・柱などの暗い前景を額縁として使い、奥の明るい主題へ視線を強制的に絞り込む。"
+        },
+        "pairings": {
+          "angleIds": ["A-004","A-017","A-022"],
+          "poseIds": ["P-004","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","0,150 0,92 60,80 120,88 180,78 240,90 240,150",3],
@@ -678,6 +792,25 @@
       "changed": "レールの収束点（人物の足元 → 左の何もない地点）",
       "comparisonPoint": "左図はレールをたどると必ず人物に行き着き、小さくても主役になる。右図は視線が左の空白へ運ばれ、人物は後から見つける「脇役」になる。",
       "aiInstruction": "線路を手前から奥へ延ばし、二本のレールを右側に立つ小さな人物の足元に収束させる。その他の線（電線・柵）も同じ消失点へ向ける。",
+      "aiPromptSpec": {
+        "primaryTokens": ["strong leading lines","converging pathways guiding eye to focal point","directional architectural geometry"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","35mm lens"],
+          "lighting": ["raking side light emphasizing line edges"],
+          "motion": ["forward tracking shot following leading lines"]
+        },
+        "avoidTokens": ["nice lines","guiding lines"],
+        "negativeHints": ["no lines leading out of the frame away from subject","no broken cluttered pathways"],
+        "templates": {
+          "stillEn": "Strong leading lines from foreground railings, roads, or shadows converging directly onto {subject} in {setting}, 24mm wide-angle lens, unmistakable eye path",
+          "videoEn": "Smooth forward tracking shot advancing along converging lines in {setting} straight toward {subject}, dynamic perspective pull",
+          "jaGuide": "道・手すり・影などの直線を画面手前から主題へ収束させ、視線を迷わせず目的地へ運ぶ。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-012","A-019"],
+          "poseIds": ["P-013","P-016"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","0,72 0,66 60,60 120,68 180,61 240,67 240,72",3],
@@ -747,6 +880,25 @@
       "changed": "土手の向き（対角線 → 水平）",
       "comparisonPoint": "斜めの左図は人物が坂を上っていくように見え、画面に方向と速度が生まれる。水平の右図は落ち着いて安定するが、同じ人物でも止まって見えやすい。",
       "aiInstruction": "土手の道を画面の左下から右上へ対角線に通す。道の上、画面右寄りに自転車に乗る人物を小さく配置。道の角度は約30度、空と川は大きな面で単純化する。",
+      "aiPromptSpec": {
+        "primaryTokens": ["strong diagonal composition","dynamic oblique lines across frame","energetic directional tension"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","35mm lens"],
+          "lighting": ["hard diagonal cast shadows"],
+          "motion": ["fast diagonal tracking shot"]
+        },
+        "avoidTokens": ["angled photo","dynamic look"],
+        "negativeHints": ["no flat horizontal static horizon","no rigid vertical symmetry"],
+        "templates": {
+          "stillEn": "Dynamic diagonal composition with strong oblique lines cutting from lower-left to upper-right across {setting}, {subject} aligned with the diagonal thrust, kinetic energy",
+          "videoEn": "Energetic tracking camera sweeping along a bold diagonal axis as {subject} moves through {setting}, crisp directional motion",
+          "jaGuide": "水平・垂直を避けて強い斜め軸を画面に通し、速度・勢い・緊張感を一気に立ち上げる。"
+        },
+        "pairings": {
+          "angleIds": ["A-008","A-019","A-024"],
+          "poseIds": ["P-002","P-014","P-016"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,0,240,150,5],
@@ -804,6 +956,25 @@
       "changed": "川の形（S 字 → 直線）",
       "comparisonPoint": "左図は視線が左右に揺れながらゆっくり奥へ進み、画面全体の風景を通過する。右図は同じ距離でも一直線に小屋へ届き、途中の風景が見られにくい。",
       "aiInstruction": "手前の画面下中央から奥の小屋まで、川をゆるやかな S 字に蛇行させる。川幅は手前で広く、奥で細く。小屋は川の終点、上から1/3の高さに小さく置く。",
+      "aiPromptSpec": {
+        "primaryTokens": ["S-curve composition","winding serpentine path through frame","graceful continuous flow"],
+        "modifiers": {
+          "lens": ["35mm lens","85mm telephoto lens compressing curves"],
+          "lighting": ["warm golden hour light skimming curved surfaces"],
+          "motion": ["gliding crane shot tracing the S-curve"]
+        },
+        "avoidTokens": ["curvy layout","soft composition"],
+        "negativeHints": ["no abrupt jagged horizontal cuts","no crowded foreground blocking the curve"],
+        "templates": {
+          "stillEn": "Graceful S-curve composition tracing a winding path from foreground through {setting} toward {subject}, continuous rhythmic eye flow, balanced depth",
+          "videoEn": "Fluid elevated glide following a sweeping S-curve through {setting} until resting on {subject}, smooth cinematic tempo",
+          "jaGuide": "川・道・体幹のS字カーブで手前から奥へ視線を蛇行させ、奥行きと優雅なリズムを両立する。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-010","A-021"],
+          "poseIds": ["P-002","P-018"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","0,54 0,44 44,36 92,46 136,38 190,47 240,40 240,54",3],
@@ -874,6 +1045,25 @@
       "changed": "縞の向き（放射状 → 平行）",
       "comparisonPoint": "左図では全ての縞が赤い円を指し、目が中心へ引き込まれる。右図の縦縞は円を指さないため、円は単に模様の上に置かれた点として見える。",
       "aiInstruction": "画面中央に小さな主題を置き、背景の線や光を全て主題の位置から放射状に広げる。線は主題の手前で途切れさせ、主題の周囲に空白を残す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["radial composition","lines radiating outward from central focal point","centripetal visual pull"],
+        "modifiers": {
+          "lens": ["18mm ultra-wide lens","24mm wide-angle lens"],
+          "lighting": ["central backlight rays or starburst"],
+          "motion": ["rapid push-in toward radial center"]
+        },
+        "avoidTokens": ["burst effect","cool rays"],
+        "negativeHints": ["no off-center messy radiation","no competing secondary hubs"],
+        "templates": {
+          "stillEn": "Radial composition with structural lines and light rays converging on {subject} at the hub, {setting}, intense centripetal focus, wide-angle perspective",
+          "videoEn": "Dramatic push-in centered on {subject} as radial geometry in {setting} streams outward toward the frame edges",
+          "jaGuide": "放射状に広がる構造線や光を1点に集め、爆発的な注目とスピード感を主題へ集中させる。"
+        },
+        "pairings": {
+          "angleIds": ["A-009","A-013","A-019"],
+          "poseIds": ["P-016","P-017"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","142,75 420,75 418.1,108.6 141.9,77.5",1],
@@ -970,6 +1160,25 @@
       "changed": "縦の辺（左端の建物）の有無",
       "comparisonPoint": "左図は建物が左の角を締め、人物と右の空が「開けた先」として読める。右図は同じ人物でも寄りかかる枠がなく、画面全体が平らに広がって焦点が弱まる。",
       "aiInstruction": "画面の左端に高い建物を縦に入れ、手前の地面を横に通して L 字の枠を作る。人物は右側の開いた空間、地面の上に小さく配置し、右の空を広く残す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["L-frame composition","strong vertical anchor on one edge with horizontal ground band","open corner breathing room"],
+        "modifiers": {
+          "lens": ["35mm prime lens","50mm lens"],
+          "lighting": ["crisp side light separating L-frame mass from open sky"],
+          "motion": ["slow pan revealing open corner beyond L-frame"]
+        },
+        "avoidTokens": ["L shape","corner framing"],
+        "negativeHints": ["no clutter filling the open negative corner","no weak thin vertical edge"],
+        "templates": {
+          "stillEn": "L-frame anchor composition using a strong vertical pillar or silhouette along the left edge and a solid horizontal ground plane at the bottom, framing {subject} against open {setting}",
+          "videoEn": "Composed static-to-slow-pan shot anchored by a strong L-shaped foreground structure on the left and bottom while {subject} moves across open {setting}",
+          "jaGuide": "片側の強い縦柱と下辺の水平面でL字の枠を作り、残りの広い空間に主題と余白を浮かせる。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-007","A-020"],
+          "poseIds": ["P-004","P-009"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,112,240,38,0],
@@ -1044,6 +1253,25 @@
       "changed": "灯台の位置（黄金分割点 → 三分割の交点）",
       "comparisonPoint": "二つの位置の差は画面幅の5%ほどで、並べても印象の違いはごくわずか。黄金比と三分割は「中央を外す目安」としてほぼ同じ働きをすると分かる。",
       "aiInstruction": "横長の画面で、灯台を左から約6割、上から約4割の位置に置く。水平線は下から約4割。中央は避け、空と海の大きな面を残す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["golden spiral composition","fibonacci curve flow tightening onto focal point","organic proportional balance"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm prime lens"],
+          "lighting": ["soft natural chiaroscuro guiding spiral curve"],
+          "motion": ["gentle curved arc dolly tightening onto subject"]
+        },
+        "avoidTokens": ["golden ratio overlay","math spiral drawn on image"],
+        "negativeHints": ["no visible drawn spiral grid lines","no stiff mechanical symmetry"],
+        "templates": {
+          "stillEn": "Organic golden spiral composition where sweeping environmental curves in {setting} tighten naturally onto {subject}, harmonious proportional spacing, no visible grid lines",
+          "videoEn": "Graceful arcing camera move tracing a natural spiral inward through {setting} to settle on {subject}",
+          "jaGuide": "大きな弧から小さな詳細へと渦を巻くように視線を導き、自然な密度の濃淡で主題へ着地させる。"
+        },
+        "pairings": {
+          "angleIds": ["A-004","A-014","A-020"],
+          "poseIds": ["P-002","P-007","P-018"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,92,240,58,3],
@@ -1110,6 +1338,25 @@
       "changed": "周囲の余白（無地のまま残す → 雲・鳥・島で埋める）",
       "comparisonPoint": "左図は余白が広いことで小舟の輪郭と静けさが際立つ。右図は同じ小舟なのに周囲の要素へ視線が分散し、広がりや静謐さが弱まる。",
       "aiInstruction": "画面の8割以上を穏やかな空と凪いだ海で満たし、右下寄りに小さな赤いヨットを一艘だけ置く。雲・鳥・島などの装飾は入れず、広いネガティブスペースを保つ。",
+      "aiPromptSpec": {
+        "primaryTokens": ["generous negative space","minimalist composition with 70% empty breathing room","isolated small focal subject"],
+        "modifiers": {
+          "lens": ["50mm prime lens","85mm telephoto compressing clean backdrop"],
+          "lighting": ["soft overcast or clean uniform background light"],
+          "motion": ["locked-off static frame emphasizing stillness"]
+        },
+        "avoidTokens": ["empty background","plain photo"],
+        "negativeHints": ["no busy background textures","no centered oversized subject"],
+        "templates": {
+          "stillEn": "Minimalist negative space composition with {subject} occupying a small corner against a vast uncluttered expanse of {setting}, calm isolation and breathing room",
+          "videoEn": "Static locked-off shot holding vast empty {setting} while {subject} moves quietly through a small fraction of the frame",
+          "jaGuide": "画面の7割前後を静かな無地・空・壁として空け、小さな主題の孤独感や余韻・コピー配置余白を作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-016","A-021"],
+          "poseIds": ["P-009","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,112,240,38,6],
@@ -1173,6 +1420,25 @@
       "changed": "人物の画面占有率（小・環境重視 → 大・人物重視）",
       "comparisonPoint": "左図は海と空の広さが主役になり、人物は空間の大きさを測る尺度になる。右図は同じ場所でも人物の存在が前面に出て、背景は補助的な舞台へ退く。",
       "aiInstruction": "広い砂浜と水平線。人物を画面の高さの約15%の小ささで配置し、空と海の広がりを主役にする。人物のシルエットが背景から明瞭に分かれる位置に置く。",
+      "aiPromptSpec": {
+        "primaryTokens": ["extreme scale contrast","tiny human figure dwarfed by monumental structure","dominant mass vs miniature subject"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","35mm lens"],
+          "lighting": ["dramatic directional light carving monumental scale"],
+          "motion": ["slow pull-back revealing overwhelming scale"]
+        },
+        "avoidTokens": ["big and small","huge background"],
+        "negativeHints": ["no medium-sized subject blurring scale ratio","no cropped top of towering structure"],
+        "templates": {
+          "stillEn": "Extreme scale contrast showing {subject} as a tiny silhouette dwarfed by towering monumental architecture in {setting}, overwhelming sense of grandeur",
+          "videoEn": "Slow crane pull-back starting near {subject} and widening to reveal the colossal scale of {setting}",
+          "jaGuide": "巨大な構造物と極小の人物を同居させ、面積比のギャップで壮大さや圧倒感を一撃で伝える。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-008","A-009"],
+          "poseIds": ["P-003","P-011"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,92,240,24,3],
@@ -1234,6 +1500,25 @@
       "changed": "柱の間隔と太さ（均等な反復 → 不揃い）",
       "comparisonPoint": "左図は一定のリズムが視線を自然に横へ送り、整然とした空間に感じられる。右図は間隔と太さが乱れることで目が引っかかり、落ち着きと秩序が失われる。",
       "aiInstruction": "回廊の柱を同じ太さ・等間隔で画面横に6本並べ、床と天井の水平線を揃える。柱の奥、右寄りに小さな赤い人物を一人配置。",
+      "aiPromptSpec": {
+        "primaryTokens": ["rhythmic visual repetition","repeating architectural columns or geometric pattern","ordered cadence across frame"],
+        "modifiers": {
+          "lens": ["85mm telephoto lens stacking repeating elements","50mm lens"],
+          "lighting": ["striped sunlight and shadow rhythm"],
+          "motion": ["steady lateral tracking past repeating forms"]
+        },
+        "avoidTokens": ["many objects","lots of things"],
+        "negativeHints": ["no random chaotic spacing","no cluttered foreground breaking pattern"],
+        "templates": {
+          "stillEn": "Rhythmic repetition composition featuring a clean repeating sequence of forms across {setting} with {subject} integrated into the visual cadence, crisp graphic pattern",
+          "videoEn": "Smooth lateral tracking shot gliding past repeating architectural columns in {setting} as {subject} moves in rhythm",
+          "jaGuide": "同じ形・間隔を3回以上反復させて規則正しいリズムを作り、画面にグラフィックな統一感を与える。"
+        },
+        "pairings": {
+          "angleIds": ["A-011","A-015","A-021"],
+          "poseIds": ["P-013","P-009"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,0,240,18,1],
@@ -1318,6 +1603,25 @@
       "changed": "5本目の傘の色と傾き（例外を作る → すべて同一）",
       "comparisonPoint": "左図は6本の規則性が5本目の異質さを即座に浮かび上がらせる。右図は整って美しいが、視線を留める焦点がなくパターンとして見流されやすい。",
       "aiInstruction": "横に等間隔で並ぶ7つの同じ傘（または街灯）。6つは同じ暗い色・同じ向きで整然と並べ、右から3つ目だけを鮮やかな赤にしてわずかに傾ける。",
+      "aiPromptSpec": {
+        "primaryTokens": ["pattern break isolation","single contrasting subject disrupting uniform repetition","one anomaly in ordered crowd"],
+        "modifiers": {
+          "lens": ["85mm telephoto lens","50mm prime lens"],
+          "lighting": ["spotlight or distinct color contrast on the lone break"],
+          "motion": ["slow push-in isolating the lone anomaly"]
+        },
+        "avoidTokens": ["stand out","different person"],
+        "negativeHints": ["no multiple competing anomalies","no messy irregular background pattern"],
+        "templates": {
+          "stillEn": "Pattern break composition where a uniform repeating pattern across {setting} is disrupted by {subject} as the lone contrasting element, instant focal isolation",
+          "videoEn": "Steady camera holding a uniform repeating crowd or grid in {setting} as {subject} breaks the pattern and draws focus",
+          "jaGuide": "均一な反復パターンの中に1つだけ色・向き・形が違う要素を置き、説明なしで視線を釘付けにする。"
+        },
+        "pairings": {
+          "angleIds": ["A-010","A-011","A-021"],
+          "poseIds": ["P-007","P-011","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,112,240,38,6],
@@ -1384,6 +1688,25 @@
       "changed": "右側の密度（疎らな空き地 → 左と同じ高密度）",
       "comparisonPoint": "左図は左の密集と右の静けさの対比で、疎な側に立つ人物がひと目で読める。右図は全面が同じ密度で詰まり、人物が背景のパターンに紛れやすい。",
       "aiInstruction": "画面の左側約4割に窓の多い建物を密に並べ、右側6割は広い広場として疎らに保つ。赤い人物は右の疎らな空間に一人だけ置く。",
+      "aiPromptSpec": {
+        "primaryTokens": ["density contrast composition","busy detailed zone juxtaposed with sparse quiet space","visual rest vs complexity"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens"],
+          "lighting": ["clean light separating quiet zone from textured cluster"],
+          "motion": ["pan transitioning from dense detail into open calm"]
+        },
+        "avoidTokens": ["detailed background","busy photo"],
+        "negativeHints": ["no uniform all-over noise","no detail spread evenly across every corner"],
+        "templates": {
+          "stillEn": "Density contrast composition pairing a richly detailed cluster on one side of {setting} against a calm uncluttered void housing {subject}, clear visual breathing room",
+          "videoEn": "Controlled pan moving from densely textured detail in {setting} out into a calm open zone framing {subject}",
+          "jaGuide": "情報密度の高い「密」のエリアと何もない「疎」のエリアを対比させ、目の休まる先として主題を際立たせる。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-010","A-023"],
+          "poseIds": ["P-004","P-009"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,116,240,34,6],
@@ -1621,6 +1944,25 @@
       "changed": "人物の左右位置（左端で断ち切る → 画面内に収める）",
       "comparisonPoint": "左図は縁での断ち切りと背後の広い空白が強い緊張感を生む。右図は同じ顔でも枠内に収まることで、通常の落ち着いたポートレートとして読める。",
       "aiInstruction": "人物の顔を画面の左端に極端に寄せ、頭の左半分を画面外へ断ち切る。右側には広い無地の壁を残し、不安定な緊張感を作る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["intentional lead room","open space in front of gaze or movement direction","edge tension framing"],
+        "modifiers": {
+          "lens": ["50mm prime lens","85mm lens"],
+          "lighting": ["directional key light from the open lead-room side"],
+          "motion": ["tracking pan preserving lead space ahead of subject"]
+        },
+        "avoidTokens": ["space on side","looking side"],
+        "negativeHints": ["no subject nose pressed against frame edge unless intentional claustrophobia","no centered gaze"],
+        "templates": {
+          "stillEn": "{subject} placed near one edge of {setting} facing inward with generous lead room ahead of their gaze and motion, purposeful directional tension",
+          "videoEn": "Side tracking shot pacing {subject} in {setting} with generous lead room ahead of their movement direction",
+          "jaGuide": "視線や進行方向の先に余白（リードルーム）を開ければ開放感、逆に端へ詰めれば圧迫感と緊張を演出できる。"
+        },
+        "pairings": {
+          "angleIds": ["A-004","A-015","A-020"],
+          "poseIds": ["P-013","P-014","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,120,240,30,6],
@@ -1665,6 +2007,25 @@
       "changed": "図と地の明暗差・背景の単純さ（高対比・無地 → 低対比・縞模様）",
       "comparisonPoint": "左図は鳥の形が瞬時に「図」として手前に浮く。右図は同じ輪郭でも背景の縞と近い明度に溶け込み、鳥の形を取り出すのに時間がかかる。",
       "aiInstruction": "明るい無地の背景に、高いコントラストの濃いシルエットで主題を一つ置く。背景には模様や強い明暗差を入れず、図と地を明快に分ける。",
+      "aiPromptSpec": {
+        "primaryTokens": ["crisp figure-ground separation","unmistakable bold silhouette against clean contrasting backdrop","high contrast graphic contour"],
+        "modifiers": {
+          "lens": ["50mm lens","85mm lens"],
+          "lighting": ["strong backlight or clean rim light separating contour"],
+          "motion": ["clean lateral move keeping silhouette unbroken"]
+        },
+        "avoidTokens": ["clear subject","good contrast"],
+        "negativeHints": ["no overlapping dark shapes merging with dark subject","no busy tangent lines behind head"],
+        "templates": {
+          "stillEn": "High-contrast figure-ground separation placing {subject} as an unmistakable bold silhouette against a clean bright expanse of {setting}, zero overlapping background tangents",
+          "videoEn": "Crisp lateral tracking shot keeping the silhouette of {subject} cleanly separated from bright uncluttered {setting}",
+          "jaGuide": "主題（図）と背景（地）の明暗をきっぱり分け、輪郭に余計な背景物を重ねないことで一目で読める形にする。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-015","A-022"],
+          "poseIds": ["P-009","P-024"]
+        }
+      },
       "diagram": {
         "example": [
           ["path","M76 82 Q104 42 138 68 Q154 56 174 62 Q156 76 150 92 Q122 104 94 96 L72 106 L82 90 Z",0,-1,0],
@@ -1717,6 +2078,25 @@
       "changed": "中央の列間の距離（広く離す → 他と同じ等間隔）",
       "comparisonPoint": "左図は線を一本も引かずに「左のまとまり」と「右のまとまり」が瞬時に分かる。右図は同じ12個でも全体が一つの大きな格子に見え、分類が消える。",
       "aiInstruction": "関係する要素同士は狭い間隔で寄せ、異なるグループの間には2倍以上の明確な余白を設ける。枠線に頼らず距離の差だけでまとまりを示す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["proximity grouping composition","tightly clustered visual group separated by clear gap","shared enclosing region"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens"],
+          "lighting": ["pool of light defining common region"],
+          "motion": ["slow reveal separating grouped elements from lone figure"]
+        },
+        "avoidTokens": ["group photo","together"],
+        "negativeHints": ["no uniform spacing erasing group boundaries","no accidental overlapping clutter"],
+        "templates": {
+          "stillEn": "Proximity grouping composition organizing elements of {setting} into a clear cohesive cluster illuminated by a shared pool of light, distinctly separated from {subject}",
+          "videoEn": "Composed wide shot holding a tight group inside a shared lit zone in {setting} separated by clear empty space from {subject}",
+          "jaGuide": "関係する要素同士を近づけたり同じ光・枠で囲ったりして1つの塊に見せ、他との距離で関係性を語る。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-010","A-023"],
+          "poseIds": ["P-005","P-006"]
+        }
+      },
       "diagram": {
         "example": [
           ["circle",42,46,8,0],
@@ -1778,6 +2158,25 @@
       "changed": "一部要素の色と形（赤い四角で類同を作る → すべて同じ丸）",
       "comparisonPoint": "左図は距離が等しくても赤い四角同士が一つのグループとして浮かび上がる。右図は属性が均一なため、全体が単一の格子としてしか読めない。",
       "aiInstruction": "同じ役割を持つ要素には共通の色と形を与え、それ以外の要素は落ち着いた別形状に統一する。離れていても仲間と分かる視覚ルールを保つ。",
+      "aiPromptSpec": {
+        "primaryTokens": ["visual similarity and alignment","echoing shapes and aligned baselines across frame","cohesive geometric echo"],
+        "modifiers": {
+          "lens": ["50mm lens","85mm telephoto flattening alignment"],
+          "lighting": ["consistent directional light unifying repeated forms"],
+          "motion": ["level dolly parallel to aligned plane"]
+        },
+        "avoidTokens": ["matching style","aligned nicely"],
+        "negativeHints": ["no mismatched chaotic heights","no crooked camera angle breaking alignment"],
+        "templates": {
+          "stillEn": "Cohesive composition using aligned baselines and echoing silhouettes between {subject} and architectural forms in {setting}, crisp visual harmony",
+          "videoEn": "Level parallel dolly gliding past cleanly aligned elements in {setting} echoing the posture of {subject}",
+          "jaGuide": "色・形・高さのラインを揃えて配置することで、離れた要素同士に視覚的なつながりと秩序を作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-007","A-015","A-021"],
+          "poseIds": ["P-001","P-008"]
+        }
+      },
       "diagram": {
         "example": [
           ["circle",44,38,8,1],
@@ -1843,6 +2242,25 @@
       "changed": "欠けの向き（中央を向く → 外側を向く）",
       "comparisonPoint": "左図は4つの切れ目が一直線に揃うため、線がなくても中央に正方形がくっきり見える。右図は同じ4図形でも切れ目が噛み合わず、ただの4つの欠けた円になる。",
       "aiInstruction": "四隅の要素の切れ目を内側へ正確に揃え、描かれていない中央の形を視覚的に補完させる。余計な補助線は引かず、最小限の形で構成する。",
+      "aiPromptSpec": {
+        "primaryTokens": ["intentional occlusion and visual closure","partially concealed subject emerging from foreground overlap","implied complete form"],
+        "modifiers": {
+          "lens": ["50mm lens","85mm lens"],
+          "lighting": ["dramatic shadow carving implied contour"],
+          "motion": ["slow lateral parallax reveal from behind foreground element"]
+        },
+        "avoidTokens": ["hidden person","cut off awkwardly"],
+        "negativeHints": ["no awkward joint crops at wrists or ankles","no total obstruction hiding identity"],
+        "templates": {
+          "stillEn": "Artful occlusion composition where {subject} is partially concealed by a clean foreground element in {setting}, inviting visual closure and depth",
+          "videoEn": "Slow lateral parallax slide revealing {subject} from behind a dark foreground architectural edge in {setting}",
+          "jaGuide": "あえて一部を前景や影で隠すことで、観る側の脳に全体像を補完させ、奥行きとミステリアスな余韻を生む。"
+        },
+        "pairings": {
+          "angleIds": ["A-005","A-017","A-022"],
+          "poseIds": ["P-007","P-020"]
+        }
+      },
       "diagram": {
         "example": [
           ["path","M82,44 L82,62 A18 18 0 1 1 100,44 Z",0,-1,0],
@@ -1889,6 +2307,25 @@
       "changed": "副題（時計塔）の大きさと濃さ（控えめ → 主題と同等）",
       "comparisonPoint": "左図はまず人物に目が止まり、次に背景の時計塔で場所が分かる。右図は時計塔が人物と同じ強さで主張するため、二者が競合して主題がぼやける。",
       "aiInstruction": "広場の手前左寄りに人物を鮮明に配置し、奥の右側に時計塔を小さく淡いトーンで描く。人物と時計塔は重ねず、明確な主従の差をつける。",
+      "aiPromptSpec": {
+        "primaryTokens": ["clear primary-secondary visual hierarchy","dominant foreground hero with subordinate background counterpoint","stepped focal reading order"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens"],
+          "lighting": ["strongest key light on primary subject, softer fill on secondary"],
+          "motion": ["rack focus shifting from primary hero to secondary element"]
+        },
+        "avoidTokens": ["two main subjects","everything in focus equally"],
+        "negativeHints": ["no equal-sized equally bright competing focal points"],
+        "templates": {
+          "stillEn": "Clear primary-secondary hierarchy placing {subject} largest and brightest in the foreground while a smaller secondary narrative detail sits deeper in {setting}, effortless reading order",
+          "videoEn": "Composed shot anchoring {subject} as dominant foreground hero before a smooth rack focus reveals the secondary detail in {setting}",
+          "jaGuide": "大きさ・明暗・ピントに明確な差をつけ、「最初に見る主題」と「次に見る副題」の視線順を設計する。"
+        },
+        "pairings": {
+          "angleIds": ["A-004","A-017","A-022"],
+          "poseIds": ["P-008","P-012"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,114,240,36,6],
@@ -1942,6 +2379,25 @@
       "changed": "周囲4人の視線と体の向き（主役へ集中 → ばらばら）",
       "comparisonPoint": "左図は4人の向きが矢印の束となって赤い人物を指し、場の中心が一目で分かる。右図は各自が別の方向を見るため、場面の緊張や一体感が薄れる。",
       "aiInstruction": "広場や会議室の群像。周囲の4人の人物がみな同じ一人の赤い服の人物へ顔と体を向けて注目している構図。",
+      "aiPromptSpec": {
+        "primaryTokens": ["eye-line relay framing","subject gaze directing viewer toward secondary focal object","implied sightline connection"],
+        "modifiers": {
+          "lens": ["50mm prime lens","85mm portrait lens"],
+          "lighting": ["catchlight in eyes illuminating gaze direction"],
+          "motion": ["gentle pan following the subject sightline"]
+        },
+        "avoidTokens": ["looking at something","eye contact"],
+        "negativeHints": ["no blank empty space where gaze points","no conflicting gaze vectors"],
+        "templates": {
+          "stillEn": "Eye-line relay composition where {subject} gazes decisively across the frame toward a secondary focal element in {setting}, connecting both points through an unmistakable implied sightline",
+          "videoEn": "Intimate medium shot capturing {subject} shifting gaze across {setting}, camera panning smoothly along the sightline to reveal the target",
+          "jaGuide": "人物の視線の先に別の対象や光景を置き、見えない視線ベクトルで画面内の2点を物語的につなぐ。"
+        },
+        "pairings": {
+          "angleIds": ["A-004","A-017","A-020"],
+          "poseIds": ["P-007","P-019","P-022"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,118,240,32,6],
@@ -2012,6 +2468,25 @@
       "changed": "奥行き線の収束先（一点に揃う → 複数の点に散る）",
       "comparisonPoint": "左図は4本の線が中央の一点で交わり、安定した廊下の奥行きが立ち上がる。右図は線が一点に揃わないため、壁や天井がねじれて空間の整合が崩れる。",
       "aiInstruction": "正面から見た長い廊下の一点透視図法。床と天井の境界線、左右の壁の線をすべて画面中央の一つの消失点へ正確に収束させ、奥の出口に小さな赤い人物を配置。",
+      "aiPromptSpec": {
+        "primaryTokens": ["one-point linear perspective","strong vanishing point convergence","deep architectural corridor geometry"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","28mm architectural lens"],
+          "lighting": ["light source glowing near vanishing point"],
+          "motion": ["steady forward dolly straight into vanishing point"]
+        },
+        "avoidTokens": ["3D look","deep photo"],
+        "negativeHints": ["no warped inconsistent perspective lines","no flat perpendicular wall blocking depth"],
+        "templates": {
+          "stillEn": "Crisp one-point linear perspective down a deep corridor in {setting} with all architectural lines converging onto {subject} near the vanishing point, 24mm wide-angle lens",
+          "videoEn": "Steady forward dolly advancing straight toward the vanishing point of {setting} where {subject} stands framed in deep perspective",
+          "jaGuide": "一点・二点透視の消失点付近に主題を置き、建築や道路の収束線で強烈な奥行きと吸い込みを作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-002","A-013","A-019"],
+          "poseIds": ["P-003","P-013"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","0,0 240,0 140,62 100,62",3],
@@ -2078,6 +2553,25 @@
       "changed": "前景（手前の木と柵）の有無",
       "comparisonPoint": "左図は暗い前景が画面の手前に「入口」を作り、山までの距離が深く感じられる。右図は同じ山と人物でも手前の基準がなく、やや平坦な二層に見える。",
       "aiInstruction": "三層構成の風景。前景の左端に暗い木の枝と手すりを大きく入れ、中景の丘に赤い人物、背景に淡い色の遠い山並みを配置して明確な奥行きを作る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["distinct foreground midground background layers","three-plane spatial depth","soft blurred foreground element framing midground subject"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens f/2.8"],
+          "lighting": ["layered tonal separation from dark foreground to hazy background"],
+          "motion": ["slow lateral parallax slide separating all three depth planes"]
+        },
+        "avoidTokens": ["deep background","layered look"],
+        "negativeHints": ["no flat single-plane staging","no foreground object blocking subject face"],
+        "templates": {
+          "stillEn": "Three-layer spatial composition with a softly out-of-focus foreground silhouette, sharp {subject} in the midground, and atmospheric {setting} receding into the far background",
+          "videoEn": "Smooth lateral parallax tracking shot emphasizing separation between foreground foliage/architecture, midground {subject}, and distant {setting}",
+          "jaGuide": "前景・中景・背景の3層を明暗とボケで重ね、平面画面に立体的な空間の奥行きを生む。"
+        },
+        "pairings": {
+          "angleIds": ["A-004","A-017","A-022"],
+          "poseIds": ["P-004","P-013"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","0,104 0,68 50,46 108,60 168,40 216,56 240,48 240,104",3],
@@ -2130,6 +2624,25 @@
       "changed": "地平線の高さ（低い・空重視 → 高い・地面重視）",
       "comparisonPoint": "左図は空の広がりと開放感が前面に出る。右図は同じ場所でも足元の道や地形の奥行きが主役になり、まったく別の印象になる。",
       "aiInstruction": "地平線を画面の下から1/4の低い位置に水平に置き、画面の3/4を広い空と雲で満たす。地平線上に小さな赤い人物と遠くの山並みを配置。",
+      "aiPromptSpec": {
+        "primaryTokens": ["deliberate low horizon line","expansive upper sky occupying two-thirds of frame","grounded lower strip"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","35mm lens"],
+          "lighting": ["dramatic sky gradient or low-angle sun"],
+          "motion": ["slow upward tilt expanding sky above horizon"]
+        },
+        "avoidTokens": ["nice horizon","landscape view"],
+        "negativeHints": ["no dead-center 50/50 horizon split","no crooked unintentional tilt"],
+        "templates": {
+          "stillEn": "Low horizon placement positioned along the bottom fifth of the frame, letting vast dramatic sky tower over {subject} and {setting}, expansive open atmosphere",
+          "videoEn": "Calm wide shot anchored on a low horizon as clouds drift across the upper four-fifths above {subject} in {setting}",
+          "jaGuide": "地平線を下1/5に下げれば空と解放感、上1/5に上げれば大地や床の広がり・閉塞感を強調できる。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-008","A-019"],
+          "poseIds": ["P-011","P-024"]
+        }
+      },
       "diagram": {
         "example": [
           ["circle",52.1,50.4,7.2,3],
@@ -2193,6 +2706,25 @@
       "changed": "フレーミングの引き具合（全身と広い環境 → 腰から上）",
       "comparisonPoint": "左図は場所の広さと人物の立ち位置が一目で分かる。右図は同じ人物でも表情や服装が近づく代わりに、広場の広さや周囲の状況は画面外へ消える。",
       "aiInstruction": "ロングショット。駅前の広い広場と周囲の建物群を広く収め、画面下寄りに赤い服の人物を全身が見える小ささで配置。人物と空間の関係を主役にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["deliberate shot scale contrast","wide establishing shot vs intimate close-up framing","controlled subject-to-frame ratio"],
+        "modifiers": {
+          "lens": ["24mm wide for establishing","85mm prime for close-up"],
+          "lighting": ["consistent environmental light matching chosen distance"],
+          "motion": ["slow continuous dolly-in changing shot scale"]
+        },
+        "avoidTokens": ["good distance","medium framing"],
+        "negativeHints": ["no accidental awkward crop through forehead or ankles"],
+        "templates": {
+          "stillEn": "Wide establishing shot framing {subject} full-body within expansive {setting} so environment and figure carry equal narrative weight, crisp 35mm framing",
+          "videoEn": "Continuous slow dolly-in transitioning from a wide establishing shot of {setting} into an intimate medium close-up on {subject}",
+          "jaGuide": "引き（環境説明）と寄り（感情没入）を意識的に選び分け、画面占有率で情報量と心理距離を制御する。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-002","A-005","A-006"],
+          "poseIds": ["P-001","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,108,240,42,6],
@@ -2336,6 +2868,25 @@
       "changed": "カメラの高さと角度（下から見上げるローアングル → 水平のアイレベル）",
       "comparisonPoint": "左図は人物が空を背に高くそびえ、存在感や力強さが強調される。右図は同じ人物でも周囲の建物と同じ目線に収まり、落ち着いた等身大に見える。",
       "aiInstruction": "ローアングル（あおり）。低い位置から見上げ、地平線を画面下1/5に置く。赤い人物と背後の建物が空へ向かって大きくそびえる構図。",
+      "aiPromptSpec": {
+        "primaryTokens": ["low-angle upward camera perspective","heroic towering scale","high-angle downward overview contrast"],
+        "modifiers": {
+          "lens": ["24mm wide-angle lens","35mm lens"],
+          "lighting": ["dramatic sky backlight or strong key from above"],
+          "motion": ["low-angle upward tilt reveal"]
+        },
+        "avoidTokens": ["cool angle","dramatic camera"],
+        "negativeHints": ["no neutral eye-level flattening when power or vulnerability is intended"],
+        "templates": {
+          "stillEn": "Low-angle shot positioned below waist height looking upward at {subject} towering against {setting} and open sky, imposing heroic presence",
+          "videoEn": "Sweeping low-angle tracking shot looking up at {subject} advancing through {setting}, emphasizing stature and momentum",
+          "jaGuide": "カメラを下げて見上げれば威厳と迫力、上から見下ろせば状況把握や可憐さ・脆さを演出できる。"
+        },
+        "pairings": {
+          "angleIds": ["A-008","A-009","A-010","A-011"],
+          "poseIds": ["P-003","P-011","P-012"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,132,240,18,6],
@@ -2386,6 +2937,25 @@
       "changed": "カメラのロール角（約16度傾ける → 水平0度）",
       "comparisonPoint": "左図は床も壁も人物も一斉に傾き、落ち着かない緊張感と違和感が生じる。右図は同じ廊下でも水平が保たれ、日常の安定した空間として読める。",
       "aiInstruction": "ダッチアングル（カメラを約15〜20度傾ける）。狭い廊下と中央に立つ赤い人物を、床の水平線も壁の垂直線も斜めになるよう画面ごと傾けて捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["dutch angle canted horizon","15-to-20 degree camera roll","dramatic wide-angle foreshortening"],
+        "modifiers": {
+          "lens": ["18mm-24mm wide-angle lens"],
+          "lighting": ["harsh high-contrast directional light"],
+          "motion": ["handheld dutch-angle push-in"]
+        },
+        "avoidTokens": ["crooked photo","crazy angle"],
+        "negativeHints": ["no subtle 2-degree tilt that looks like an accident","no flat telephoto compression"],
+        "templates": {
+          "stillEn": "Dutch angle composition tilting the horizon 18 degrees with 24mm wide-angle foreshortening as {subject} leans dynamically inside {setting}, palpable tension and kinetic disorientation",
+          "videoEn": "Urgent handheld dutch-angle push-in tilting 15 degrees as {subject} surges forward through {setting}",
+          "jaGuide": "水平線を15〜20度しっかり傾け、広角の遠近誇張と組み合わせて不穏さ・めまい・極限のスピード感を出す。"
+        },
+        "pairings": {
+          "angleIds": ["A-019","A-024"],
+          "poseIds": ["P-014","P-016","P-017"]
+        }
+      },
       "diagram": {
         "example": [
           ["poly","-24.7,150.8 282.9,62.6 307.7,149.1 0.1,237.3",6],
@@ -2438,6 +3008,25 @@
       "changed": "明暗の段階（白黒の強い二値構成 → 似た明るさの中間調）",
       "comparisonPoint": "左図は二値の対比だけで空間の構造と主題がひと目で読める。右図は形がまったく同じなのに明暗の差がなく、全体が平板に沈んでしまう。",
       "aiInstruction": "白と黒の二値（ノータン）で成立する強い明暗構成。暗い建物と地面を大きな黒の塊にまとめ、明るい空の抜けの中に主題をくっきり配置する。",
+      "aiPromptSpec": {
+        "primaryTokens": ["bold two-value notan massing","large unified black shadow shapes against crisp light planes","high-contrast graphic light and dark design"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens"],
+          "lighting": ["hard single-source raking light carving pure shadow blocks"],
+          "motion": ["slow shadow crawl across stark light plane"]
+        },
+        "avoidTokens": ["black and white filter","dark aesthetic"],
+        "negativeHints": ["no muddy midtone clutter","no fragmented speckled shadows breaking large black masses"],
+        "templates": {
+          "stillEn": "Bold notan value design organizing {setting} into two clear graphic masses of deep unified shadow and crisp light, placing {subject} cleanly across the light-dark boundary, strong angular contours",
+          "videoEn": "Stark high-contrast shot as {subject} steps from a large unified shadow mass into a sharp slash of light across {setting}",
+          "jaGuide": "色や細部より先に「大きな黒面と白面の2値設計」を固めることで、縮小表示でも揺るがない強い絵を作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-013","A-015","A-023"],
+          "poseIds": ["P-009","P-010"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,0,240,150,5],
@@ -2488,6 +3077,25 @@
       "changed": "周囲の建物のコントラスト（穏やかに抑制 → 主題と同じ高コントラスト）",
       "comparisonPoint": "左図は最もコントラストが高い扉と人物へ瞬時に目が集まる。右図は左右の窓も同じ強さで主張するため、視線が画面全体に散らばる。",
       "aiInstruction": "街並みの建物は穏やかな中間調でまとめ、中央の明るい入口の前に立つ人物の周りだけに最も強い明暗コントラストを集中させる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["localized focal contrast","brightest highlight placed directly beside deepest shadow on subject","quiet low-contrast surroundings"],
+        "modifiers": {
+          "lens": ["50mm prime lens","85mm portrait lens"],
+          "lighting": ["focused pool of light hitting only the focal area"],
+          "motion": ["gentle push-in toward high-contrast focal pool"]
+        },
+        "avoidTokens": ["high contrast everywhere","HDR look"],
+        "negativeHints": ["no competing bright specular highlights in background corners"],
+        "templates": {
+          "stillEn": "Localized focal contrast concentrating the brightest highlight and deepest shadow directly on {subject}, while the rest of {setting} remains softly compressed in calm midtones",
+          "videoEn": "Intimate slow dolly-in keeping peak contrast locked on {subject} inside a quiet low-contrast {setting}",
+          "jaGuide": "画面全体のコントラストを上げず、主題の1点だけに最も明るい白と最も暗い黒を隣接させて視線を固定する。"
+        },
+        "pairings": {
+          "angleIds": ["A-005","A-006","A-022"],
+          "poseIds": ["P-019","P-020"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,118,240,32,6],
@@ -2613,6 +3221,25 @@
       "changed": "画面全体の明度基調（暗いローキー → 明るい通常調）",
       "comparisonPoint": "左図は暗部が画面を包むことで、街灯下の人物へ視線が鋭く集まり夜の静けさが出る。右図は状況全体が均等に見え、緊張感や光の演出が薄れる。",
       "aiInstruction": "ローキーの画面設計。画面の8割以上を深い夜の暗部で構成し、街灯の直下に立つ赤い人物と足元の小さな光だまりだけを明るく浮かび上がらせる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["dramatic low-key chiaroscuro lighting","deep enveloping shadows with selective key light","airy high-key bright tonal palette"],
+        "modifiers": {
+          "lens": ["50mm prime lens","85mm lens"],
+          "lighting": ["single hard side key light (low-key) or soft wrap-around diffused light (high-key)"],
+          "motion": ["slow atmospheric drift through light key"]
+        },
+        "avoidTokens": ["dark mood","bright photo"],
+        "negativeHints": ["no crushed detail-less muddy gray","no blown-out flat overexposure without form"],
+        "templates": {
+          "stillEn": "Low-key tonal composition immersing {setting} in rich deep shadow while a sculpted beam of light carves out {subject}, moody chiaroscuro atmosphere",
+          "videoEn": "Atmospheric slow push-in on {subject} emerging gently out of deep low-key shadows inside {setting}",
+          "jaGuide": "画面全体を暗調（ローキー）か明調（ハイキー）のどちらかに振り切り、一目で世界観の温度と感情を伝える。"
+        },
+        "pairings": {
+          "angleIds": ["A-005","A-014","A-022"],
+          "poseIds": ["P-010","P-011","P-020"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,0,240,150,0],
@@ -2665,6 +3292,25 @@
       "changed": "柱の影の向き（光源と整合する右向き → 光源と矛盾する左向き）",
       "comparisonPoint": "左図はすべての影が太陽の反対側へ揃い、空間の一体感と夕方の光の向きが自然に伝わる。右図は影の向きが食い違い、空間のリアリティが崩れる。",
       "aiInstruction": "左上の低い位置に光源（夕日）を置き、広場に立つ人物と柱から右方向へ長く平行な影を伸ばす。すべての影の向きを光源の反対側へ一致させる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["crisp backlit rim light","glowing luminous outline separating subject from dark backdrop","directional edge highlight"],
+        "modifiers": {
+          "lens": ["85mm portrait lens","50mm prime lens"],
+          "lighting": ["strong rear key light, subtle front fill, atmospheric haze"],
+          "motion": ["slow arc orbit catching rim-light flare"]
+        },
+        "avoidTokens": ["glowing aura","lens flare everywhere"],
+        "negativeHints": ["no washed-out hazy face losing silhouette edge","no flat front flash killing rim"],
+        "templates": {
+          "stillEn": "Dramatic backlit rim light tracing a crisp luminous edge along the hair and shoulders of {subject} against darker {setting}, sculptural depth and separation",
+          "videoEn": "Slow cinematic arc around {subject} in {setting} as strong backlighting ignites a crisp glowing rim along their silhouette",
+          "jaGuide": "被写体の背後から強い光を当てて輪郭を光らせ（リムライト）、暗い背景から立体的に浮かび上がらせる。"
+        },
+        "pairings": {
+          "angleIds": ["A-005","A-015","A-022"],
+          "poseIds": ["P-007","P-015","P-018"]
+        }
+      },
       "diagram": {
         "example": [
           ["circle",32,34,14,3],
@@ -2723,6 +3369,25 @@
       "changed": "3色の面積配分（70:25:5の主従あり → 33:33:33の均等割）",
       "comparisonPoint": "左図は広いベースが落ち着きを作り、小さな赤が鋭い焦点になる。右図は同じ3色なのに赤と暗灰が広すぎて互いに主張し合い、焦点が定まらない。",
       "aiInstruction": "70:25:5の色面配分。画面の約7割を明るいベース色、約2.5割を落ち着いた暗い補助色、残りの約5%だけを鮮やかな赤の主題にして強い焦点を保つ。",
+      "aiPromptSpec": {
+        "primaryTokens": ["restrained monochrome palette with single bold color accent","90-10 color mass ratio","isolated vivid focal hue"],
+        "modifiers": {
+          "lens": ["35mm lens","50mm lens"],
+          "lighting": ["clean directional light keeping accent hue pure"],
+          "motion": ["tracking shot following the lone color accent"]
+        },
+        "avoidTokens": ["colorful aesthetic","vibrant colors"],
+        "negativeHints": ["no rainbow clutter","no scattered secondary saturated colors competing with focal accent"],
+        "templates": {
+          "stillEn": "Restrained muted palette across {setting} using a single vivid crimson or cobalt accent exclusively on {subject}, unmistakable 90-10 color hierarchy",
+          "videoEn": "Controlled tracking shot following {subject} wearing a lone vivid accent color moving through a muted desaturated {setting}",
+          "jaGuide": "画面の大部分を無彩色や低彩度で抑え、主題の1点だけに高彩度のアクセント色を置いて視線を一瞬で奪う。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-002","A-021"],
+          "poseIds": ["P-013","P-018","P-023"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,0,240,150,5],
@@ -2771,6 +3436,25 @@
       "changed": "背景の建物の輪郭（段階的に柔らかく溶かす → 主題と同じ硬い境界）",
       "comparisonPoint": "左図は視線が自然に硬い輪郭の赤い主題へ留まり、背景は奥へ退く。右図は背景の境界まで同じ硬さで主張するため、主題との前後感が弱まる。",
       "aiInstruction": "手前の主題はシャープで硬い輪郭（ハードエッジ）でくっきり描き、背後の建物や影の境界は柔らかく背景へ溶け込ませて（ソフト・ロストエッジ）視線を主題へ集める。",
+      "aiPromptSpec": {
+        "primaryTokens": ["sharp foreground edges receding into soft atmospheric depth","aerial perspective tonal haze","controlled hard-to-soft edge hierarchy"],
+        "modifiers": {
+          "lens": ["50mm lens","135mm telephoto emphasizing layered haze"],
+          "lighting": ["backlit morning mist or soft atmospheric scattering"],
+          "motion": ["slow forward glide into misty depth layers"]
+        },
+        "avoidTokens": ["foggy photo","blurry far away"],
+        "negativeHints": ["no uniform sharpness flattening distant layers","no heavy opaque fog erasing depth cues"],
+        "templates": {
+          "stillEn": "Atmospheric perspective composition with razor-sharp edges and high contrast on {subject} in the foreground, while distant layers of {setting} soften into pale low-contrast mist",
+          "videoEn": "Dreamy slow forward glide past crisp foreground {subject} as misty atmospheric layers of {setting} recede smoothly into distance",
+          "jaGuide": "手前の主題は硬いエッジと強いコントラストで描き、遠くの層ほど輪郭を柔らかく淡く溶かして空気の厚みを作る。"
+        },
+        "pairings": {
+          "angleIds": ["A-001","A-016","A-021"],
+          "poseIds": ["P-004","P-011","P-019"]
+        }
+      },
       "diagram": {
         "example": [
           ["rect",0,118,240,32,6],

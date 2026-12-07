@@ -384,9 +384,21 @@ function detail() {
     $('#ai-instruction').textContent = choice.instruction;
     if ($('#ai-visual-preview')) $('#ai-visual-preview').textContent = choice.instruction;
   }
-  all('[data-copy]').forEach((button) =>
+  all('[data-prompt-group]').forEach((group) => {
+    const tabs = all('[data-prompt-tab]', group);
+    tabs.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.promptTarget);
+        if (!target) return;
+        target.textContent = btn.dataset.promptValue || '';
+        target.lang = btn.dataset.promptTab === 'ja' ? 'ja' : 'en';
+        tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      }),
+    );
+  });
+  all('[data-copy], [data-copy-prompt]').forEach((button) =>
     button.addEventListener('click', async () => {
-      const el = document.getElementById(button.dataset.copy);
+      const el = document.getElementById(button.dataset.copy || button.dataset.copyPrompt);
       try {
         await navigator.clipboard.writeText(el.textContent);
         button.nextElementSibling.textContent = 'コピーしました。';
