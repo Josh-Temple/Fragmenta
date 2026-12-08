@@ -1,6 +1,7 @@
 const { load } = require('../scripts/load-data.cjs');
 const { compositionGuides, compositionCategories, compositionCatalog, compositionBrief } =
   load('data/composition');
+const { cameraAngleGuides, cameraAngleCategories, cameraAngleBrief } = load('data/camera-angles');
 const { compositionPurposes, getCompositionDiscovery, getCompositionChoices, getReview } = load(
   'data/composition-discovery',
 );
@@ -16,6 +17,7 @@ const { plannedTools } = load('data/planned-tools');
 const { statuses } = require('./html.mjs');
 const sections = {
   composition: ['構図図鑑', 'Composition'],
+  angles: ['カメラ・アングル図鑑', 'Camera & Angle'],
   styles: ['デザインスタイル', 'Design styles'],
   browse: ['UIパターン', 'UI patterns'],
   tools: ['実用ツール', 'Tools'],
@@ -25,7 +27,7 @@ const sections = {
   'tools/upcoming': ['ツールの企画', 'Tool proposals'],
 };
 const labels = Object.fromEntries(
-  [...compositionCategories, ...designStyleGroups, ...categories].map((c) => [c.id, c.label]),
+  [...compositionCategories, ...cameraAngleCategories, ...designStyleGroups, ...categories].map((c) => [c.id, c.label]),
 );
 Object.assign(labels, patternKindLabels, {
   writing: '文章作成',
@@ -36,7 +38,7 @@ Object.assign(labels, patternKindLabels, {
 const items = [];
 function add(section, id, title, summary, status, record, opts = {}) {
   const path = opts.path || '/' + section + '/' + id;
-  const artwork = ['composition', 'styles', 'browse'].includes(section)
+  const artwork = ['composition', 'angles', 'styles', 'browse'].includes(section)
     ? '/art/' + section + '/' + id + '.svg'
     : undefined;
   const row = {
@@ -58,6 +60,7 @@ const art = require('./art.cjs');
 const { guidesToPath } = require('../scripts/composition/render.cjs');
 const { styleGuide } = require('./style-art.cjs');
 const { guides: patternGuides } = require('./pattern-art.cjs');
+const { angleGuide } = require('./angle-art.cjs');
 for (const g of compositionGuides) {
   const choices = getCompositionChoices(g.id),
     discovery = getCompositionDiscovery(g);
@@ -95,6 +98,27 @@ for (const g of compositionGuides) {
       },
       aiBrief: compositionBrief(g),
       rights: '図の制作経緯と利用条件は確認中。参考資料の権利は各出典の記載を参照。',
+    },
+  });
+}
+for (const a of cameraAngleGuides) {
+  add('angles', a.id, a.titleJa, a.definition, 'draft', a, {
+    category: a.categoryId,
+    guide: angleGuide(a) || undefined,
+    keywords: [
+      a.titleEn,
+      ...(a.aliases || []),
+      labels[a.categoryId],
+      a.whyItWorks,
+      a.changed,
+      ...(a.useCases || []),
+      ...(a.aiPromptSpec?.primaryTokens || []),
+      ...(a.aiPromptSpec?.avoidTokens || []),
+    ],
+    data: {
+      ...a,
+      aiBrief: cameraAngleBrief(a),
+      rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
     },
   });
 }
