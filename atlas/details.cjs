@@ -13,6 +13,7 @@ const {
   compositionBrief,
 } = require('./catalog.cjs');
 const { woodblockExamples } = require('./art.cjs');
+const { angleArt } = require('./angle-art.cjs');
 const Diagram = load('components/CompositionDiagram').default;
 const h = React.createElement;
 const pageComponents = {
@@ -139,7 +140,7 @@ function sources(data) {
 }
 function heading(item, withTabs = false) {
   const catCrumb =
-    item.category && ['composition', 'styles', 'browse', 'knowledge'].includes(item.section)
+    item.category && ['composition', 'angles', 'styles', 'browse', 'knowledge'].includes(item.section)
       ? [[labels[item.category] || item.category, '/' + item.section + '?category=' + encodeURIComponent(item.category)]]
       : [];
   return (
@@ -325,6 +326,13 @@ function composition(item) {
           '<ul>' + d.relatedComposition.map((r) => itemLink(r.targetId, r.reasonJa)).join('') + '</ul>',
         )
       : '') +
+    (g.aiPromptSpec?.pairings?.angleIds?.length
+      ? block(
+          'related-angles',
+          '相性の良いカメラ・アングル',
+          '<ul>' + g.aiPromptSpec.pairings.angleIds.map((id) => itemLink(id)).join('') + '</ul>',
+        )
+      : '') +
     (g.relatedLegacyIds.length
       ? block(
           'related-ideas',
@@ -438,8 +446,126 @@ function knowledge(item) {
     '</nav>'
   );
 }
+function angle(item) {
+  const g = item.record;
+  const list = items.filter((x) => x.section === 'angles');
+  const idx = list.indexOf(item);
+  const a = 'アングル例',
+    b = '対照例';
+  const toolbar =
+    '<div class="diagram-bar"><span class="diagram-caption">1変数比較図（左：' +
+    a +
+    ' ／ 右：' +
+    b +
+    '）　<span class="changed-chip">変えた1要素：' +
+    e(g.changed) +
+    '</span></span><div class="diagram-tools">' +
+    '<div class="seg-group" role="group" aria-label="比較表示モード"><button type="button" data-compare-mode="side" aria-pressed="true">並列</button><button type="button" data-compare-mode="toggle" aria-pressed="false">切替</button><button type="button" data-compare-mode="slider" aria-pressed="false">スライダー</button></div>' +
+    '<button class="action xray-btn" type="button" data-thirds-toggle aria-pressed="false"><span lang="en">X-RAY</span> ガイド線を強調</button></div></div>' +
+    '<div class="compare-subbar" data-compare-subbar hidden><div class="seg-group" data-toggle-controls role="group" aria-label="表示する例の切替"><button type="button" data-variant-btn="example" aria-pressed="true">' +
+    a +
+    'を見る</button><button type="button" data-variant-btn="comparison" aria-pressed="false">' +
+    b +
+    'を見る</button></div><label class="slider-control" data-slider-controls hidden><span>' +
+    a +
+    ' ↔ ' +
+    b +
+    '</span><input type="range" min="0" max="100" value="50" data-split-range aria-label="アングル例と対照例の比較スライダー"></label></div>';
+  const pair =
+    '<div class="pair" data-thirds="' +
+    e(g.id) +
+    '" data-mode="side" data-active-variant="example" style="--split:50%">' +
+    [
+      [a, 'example', g.example],
+      [b, 'comparison', g.contrast],
+    ]
+      .map(
+        ([name, v, desc]) =>
+          '<figure><div class="drawing">' +
+          angleArt(g, v) +
+          '</div><figcaption><strong>' +
+          name +
+          '</strong>' +
+          e(desc) +
+          '</figcaption></figure>',
+      )
+      .join('') +
+    '</div>';
+  const bulletList = (rows) =>
+    rows && rows.length ? '<ul class="sheet-list">' + rows.map((x) => '<li>' + e(x) + '</li>').join('') + '</ul>' : '';
+  const summarySheet =
+    '<div class="detail-sheet"><div class="sheet-col"><section class="sheet-block"><h2>定義と効く理由</h2>' +
+    para(g.definition) +
+    para(g.whyItWorks) +
+    '</section><section class="sheet-block"><h2>使いどころ</h2>' +
+    bulletList(g.useCases) +
+    '</section><section class="sheet-block"><h2>よくある失敗</h2>' +
+    bulletList(g.pitfalls) +
+    '</section></div><div class="sheet-col sheet-ai" data-prompt-group><div class="sheet-ai-head"><h2>AIプロンプト語彙（英語／日本語）</h2><a class="sheet-jump" href="#ai-code" data-jump-view="ai-code">詳細・Avoid語へ →</a></div>' +
+    '<div class="seg-group prompt-tabs" role="group" aria-label="表示形式の切替">' +
+    '<button type="button" data-prompt-tab="tokens" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+    e(g.aiPromptSpec.primaryTokens.join(', ')) +
+    '" aria-pressed="true">英語語彙</button>' +
+    '<button type="button" data-prompt-tab="still" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+    e(g.aiPromptSpec.templates.stillEn) +
+    '" aria-pressed="false">静止画EN</button>' +
+    (g.aiPromptSpec.templates.videoEn
+      ? '<button type="button" data-prompt-tab="video" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+        e(g.aiPromptSpec.templates.videoEn) +
+        '" aria-pressed="false">動画EN</button>'
+      : '') +
+    '<button type="button" data-prompt-tab="ja" data-prompt-target="ai-visual-preview" data-prompt-value="' +
+    e(g.aiInstruction) +
+    '" aria-pressed="false">日本語</button>' +
+    '</div><pre class="ai-preview" id="ai-visual-preview" lang="en">' +
+    e(g.aiPromptSpec.primaryTokens.join(', ')) +
+    '</pre><div class="sheet-actions"><button class="action" type="button" data-copy="ai-visual-preview">指示文をコピー</button><span class="copy-status" role="status"></span><a class="action" href="#structure" data-jump-view="structure">関連する構図を見る</a></div></div></div>';
+  const structure =
+    block(
+      'principle',
+      '1変数比較のポイント',
+      para('変えた1要素：' + g.changed) + para('英語名：' + g.titleEn) + para('別名・検索語：' + g.aliases.join(' / ')),
+    ) +
+    (g.relatedCompositionIds?.length
+      ? block(
+          'related-comp',
+          '関連する構図図鑑',
+          '<ul>' + g.relatedCompositionIds.map((id) => itemLink(id)).join('') + '</ul>',
+        )
+      : '');
+  return (
+    heading(item, true) +
+    panel('visual', '視覚', toolbar + pair + summarySheet) +
+    panel('structure', '構造 (X-Ray)', structure) +
+    panel(
+      'ai-code',
+      'AI・コード',
+      block(
+        'ai',
+        'AIへの指示例と判断材料',
+        '<p class="ai-lead" id="ai-instruction">' + e(g.aiInstruction) + '</p>' + copy(item.data.aiBrief),
+      ) + block('ai-prompt-vocab', 'AIプロンプト語彙（英語・静止画／動画）', promptToolkit(g)),
+    ) +
+    block(
+      'sources',
+      '出典・権利と検証状況',
+      para('カメラ・アングル図鑑は編集下書きです。図解とプロンプト語彙はFragmenta独自設計（MIT準拠）です。') +
+        para(item.data.rights) +
+        '<div class="source-meta-links">' +
+        link('/licenses', '権利・利用条件') +
+        link(exportPath(item), '項目のJSON') +
+        '</div>',
+    ) +
+    '<nav class="article-links" aria-label="前後のアングル">' +
+    (list[idx - 1] ? link(list[idx - 1].path, '← ' + list[idx - 1].id + ' ' + list[idx - 1].title) : '<span></span>') +
+    (list[idx + 1] ? link(list[idx + 1].path, list[idx + 1].id + ' ' + list[idx + 1].title + ' →') : '<span></span>') +
+    '</nav>'
+  );
+}
+
 function detail(item) {
   if (item.section === 'composition') return composition(item);
+  if (item.section === 'angles') return angle(item);
   if (item.section === 'knowledge') return knowledge(item);
   if (item.section === 'styles' || item.section === 'browse' || item.section === 'tools') {
     const key = item.section === 'tools' ? item.path.split('/').pop() : item.section;

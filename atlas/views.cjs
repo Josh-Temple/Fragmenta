@@ -10,6 +10,7 @@ function header(path) {
   const nav = [
     ['/', '展示室'],
     ['/composition', '構図'],
+    ['/angles', 'アングル'],
     ['/styles', 'スタイル'],
     ['/browse', 'UI'],
     ['/tools', 'ツール'],
@@ -39,10 +40,11 @@ function header(path) {
   );
 }
 const footer =
-  '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/browse">UIパターン</a><a href="/">展示室</a><a href="/composition">構図</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form></dialog>';
+  '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/browse">UIパターン</a><a href="/">展示室</a><a href="/composition">構図</a><a href="/angles">アングル</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form></dialog>';
 function home() {
   const groups = [
     ['composition', '36件 · 比較模式図72点 ＋ 作例36点', 'draft'],
+    ['angles', '24件 · 1変数比較 ＋ AI英語・動画語彙', 'draft'],
     ['styles', '24系統 · 比較と配合', 'live'],
     ['browse', '18実演 · 動作とコード', 'live'],
   ];
@@ -70,7 +72,7 @@ function home() {
           '<span aria-hidden="true">↗</span></span></span></a>',
       )
       .join('') +
-    '</div><div class="carousel-controls"><button type="button" data-slide="-1" aria-label="前の図鑑">←</button><span aria-live="polite" id="slide-count">1 / 3</span><button type="button" data-slide="1" aria-label="次の図鑑">→</button></div></section></div><section class="home-band" aria-labelledby="home-collections-heading"><div class="band-head"><h2 id="home-collections-heading">用途別コレクション</h2>' +
+    '</div><div class="carousel-controls"><button type="button" data-slide="-1" aria-label="前の図鑑">←</button><span aria-live="polite" id="slide-count">1 / 4</span><button type="button" data-slide="1" aria-label="次の図鑑">→</button></div></section></div><section class="home-band" aria-labelledby="home-collections-heading"><div class="band-head"><h2 id="home-collections-heading">用途別コレクション</h2>' +
     link('/collections', '全4種を見る ↗') +
     '</div><div class="collection-strip">' +
     collectionRows
@@ -102,7 +104,7 @@ function options(values) {
 function listing(section, page = 1) {
   const search = section === 'search',
     rows = items.filter((i) => search || i.section === section).map(indexRow);
-  const visual = ['composition', 'styles', 'browse'].includes(section),
+  const visual = ['composition', 'angles', 'styles', 'browse'].includes(section),
     s = sections[section] || ['横断検索', 'Search'];
   const categories = [...new Set(rows.map((x) => x.category).filter(Boolean))];
   const label = search ? '名称・ID・用途' : s[0] + 'を検索';
@@ -131,6 +133,8 @@ function listing(section, page = 1) {
       : '') +
     '</form></div>';
   const addons = {
+    composition: [['/angles', 'カメラ・アングル図鑑（24件）']],
+    angles: [['/composition', '構図図鑑（36件）']],
     browse: [
       ['/collections', '用途別コレクション（4種）'],
       ['/upcoming', 'UIパターンの企画（12件）'],
@@ -151,6 +155,8 @@ function listing(section, page = 1) {
   const statusStatement =
     section === 'composition'
       ? '<p class="catalog-note">1要素を変えた比較設計図と版画調の実戦作例で、視線の流れと空間の力学を確かめる構図図鑑。</p>'
+      : section === 'angles'
+        ? '<p class="catalog-note">ショットサイズ・垂直アングル・水平位置・レンズ特性の全24項目を、1変数比較とAI英語／動画プロンプト語彙で体系化した図鑑。</p>'
       : section === 'knowledge'
         ? '<p class="catalog-note">全180件（15分類）の企画台帳インデックスです。企画段階（○）と、公開済み標本と接続する項目（●）を区別して表示します。</p>'
         : section === 'tools'

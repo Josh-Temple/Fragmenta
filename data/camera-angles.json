@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "kind": "camera-angles",
+  "status": "draft_unreviewed",
+  "intro": "ショットサイズ・垂直アングル・水平位置とPOV・レンズ特性の厳選24項目（4分類×各6項目）を、1変数比較の幾何図解・X-RAYガイド・画像／動画AI向け英語プロンプト語彙で体系化したカメラ・アングル図鑑です。",
+  "categories": [
+    { "id": "shot-scale", "label": "ショットサイズ（距離）" },
+    { "id": "vertical-angle", "label": "垂直アングル（高さ）" },
+    { "id": "horizontal-pov", "label": "水平位置・視点関係" },
+    { "id": "lens-depth", "label": "レンズ・傾き・深度" }
+  ],
+  "guides": [
+    {
+      "id": "A-001",
+      "titleJa": "エクストリームワイド",
+      "titleEn": "Extreme Wide Shot",
+      "aliases": ["extreme wide shot", "establishing shot", "EWS", "超ロングショット"],
+      "categoryId": "shot-scale",
+      "definition": "被写体を画面の1/10以下に小さく収め、広大な環境や建築・地形の全体像を主役にする極端な引きの距離。",
+      "whyItWorks": "人物と空間の面積比を大きく開くことで、場所の説明・孤独感・壮大なスケール感を一目で伝えられる。",
+      "changed": "カメラ距離（フルショット→人物を画面1/10以下へ引く）",
+      "example": "広大な地形・空・建築が画面の大半を占め、人物は小さなシルエットとして環境の中に置かれる。",
+      "contrast": "フルショットで人物を大きく収めると、空間の広がりよりも人物の服装や姿勢が主役になる。",
+      "useCases": ["冒頭の場面設定（エスタブリッシングショット）", "孤独感や旅のスケールを強調したいキービジュアル"],
+      "pitfalls": ["被写体が背景ノイズに埋もれて視認できなくなる", "単調な空き地ばかりで空間の層が薄くなる"],
+      "relatedCompositionIds": ["C-049", "C-014", "C-017"],
+      "aiInstruction": "エクストリームワイドショット。広大な風景や建築群の全体を見せ、人物は画面の1/10以下の小さなシルエットとして配置する。",
+      "aiPromptSpec": {
+        "primaryTokens": ["extreme wide shot", "establishing shot", "tiny figure in vast landscape"],
+        "modifiers": { "lens": ["24mm wide-angle lens"], "lighting": ["atmospheric aerial haze"], "motion": ["slow aerial pull-back"] },
+        "avoidTokens": ["far away shot", "wide photo"],
+        "negativeHints": ["no oversized foreground subject", "no cluttered horizon hiding tiny figure"],
+        "templates": {
+          "stillEn": "Extreme wide establishing shot of {setting}, {subject} appearing as a tiny solitary silhouette occupying less than one-tenth of the frame, monumental scale and open atmosphere",
+          "videoEn": "Slow aerial pull-back revealing vast {setting} as {subject} becomes a tiny figure moving across the expansive landscape",
+          "jaGuide": "人物を極小シルエットに落とし、場所とスケールそのものを主役にする引きのショット。"
+        },
+        "pairings": { "compositionIds": ["C-049", "C-014", "C-017"], "poseIds": ["P-009", "P-013"] }
+      }
+    },
+    {
+      "id": "A-002",
+      "titleJa": "フルショット（全身）",
+      "titleEn": "Full-Body Shot",
+      "aliases": ["full-body shot", "full shot", "head-to-toe", "全身ショット"],
+      "categoryId": "shot-scale",
+      "definition": "頭頂から足先・接地影まで被写体の全身を余白付きで収め、ポーズと周囲の環境を両立して見せる距離。",
+      "whyItWorks": "靴や地面の接地感まで写ることで重心の説得力が生まれ、服装・プロポーション・立ち姿の全体設計が伝わる。",
+      "changed": "カメラ距離（膝上カット→足元と接地影まで全身を収める）",
+      "example": "頭上と足元にわずかな余白を残して全身と接地影を収め、ポーズの重心と環境の関係を示す。",
+      "contrast": "膝上や足首で切れると、立ち姿のバランスや地面との接地感が途切れて不安定に見えやすい。",
+      "useCases": ["キャラクター設定画・ファッションスナップ", "全身のアクションやコントラポストを見せたい場面"],
+      "pitfalls": ["足先や頭頂が画面端にギリギリ接触して窮屈になる", "背景の情報量が多く全身のシルエットが埋もれる"],
+      "relatedCompositionIds": ["C-049", "C-025", "C-001"],
+      "aiInstruction": "フルショット（全身）。頭上から足先の靴と地面の影まで余白を残して収め、人物の立ち姿と周囲の空間をバランスよく見せる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["full-body shot", "head-to-toe framing", "visible shoes and ground shadow"],
+        "modifiers": { "lens": ["35mm prime lens", "50mm lens"], "lighting": ["grounded directional shadow"], "motion": ["steady lateral tracking shot"] },
+        "avoidTokens": ["whole person", "full picture"],
+        "negativeHints": ["no cropped feet or ankles", "no top of head touching frame edge"],
+        "templates": {
+          "stillEn": "Full-body shot of {subject} framed head-to-toe with comfortable headroom and visible shoes grounded on {setting}, crisp silhouette and natural posture",
+          "videoEn": "Steady lateral tracking shot capturing {subject} head-to-toe walking across {setting} with clear ground contact",
+          "jaGuide": "頭上と足元に余白を取り、靴と接地影まで写し切ることで全身ポーズの説得力を保つ。"
+        },
+        "pairings": { "compositionIds": ["C-049", "C-025"], "poseIds": ["P-001", "P-003", "P-013"] }
+      }
+    },
+    {
+      "id": "A-003",
+      "titleJa": "カウボーイショット（膝上）",
+      "titleEn": "Cowboy Shot",
+      "aliases": ["cowboy shot", "mid-thigh shot", "american shot", "ニーショット"],
+      "categoryId": "shot-scale",
+      "definition": "頭頂から太もも中間（膝の少し上）までを収める距離。西部劇で腰のホルスターと表情を同時に見せたことが由来。",
+      "whyItWorks": "表情を読み取れる近さを保ちながら、腰回りの装備・ポケットに手を入れる所作・体幹の構えを同時に見せられる。",
+      "changed": "カメラ距離（腰上ミディアム→太もも中間まで引き、腰・手元の所作を含める）",
+      "example": "太もも中間でフレームを切り、表情と腰回り・手先の構えを同時に緊張感高く収める。",
+      "contrast": "腰上で切ると手元の動きや腰の重心移動がフレーム外に出てしまい、行動前の緊張感が薄れる。",
+      "useCases": ["ヒーロー登場・対峙シーン", "腰回りの装備やポケットインなどの立ち所作を見せたい場面"],
+      "pitfalls": ["ちょうど膝関節の上で切ってしまい不自然なトリミングになる", "AIにthree-quarter shotと書くと斜め角度と誤認される"],
+      "relatedCompositionIds": ["C-049", "C-006", "C-054"],
+      "aiInstruction": "カウボーイショット（太もも中間まで）。頭頂から太もも半ばでフレームを切り、表情と腰回り・手元の構えを同時に見せる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["cowboy shot", "mid-thigh framing", "knees cropped out"],
+        "modifiers": { "lens": ["35mm lens", "50mm prime lens"], "lighting": ["high-contrast side key light"], "motion": ["slow push-in holding mid-thigh frame"] },
+        "avoidTokens": ["three-quarter shot", "knee photo"],
+        "negativeHints": ["no cut directly across knee joint", "no accidental full-body pull-back"],
+        "templates": {
+          "stillEn": "Cowboy shot framing {subject} from head to mid-thigh in {setting}, clear view of expression, hands near waist, and confident stance",
+          "videoEn": "Slow dramatic push-in on {subject} held in a cowboy shot inside {setting}, capturing subtle hand tension at hip level",
+          "jaGuide": "英語では three-quarter shot を避けて cowboy shot, mid-thigh framing と明示すると膝上で安定する。"
+        },
+        "pairings": { "compositionIds": ["C-049", "C-006"], "poseIds": ["P-017", "P-022"] }
+      }
+    },
+    {
+      "id": "A-004",
+      "titleJa": "ミディアムショット（腰上）",
+      "titleEn": "Medium Shot",
+      "aliases": ["medium shot", "waist-up", "MS", "ウェストショット"],
+      "categoryId": "shot-scale",
+      "definition": "腰のあたりから上を収める最も標準的な会話距離。表情と身振り手振り、背景の文脈を均等に伝えられる。",
+      "whyItWorks": "人間が対面で会話する心理距離に近く、クローズアップほど圧迫せず、フルショットほど遠くならない。",
+      "changed": "カメラ距離（胸上クローズアップ→腰上まで引き、肘とジェスチャーを含める）",
+      "example": "腰から上を収め、顔の表情と同時に腕や手のジェスチャー・背後の場所情報を自然に伝える。",
+      "contrast": "胸上まで寄ると手振りの文脈が消え、会話や作業の動きよりも表情単体の印象に偏る。",
+      "useCases": ["対話シーン・インタビュー", "手元の小道具や身振りを交えた日常カット"],
+      "pitfalls": ["無難すぎて単調になりやすい", "肘や手首がフレーム端で中途半端に切れる"],
+      "relatedCompositionIds": ["C-049", "C-088", "C-023"],
+      "aiInstruction": "ミディアムショット（腰上）。腰のラインから上を収め、表情と肘・手のジェスチャー、背景の状況をバランスよく見せる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["medium shot", "waist-up framing", "conversational distance"],
+        "modifiers": { "lens": ["50mm prime lens", "35mm lens"], "lighting": ["soft natural key light"], "motion": ["gentle handheld drift"] },
+        "avoidTokens": ["normal shot", "regular distance"],
+        "negativeHints": ["no cropped elbows at awkward angle", "no extreme telephoto compression"],
+        "templates": {
+          "stillEn": "Medium waist-up shot of {subject} in {setting}, natural conversational framing showing both facial expression and hand gestures clearly",
+          "videoEn": "Gentle handheld medium shot keeping {subject} waist-up in {setting} as they speak and gesture naturally",
+          "jaGuide": "会話や日常の基準距離。表情と手振りの両方を見せたいときのファーストチョイス。"
+        },
+        "pairings": { "compositionIds": ["C-049", "C-088"], "poseIds": ["P-008", "P-023"] }
+      }
+    },
+    {
+      "id": "A-005",
+      "titleJa": "クローズアップ（顔・肩）",
+      "titleEn": "Close-Up Portrait",
+      "aliases": ["close-up", "head and shoulders", "CU", "バストアップ"],
+      "categoryId": "shot-scale",
+      "definition": "肩から頭部を画面いっぱいに収め、背景情報を大きく削いで表情と視線の機微を主役にする寄りの距離。",
+      "whyItWorks": "視界の大部分を顔が占めるため、眉・口元・瞳のわずかな感情変化が観る側へダイレクトに届く。",
+      "changed": "カメラ距離（腰上→肩から上へ寄り、背景情報を削ぎ落として表情を主役化）",
+      "example": "肩と顔を画面の主軸に据え、背景を整理して目線と表情のニュアンスに集中させる。",
+      "contrast": "腰上まで引くと服装や周囲のオブジェクトに視線が分散し、感情の解像度が下がる。",
+      "useCases": ["感情のピーク・決断の瞬間", "ポートレート・プロフィール写真"],
+      "pitfalls": ["広角レンズで寄りすぎて鼻や額が不自然に歪む", "頭上の余白が広すぎて顔が下に沈む"],
+      "relatedCompositionIds": ["C-049", "C-002", "C-067"],
+      "aiInstruction": "クローズアップ（顔・肩）。肩から頭部を大きく収め、背景をシンプルに落として表情と瞳の光を主役にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["close-up portrait", "head and shoulders framing", "intimate focus on facial expression"],
+        "modifiers": { "lens": ["85mm portrait lens", "f/2 shallow depth of field"], "lighting": ["crisp catchlight in eyes"], "motion": ["subtle dolly-in on eyes"] },
+        "avoidTokens": ["zoomed in face", "close photo"],
+        "negativeHints": ["no wide-angle facial distortion", "no excessive empty headroom"],
+        "templates": {
+          "stillEn": "Intimate close-up portrait of {subject} framed head-and-shoulders against softly blurred {setting}, 85mm lens, vivid eye catchlight and subtle emotion",
+          "videoEn": "Subtle slow dolly-in holding a close-up portrait of {subject} in {setting} as their expression shifts",
+          "jaGuide": "85mm相当のポートレートレンズ指定と組み合わせると顔の歪みが消え、表情が際立つ。"
+        },
+        "pairings": { "compositionIds": ["C-049", "C-002", "C-067"], "poseIds": ["P-019", "P-020"] }
+      }
+    },
+    {
+      "id": "A-006",
+      "titleJa": "エクストリームクローズアップ",
+      "titleEn": "Extreme Close-Up",
+      "aliases": ["extreme close-up", "ECU", "macro detail", "超クローズアップ"],
+      "categoryId": "shot-scale",
+      "definition": "瞳・唇・指先・小道具など1パーツだけを画面いっぱいに切り取り、質感や極度の緊張を極大化する超近接距離。",
+      "whyItWorks": "通常の肉眼距離を超えた近さが心理的インパクトを生み、言葉なしで緊迫感や手触りを伝えられる。",
+      "changed": "カメラ距離（顔全体クローズアップ→目元や指先など1パーツへ極限まで寄る）",
+      "example": "目元だけ、あるいは引き金やカップに触れる指先だけを画面いっぱいに大きく切り取る。",
+      "contrast": "顔全体が入ると通常のポートレートに落ち着き、特定のパーツへの極端な注目は薄れる。",
+      "useCases": ["緊張のピーク（瞳の揺れ・指先の震え）", "素材感・ディテール・プロダクトの質感訴求"],
+      "pitfalls": ["どこを撮っているのか文脈がわからなくなる", "ピントが浅すぎて主役のパーツ自体がボケる"],
+      "relatedCompositionIds": ["C-049", "C-067", "C-029"],
+      "aiInstruction": "エクストリームクローズアップ。目元または指先など単一パーツだけをフレームいっぱいに大きく捉え、細部の質感を鮮明に描く。",
+      "aiPromptSpec": {
+        "primaryTokens": ["extreme close-up", "macro detail shot", "tightly framing eyes or fingertips"],
+        "modifiers": { "lens": ["100mm macro lens", "razor-thin depth of field"], "lighting": ["raking micro-texture light"], "motion": ["micro rack focus across detail"] },
+        "avoidTokens": ["very close", "super zoom"],
+        "negativeHints": ["no full face framing", "no soft out-of-focus focal detail"],
+        "templates": {
+          "stillEn": "Extreme close-up macro detail tightly framing the eyes of {subject} inside {setting}, razor-sharp iris texture and dramatic specular light",
+          "videoEn": "Ultra-tight extreme close-up with micro rack focus onto the eyes or fingertips of {subject} in {setting}",
+          "jaGuide": "寄る対象（eyes / fingertips / lips など）を英語で1パーツに明示するとECUがブレずに決まる。"
+        },
+        "pairings": { "compositionIds": ["C-049", "C-067"], "poseIds": ["P-019", "P-020"] }
+      }
+    },
+    {
+      "id": "A-007",
+      "titleJa": "アイレベル",
+      "titleEn": "Eye-Level Shot",
+      "aliases": ["eye-level shot", "neutral camera height", "水平目線", "標準アングル"],
+      "categoryId": "vertical-angle",
+      "definition": "カメラを被写体の目線と同じ高さに水平配置する基準アングル。上下の誇張がなく対等・客観的な印象を作る。",
+      "whyItWorks": "観る側が被写体と同じ高さに立っている感覚を生み、誠実さ・日常感・中立的な共感を引き出せる。",
+      "changed": "カメラ高さと仰角（ローアングル見上げ→被写体の目線高さ・水平へ戻す）",
+      "example": "地平線が目線の高さに揃い、垂直線がまっすぐ立った自然で対等なフレーム。",
+      "contrast": "カメラを下げて見上げると威圧感やヒーロー性が乗ってしまい、フラットな親近感は薄れる。",
+      "useCases": ["会話・ドキュメンタリー・誠実なポートレート", "比較の基準となるニュートラルカット"],
+      "pitfalls": ["全カットがアイレベルだと緩急がなく平坦になる", "被写体が座っているのに立ち目線のまま撮って見下ろしになる"],
+      "relatedCompositionIds": ["C-054", "C-040", "C-001"],
+      "aiInstruction": "アイレベル。カメラを被写体の目の高さに水平に構え、上下の誇張を入れず対等な目線で捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["eye-level shot", "camera at subject's eye height", "neutral level horizon"],
+        "modifiers": { "lens": ["50mm prime lens"], "lighting": ["natural balanced ambient light"], "motion": ["level steadicam walk"] },
+        "avoidTokens": ["straight shot", "normal angle"],
+        "negativeHints": ["no upward or downward camera tilt", "no distorted converging verticals"],
+        "templates": {
+          "stillEn": "Eye-level shot at the subject's eye height framing {subject} in {setting}, perfectly level horizon, honest unexaggerated perspective",
+          "videoEn": "Smooth eye-level steadicam tracking shot matching the pace of {subject} through {setting}",
+          "jaGuide": "座っている人物や子どもを撮るときも、相手の目線高さまでカメラを落とすのが本当のアイレベル。"
+        },
+        "pairings": { "compositionIds": ["C-054", "C-001"], "poseIds": ["P-001", "P-008", "P-019"] }
+      }
+    },
+    {
+      "id": "A-008",
+      "titleJa": "ローアングル（あおり）",
+      "titleEn": "Low-Angle Shot",
+      "aliases": ["low-angle shot", "looking up", "あおり構図", "見上げ"],
+      "categoryId": "vertical-angle",
+      "definition": "被写体の腰〜膝以下の低い位置から上向きに見上げるアングル。空や天井が背景になり、高さと威厳を強調する。",
+      "whyItWorks": "観る側が下から見上げる身体的体験を再現するため、被写体に存在感・力強さ・象徴的な大きさが生まれる。",
+      "changed": "カメラ高さと仰角（アイレベル→低い位置から見上げ、地平線を下1/5へ下げる）",
+      "example": "地平線が画面下寄りに落ち、人物と背後建築が空に向かって大きくそびえ立つ。",
+      "contrast": "アイレベルでは背景の雑多な地面や通行人が入りやすく、人物のそびえ立つ迫力が弱まる。",
+      "useCases": ["ヒーロー登場・威厳や決意の演出", "建築や人物の高さを誇張したいキービジュアル"],
+      "pitfalls": ["あごの裏や鼻孔が強調されすぎる角度になる", "背景の天井や空が単調で間延びする"],
+      "relatedCompositionIds": ["C-054", "C-040", "C-017"],
+      "aiInstruction": "ローアングル（あおり）。低い位置から見上げ、地平線を画面下1/5に落とし、被写体が空に向かって堂々とそびえる構図にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["low-angle shot", "camera positioned low looking upward", "low horizon towering scale"],
+        "modifiers": { "lens": ["24mm wide-angle lens", "35mm lens"], "lighting": ["dramatic sky backlight"], "motion": ["low-angle upward tilt"] },
+        "avoidTokens": ["cool angle", "heroic camera"],
+        "negativeHints": ["no neutral eye-level horizon", "no unflattering extreme under-chin crop"],
+        "templates": {
+          "stillEn": "Low-angle shot positioned below waist height looking upward at {subject} towering against {setting} and expansive sky, low horizon line, commanding presence",
+          "videoEn": "Sweeping low-angle tracking shot looking upward as {subject} strides powerfully through {setting}",
+          "jaGuide": "地平線を下1/5に落とす指示（low horizon）を添えると、AIがあおり角度を中途半端にせず描き切る。"
+        },
+        "pairings": { "compositionIds": ["C-054", "C-040", "C-017"], "poseIds": ["P-003", "P-011", "P-012"] }
+      }
+    },
+    {
+      "id": "A-009",
+      "titleJa": "ワームズアイ（真下見上げ）",
+      "titleEn": "Worm's-Eye View",
+      "aliases": ["worm's-eye view", "extreme low angle", "地表見上げ", "真下あおり"],
+      "categoryId": "vertical-angle",
+      "definition": "地面すれすれからほぼ真上を見上げる極端な仰角。周囲の建物や脚が画面上部の一点へ強烈に収束する。",
+      "whyItWorks": "通常の人間視線では見ない極端な三点透視が生まれ、圧倒的な圧迫感・摩天楼スケール・異世界感を一気に作れる。",
+      "changed": "仰角の強さ（通常ローアングル→垂直線が上部一点へ収束する極端な真下見上げ）",
+      "example": "地表からほぼ垂直に見上げ、人物と周囲の高層構造が画面上部の消失点へ向かって急収束する。",
+      "contrast": "通常のローアングルでは垂直線がほぼ平行に近く、ここまでのめまい感や極端な収束は出ない。",
+      "useCases": ["摩天楼・巨木・巨大ロボットの圧倒感", "跳躍や蹴りの瞬間を地面から見上げるアクション"],
+      "pitfalls": ["人物の顔が見えなくなり足裏や胴体だけになる", "AIが通常のローアングルに妥協しやすい"],
+      "relatedCompositionIds": ["C-054", "C-007", "C-037"],
+      "aiInstruction": "ワームズアイビュー。地面すれすれからほぼ真上を見上げ、周囲の垂直線が空の一点へ強烈に収束する極端な見上げ構図にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["worm's-eye view", "looking nearly straight up from the ground", "towering converging vertical lines"],
+        "modifiers": { "lens": ["16mm-20mm ultra-wide lens"], "lighting": ["overhead sky rim light"], "motion": ["ground-up reveal tilt"] },
+        "avoidTokens": ["extreme low", "from floor"],
+        "negativeHints": ["no standard horizontal horizon line", "no mild low-angle compromise"],
+        "templates": {
+          "stillEn": "Dramatic worm's-eye view looking nearly straight upward from ground level at {subject} framed by towering converging structures of {setting} against the sky, ultra-wide 18mm perspective",
+          "videoEn": "Ground-level upward reveal tilting vertically past {subject} toward towering {setting} overhead",
+          "jaGuide": "towering converging vertical lines を添えると、通常ローアングルに逃げず真下見上げが安定する。"
+        },
+        "pairings": { "compositionIds": ["C-054", "C-007", "C-037"], "poseIds": ["P-015", "P-016"] }
+      }
+    },
+    {
+      "id": "A-010",
+      "titleJa": "ハイアングル（見下ろし）",
+      "titleEn": "High-Angle Shot",
+      "aliases": ["high-angle shot", "looking down", "俯瞰", "斜め見下ろし"],
+      "categoryId": "vertical-angle",
+      "definition": "被写体より高い位置から30〜45度ほど斜めに見下ろすアングル。周囲の配置と被写体の小ささ・可憐さ・脆さを同時に描く。",
+      "whyItWorks": "床や地面が背景として広がるため、空間の状況説明がしやすく、被写体を守りたくなる・あるいは追い詰められた印象を作れる。",
+      "changed": "カメラ高さと俯角（アイレベル→上方30〜45度から見下ろす）",
+      "example": "斜め上から見下ろし、人物と周囲の床・家具・群衆の配置関係を一目で把握させる。",
+      "contrast": "アイレベルでは手前の物体に隠れて奥の配置が見えず、状況全体の把握がしにくい。",
+      "useCases": ["状況説明・孤独や脆弱さの演出", "上目遣いのポートレート・テーブル上の人物カット"],
+      "pitfalls": ["from above とだけ書くと真俯瞰（90度）に化けやすい", "角度が中途半端で単なる背の高い人の目線に見える"],
+      "relatedCompositionIds": ["C-054", "C-040", "C-022"],
+      "aiInstruction": "ハイアングル（斜め見下ろし）。被写体の斜め上30〜45度の高さから見下ろし、人物と周囲の床面・空間配置を収める。",
+      "aiPromptSpec": {
+        "primaryTokens": ["high-angle shot", "camera elevated 35-45 degrees looking down", "visible floor plane context"],
+        "modifiers": { "lens": ["35mm lens", "50mm lens"], "lighting": ["soft overhead key light"], "motion": ["crane down toward subject"] },
+        "avoidTokens": ["from above", "top view"],
+        "negativeHints": ["no 90-degree flat lay top-down", "no neutral eye-level horizon"],
+        "templates": {
+          "stillEn": "High-angle shot from 40 degrees above looking down at {subject} surrounded by the floor geometry of {setting}, clear spatial context and subtle vulnerability",
+          "videoEn": "Smooth crane-down high-angle shot descending gently toward {subject} inside {setting}",
+          "jaGuide": "真俯瞰と区別するため 35-45 degrees looking down と角度を明示するのがコツ。"
+        },
+        "pairings": { "compositionIds": ["C-054", "C-022"], "poseIds": ["P-005", "P-011", "P-019"] }
+      }
+    },
+    {
+      "id": "A-011",
+      "titleJa": "バードアイ（真俯瞰）",
+      "titleEn": "Bird's-Eye View",
+      "aliases": ["bird's-eye view", "top-down", "flat lay", "god's-eye view", "真俯瞰"],
+      "categoryId": "vertical-angle",
+      "definition": "真上90度から垂直に見下ろす俯瞰アングル。地平線が消え、人物や街路・小物が平面的な幾何学パターンとして整理される。",
+      "whyItWorks": "奥行きの遠近が排されて地図的・図形的な構図になるため、動線・配置・反復リズムを神の視点で美しく見せられる。",
+      "changed": "俯角（斜めハイアングル→垂直90度真上へ振り切り地平線を消す）",
+      "example": "真上90度から見下ろし、人物の影・横断歩道・テーブル配置が平面グラフィックのように並ぶ。",
+      "contrast": "斜め45度のハイアングルでは立面と奥行きが残るため、純粋な平面パターンにはなりにくい。",
+      "useCases": ["街路・階段・群衆の幾何学カット", "テーブルフォト・フラットレイ・俯瞰マップ演出"],
+      "pitfalls": ["aerial view と書くと斜めのドローン空撮になりやすい", "人物の顔が見えず頭頂部だけになるため影やポーズで補う必要がある"],
+      "relatedCompositionIds": ["C-054", "C-021", "C-022"],
+      "aiInstruction": "バードアイビュー（真俯瞰90度）。真上から垂直に見下ろし、地平線を消して人物・影・床の模様を幾何学パターンとして構成する。",
+      "aiPromptSpec": {
+        "primaryTokens": ["bird's-eye view", "90-degree top-down overhead shot", "flat lay graphic geometry"],
+        "modifiers": { "lens": ["35mm rectilinear lens"], "lighting": ["low-angle raking light casting long graphic shadows"], "motion": ["top-down vertical rise"] },
+        "avoidTokens": ["aerial view", "drone photo"],
+        "negativeHints": ["no visible sky or horizon line", "no oblique 45-degree tilt"],
+        "templates": {
+          "stillEn": "Strict 90-degree top-down bird's-eye view directly overhead looking straight down at {subject} and long cast shadows across {setting}, crisp flat-lay geometric pattern",
+          "videoEn": "Vertical top-down overhead shot rising steadily straight up above {subject} moving across the graphic grid of {setting}",
+          "jaGuide": "90-degree top-down overhead と指定し、長い影（long cast shadows）を足すと立体感が失われない。"
+        },
+        "pairings": { "compositionIds": ["C-021", "C-022", "C-061"], "poseIds": ["P-009", "P-013"] }
+      }
+    },
+    {
+      "id": "A-012",
+      "titleJa": "グラウンドレベル（地表水平）",
+      "titleEn": "Ground-Level Shot",
+      "aliases": ["ground-level shot", "floor-level camera", "地表水平", "ローポジション水平"],
+      "categoryId": "vertical-angle",
+      "definition": "カメラを地面・床にベタ置きしつつ、上を向けずに水平を保つ視点。手前の路面質感・足元・奥へ伸びる空間を同時に強調する。",
+      "whyItWorks": "ワームズアイと違い水平を保つため、靴の接地・水たまり反射・疾走する足元の迫力と奥行きがリアルに立ち上がる。",
+      "changed": "カメラ仰角（ワームズアイの真上見上げ→地面に置いたまま水平に構える）",
+      "example": "床面・アスファルトが画面手前いっぱいに広がり、靴と奥の風景が低い水平線上で一直線につながる。",
+      "contrast": "上向きにあおると路面や足元の接地感が消え、空と天井が主役になってしまう。",
+      "useCases": ["スニーカー・歩行・疾走の足元カット", "水たまり反射・動物目線・車や建築の低い迫力"],
+      "pitfalls": ["手前の地面がボケすぎて何の床かわからなくなる", "low camera だけだと通常のあおり構図になる"],
+      "relatedCompositionIds": ["C-010", "C-041", "C-040"],
+      "aiInstruction": "グラウンドレベル（地表水平）。カメラを地面すれすれに置いて水平に構え、手前の路面質感と被写体の足元・奥の空間をつなぐ。",
+      "aiPromptSpec": {
+        "primaryTokens": ["ground-level shot", "camera resting on the floor", "level low horizon with foreground surface texture"],
+        "modifiers": { "lens": ["24mm wide-angle lens", "35mm lens"], "lighting": ["wet pavement reflection or raking ground light"], "motion": ["low-slung floor glide"] },
+        "avoidTokens": ["low camera", "from bottom"],
+        "negativeHints": ["no steep upward tilt toward sky", "no empty flat featureless floor"],
+        "templates": {
+          "stillEn": "Ground-level shot with camera resting directly on the textured surface of {setting}, level horizon emphasizing foreground ground detail and {subject} advancing in crisp depth",
+          "videoEn": "Low-slung ground-level glide skimming millimeters above {setting} alongside the moving footsteps of {subject}",
+          "jaGuide": "ワームズアイと区別するため camera resting on the floor, level horizon を明示する。"
+        },
+        "pairings": { "compositionIds": ["C-010", "C-041"], "poseIds": ["P-013", "P-014"] }
+      }
+    },
+    {
+      "id": "A-013",
+      "titleJa": "正面（フロントビュー）",
+      "titleEn": "Front View",
+      "aliases": ["front view", "straight-on", "dead-center front", "正面アングル"],
+      "categoryId": "horizontal-pov",
+      "definition": "被写体の真正面から正対して捉える水平位置。立体感よりも対峙感・象徴性・シンメトリーの強さを優先する。",
+      "whyItWorks": "被写体が観る側へ真っ直ぐ向き合うため、心理的な逃れにくさ・強い意志・グラフィックな明快さが生まれる。",
+      "changed": "水平角度（斜め45度→真正面0度へ正対させる）",
+      "example": "肩と顔がカメラに平行に正対し、左右のバランスと直接的な視線が画面を支配する。",
+      "contrast": "斜め45度に振ると自然で柔らかい立体感が出る反面、正面特有の緊張感や象徴性は和らぐ。",
+      "useCases": ["対峙・宣言・アイコン的キービジュアル", "左右対称建築やプロダクトの正面設計"],
+      "pitfalls": ["姿勢が硬いと単なる証明写真に見える", "わずかに中心がズレると意図しない歪みに見える"],
+      "relatedCompositionIds": ["C-002", "C-003", "C-037"],
+      "aiInstruction": "正面（フロントビュー）。被写体の真正面に正対し、左右のズレなく真っ直ぐカメラに向き合う構図にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["straight-on front view", "symmetrical frontal alignment", "subject facing directly toward lens"],
+        "modifiers": { "lens": ["50mm prime lens", "35mm rectilinear lens"], "lighting": ["sculpted side-fill light avoiding flat flash"], "motion": ["symmetrical push-in"] },
+        "avoidTokens": ["front", "facing camera"],
+        "negativeHints": ["no accidental three-quarter shoulder turn", "no stiff passport-photo flatness"],
+        "templates": {
+          "stillEn": "Straight-on front view of {subject} facing directly into the lens against symmetrical {setting}, commanding frontal presence and balanced margins",
+          "videoEn": "Dead-level symmetrical push-in moving straight toward {subject} standing squarely in {setting}",
+          "jaGuide": "証明写真化を防ぐため、ライティングに片側からの陰影（sculpted side light）を足すと映える。"
+        },
+        "pairings": { "compositionIds": ["C-002", "C-003"], "poseIds": ["P-003", "P-019"] }
+      }
+    },
+    {
+      "id": "A-014",
+      "titleJa": "スリークォーター（斜め45度）",
+      "titleEn": "Three-Quarter Angle",
+      "aliases": ["three-quarter view", "45-degree angle", "斜め45度", "三分の四正面"],
+      "categoryId": "horizontal-pov",
+      "definition": "被写体の正面と真横の中間、約45度斜めから捉える最も汎用的な水平角度。前面と側面の2面を同時に見せて立体感を出す。",
+      "whyItWorks": "鼻筋・頬・肩幅・建築の2面が同時に見えるため、奥行きと自然さを最も破綻なく両立できる。",
+      "changed": "水平角度（正面0度→斜め45度へ回り込み、側面と奥行きを見せる）",
+      "example": "体と構造物の2面が45度の角度で見え、自然な陰影と立体的なボリュームが立ち上がる。",
+      "contrast": "正面では厚みが読めず、真横では表情や前面のディテールが半分失われる。",
+      "useCases": ["人物ポートレート・立ち絵の王道", "プロダクト・車・建築の立体紹介"],
+      "pitfalls": ["three-quarter shot と書くと膝上ショットと混同される", "顔と体が全く同じ角度だと硬くなりやすい"],
+      "relatedCompositionIds": ["C-004", "C-012", "C-065"],
+      "aiInstruction": "スリークォーター（斜め45度）。被写体の斜め45度から捉え、前面と側面の両方が見える自然な立体感を作る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["three-quarter angle view", "body turned 45 degrees to camera", "dimensional front-and-side planes"],
+        "modifiers": { "lens": ["50mm prime lens", "85mm portrait lens"], "lighting": ["Rembrandt or 45-degree key light"], "motion": ["slow 45-degree arc orbit"] },
+        "avoidTokens": ["angled view", "three-quarter shot"],
+        "negativeHints": ["no flat straight-on frontal plane", "no strict 90-degree side profile"],
+        "templates": {
+          "stillEn": "Three-quarter angle view of {subject} turned 45 degrees to the camera inside {setting}, dimensional lighting sculpting both front and side planes",
+          "videoEn": "Slow 45-degree orbital arc gliding smoothly around {subject} in {setting}",
+          "jaGuide": "カウボーイショットとの混同を避けるため three-quarter angle view, turned 45 degrees と書く。"
+        },
+        "pairings": { "compositionIds": ["C-004", "C-065"], "poseIds": ["P-001", "P-008"] }
+      }
+    },
+    {
+      "id": "A-015",
+      "titleJa": "サイドプロファイル（真横）",
+      "titleEn": "Side Profile View",
+      "aliases": ["side profile", "strict side view", "90-degree profile", "真横", "横顔"],
+      "categoryId": "horizontal-pov",
+      "definition": "被写体の真横90度から捉え、額・鼻・顎・姿勢の輪郭線と左右の進行方向を純化する水平アングル。",
+      "whyItWorks": "カメラと目が合わない客観性が生まれ、シルエットの造形美や「左から右へ進む」物語の運動方向が際立つ。",
+      "changed": "水平角度（斜め45度→真横90度へ振り切り輪郭線を純化）",
+      "example": "完全な横顔・側面シルエットとして捉え、進行方向の余白（リードルーム）と輪郭の美しさを強調する。",
+      "contrast": "斜め45度だと両目が見えて親密さが増す一方、版画のような純粋なシルエット感は弱まる。",
+      "useCases": ["横顔ポートレート・静謐な思索シーン", "横移動の歩行・疾走・二者対峙カット"],
+      "pitfalls": ["side view だけだと斜め横になりやすい", "視線の先に余白がないと画面端にぶつかって窮屈になる"],
+      "relatedCompositionIds": ["C-025", "C-023", "C-068"],
+      "aiInstruction": "サイドプロファイル（真横90度）。完全な側面から捉え、横顔と姿勢の輪郭線をくっきり描き、視線の先に余白を残す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["strict side profile view", "90-degree lateral silhouette", "clean facial profile contour"],
+        "modifiers": { "lens": ["85mm portrait lens", "50mm lens"], "lighting": ["crisp rim light outlining profile"], "motion": ["parallel lateral dolly"] },
+        "avoidTokens": ["side view", "looking side"],
+        "negativeHints": ["no second eye peeking around nose bridge", "no nose pressed against frame edge"],
+        "templates": {
+          "stillEn": "Strict 90-degree side profile view of {subject} against clean {setting}, crisp silhouette contour with generous lead room ahead of their gaze",
+          "videoEn": "Smooth parallel lateral dolly moving alongside {subject} in strict side profile across {setting}",
+          "jaGuide": "strict side profile view と明示すると、斜め横顔に流れず純粋な90度横顔が出る。"
+        },
+        "pairings": { "compositionIds": ["C-025", "C-023", "C-068"], "poseIds": ["P-009", "P-013", "P-014"] }
+      }
+    },
+    {
+      "id": "A-016",
+      "titleJa": "バックビュー（後ろ姿）",
+      "titleEn": "Back View",
+      "aliases": ["from behind", "rear view", "back facing camera", "後ろ姿", "背面ショット"],
+      "categoryId": "horizontal-pov",
+      "definition": "被写体の真後ろから背中越しに捉え、表情を隠す代わりに「被写体が見ている風景」を観る側へ共有させるアングル。",
+      "whyItWorks": "顔を見せないことで観る側が自分の感情を投影しやすくなり、旅立ち・余韻・未知の空間への期待が生まれる。",
+      "changed": "水平角度（正面→背面180度へ回り込み、表情を隠して前方の風景を共有）",
+      "example": "カメラに背を向けた人物が奥の風景や光に向かって立ち、観る側も同じ方向を見つめる。",
+      "contrast": "正面から撮ると人物の表情が答えを語ってしまい、観る側が風景へ自己投影する余白が減る。",
+      "useCases": ["旅立ち・エンディング・余韻のカット", "壮大な景色の前に立つ主人公の導入"],
+      "pitfalls": ["back shot だけだとAIが顔だけカメラ側へ振り返らせやすい", "背中のシルエットが単調だと誰かわからなくなる"],
+      "relatedCompositionIds": ["C-014", "C-072", "C-037"],
+      "aiInstruction": "バックビュー（後ろ姿）。カメラに背を向けた被写体を背面から捉え、顔は見せず被写体が見つめる奥の風景を広く開く。",
+      "aiPromptSpec": {
+        "primaryTokens": ["seen from behind", "rear view", "back turned completely to camera facing away"],
+        "modifiers": { "lens": ["35mm lens", "50mm lens"], "lighting": ["backlit horizon glow silhouetting shoulders"], "motion": ["follow-cam behind shoulders"] },
+        "avoidTokens": ["back shot", "behind person"],
+        "negativeHints": ["no head turned back toward camera", "no visible face"],
+        "templates": {
+          "stillEn": "Seen from behind, rear view of {subject} with back turned completely to the camera, facing away toward expansive {setting}, evocative quiet solitude",
+          "videoEn": "Steady follow-cam gliding behind the shoulders of {subject} as they walk forward into {setting}",
+          "jaGuide": "顔が勝手に振り返るのを防ぐため facing away, no visible face を添えると安定する。"
+        },
+        "pairings": { "compositionIds": ["C-014", "C-072"], "poseIds": ["P-009", "P-013"] }
+      }
+    },
+    {
+      "id": "A-017",
+      "titleJa": "オーバーザショルダー（肩越し）",
+      "titleEn": "Over-the-Shoulder (OTS)",
+      "aliases": ["over-the-shoulder shot", "OTS", "肩越しショット", "対話アングル"],
+      "categoryId": "horizontal-pov",
+      "definition": "手前の人物の肩と後頭部を暗くボカした前景フレームにし、向かい合う相手を捉える対話・対峙の定番アングル。",
+      "whyItWorks": "手前の肩が自然な額縁と奥行きを作り、二人の物理的な距離感・視線の高さ・力関係を1カットで伝えられる。",
+      "changed": "視点関係（単独ショット→手前に聞き手の肩を前景フレームとして挿入）",
+      "example": "左下にボケた肩と後頭部を置き、その越しに向かい合う人物の表情へピントを合わせる。",
+      "contrast": "単独のミディアムショットでは相手との距離や対話の緊張感が画面内に現れにくい。",
+      "useCases": ["二人の会話・交渉・対決シーン", "人物が見ている画面や対象を共有するカット"],
+      "pitfalls": ["手前の肩が大きすぎて主役の顔に被ってしまう", "two people talking だけだと横並びの引き画になりやすい"],
+      "relatedCompositionIds": ["C-011", "C-041", "C-088"],
+      "aiInstruction": "オーバーザショルダー（肩越し）。画面手前の隅にボケた人物の肩と後頭部を配置し、その越しに向かい合う相手の表情を捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["over-the-shoulder shot", "blurred foreground shoulder framing", "facing speaker in sharp focus"],
+        "modifiers": { "lens": ["50mm lens", "85mm lens f/2"], "lighting": ["darker foreground shoulder with well-lit facing subject"], "motion": ["subtle OTS counter-pan"] },
+        "avoidTokens": ["two people talking", "shoulder view"],
+        "negativeHints": ["no foreground head blocking speaker's eyes", "no equal sharpness on foreground shoulder"],
+        "templates": {
+          "stillEn": "Over-the-shoulder shot framed past a softly blurred dark foreground shoulder toward {subject} speaking in sharp focus inside {setting}, cinematic dialogue depth",
+          "videoEn": "Intimate over-the-shoulder shot with subtle handheld drift past the foreground shoulder onto {subject} reacting in {setting}",
+          "jaGuide": "前景の肩を blurred foreground shoulder と明記すると、手前が主張しすぎず奥の主役が立つ。"
+        },
+        "pairings": { "compositionIds": ["C-011", "C-041", "C-088"], "poseIds": ["P-012", "P-019"] }
+      }
+    },
+    {
+      "id": "A-018",
+      "titleJa": "一人称視点（POV）",
+      "titleEn": "First-Person POV",
+      "aliases": ["first-person POV", "subjective camera", "一人称視点", "主観ショット"],
+      "categoryId": "horizontal-pov",
+      "definition": "カメラを当事者の眼球の位置に置き、画面下端に自分の手や道具を覗かせて「自分がそこにいる」没入感を作る主観アングル。",
+      "whyItWorks": "観る側が観察者から当事者へ切り替わり、手元の作業・扉を開ける瞬間・相手と向き合う臨場感が最大化する。",
+      "changed": "視点関係（肩越しOTS→カメラを当事者の目線そのものへ移し、自分の手を前景に入れる）",
+      "example": "画面下から伸びる自分の手・カップ・ハンドル越しに目の前の空間や相手を見る主観フレーム。",
+      "contrast": "肩越しショットではあくまで第三者として二人を眺める構図になり、完全な主観没入にはならない。",
+      "useCases": ["手元作業・料理・運転・探索の臨場感", "ゲームUI・VR・体験型ビジュアル"],
+      "pitfalls": ["POV と単体で書くとSNSミーム風の三人称カメラに化けやすい", "手が大きすぎたり指の破綻が目立ちやすい"],
+      "relatedCompositionIds": ["C-041", "C-011", "C-056"],
+      "aiInstruction": "一人称視点（POV）。当事者の目線から見下ろし、画面下端に自分の両手や道具が自然な距離で映り込む主観構図にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["first-person POV", "subjective eye-level view", "own hands visible at bottom foreground"],
+        "modifiers": { "lens": ["24mm-28mm wide lens matching human FoV"], "lighting": ["natural ambient scene lighting"], "motion": ["handheld first-person step"] },
+        "avoidTokens": ["POV", "my view"],
+        "negativeHints": ["no third-person floating observer", "no extra or distorted foreground fingers"],
+        "templates": {
+          "stillEn": "First-person POV subjective view looking out over one's own hands in the lower foreground interacting with {subject} inside {setting}, 28mm natural field of view",
+          "videoEn": "Handheld first-person POV stepping forward through {setting} with own hands reaching naturally toward {subject}",
+          "jaGuide": "POV 単体は避け、first-person POV, own hands visible at bottom foreground まで書くのが鉄則。"
+        },
+        "pairings": { "compositionIds": ["C-041", "C-011"], "poseIds": ["P-016", "P-023"] }
+      }
+    },
+    {
+      "id": "A-019",
+      "titleJa": "広角パース誇張（18–24mm）",
+      "titleEn": "Wide-Angle Perspective",
+      "aliases": ["24mm wide-angle", "exaggerated perspective", "広角レンズ", "遠近誇張"],
+      "categoryId": "lens-depth",
+      "definition": "18〜24mm相当の広角レンズで、近いものを大きく・遠いものを小さく誇張し、空間の広がりとダイナミックな奥行きを生む表現。",
+      "whyItWorks": "手前へ突き出した手や建築の斜線が強烈に伸びるため、狭い場所でも広大に見え、躍動感と臨場感が跳ね上がる。",
+      "changed": "焦点距離（50mm標準→24mm広角へ引き、手前と奥のサイズ差を誇張）",
+      "example": "前景の要素が大きく迫り出し、背景が遠く広く広がって空間の奥行きが強調される。",
+      "contrast": "50mm標準や望遠では手前と奥の比率差が穏やかになり、ダイナミックな遠近誇張は出ない。",
+      "useCases": ["建築・インテリア・狭い空間の広がり表現", "手前へのリーチや疾走感のあるアクション"],
+      "pitfalls": ["画面端の人物の顔や頭が引き伸ばされて歪む", "背景が広く入りすぎて情報整理が難しくなる"],
+      "relatedCompositionIds": ["C-056", "C-037", "C-010"],
+      "aiInstruction": "24mm広角レンズ。手前の要素を大きく、奥の空間を広く遠く見せる強い遠近パースで、ダイナミックな奥行きを作る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["24mm wide-angle lens", "dramatic perspective depth", "expansive environmental framing"],
+        "modifiers": { "lens": ["18mm-24mm wide prime"], "lighting": ["crisp directional light emphasizing depth planes"], "motion": ["dynamic wide tracking"] },
+        "avoidTokens": ["wide view", "big space"],
+        "negativeHints": ["no compressed flat telephoto backdrop", "no severe unintended edge face distortion"],
+        "templates": {
+          "stillEn": "Shot on 24mm wide-angle lens capturing {subject} close in the foreground with dramatic perspective depth stretching back across expansive {setting}",
+          "videoEn": "Dynamic 24mm wide-angle tracking shot sweeping close past {subject} through sprawling {setting}",
+          "jaGuide": "24mm wide-angle lens と具体的な焦点距離を入れると、AIの遠近描写が一気に的確になる。"
+        },
+        "pairings": { "compositionIds": ["C-056", "C-037", "C-010"], "poseIds": ["P-014", "P-016"] }
+      }
+    },
+    {
+      "id": "A-020",
+      "titleJa": "標準レンズ自然視点（35–50mm）",
+      "titleEn": "Standard Natural Lens",
+      "aliases": ["50mm prime lens", "35mm natural lens", "標準レンズ", "肉眼視点"],
+      "categoryId": "lens-depth",
+      "definition": "人間の肉眼の遠近感に最も近い35〜50mm相当の標準レンズ描写。誇張や歪みを抑え、誠実で端正な比率を保つ。",
+      "whyItWorks": "レンズの存在を意識させず、被写体そのものの佇まい・表情・空間の自然な距離感を素直に伝えられる。",
+      "changed": "焦点距離（24mm広角の歪み→50mm標準の自然な遠近比率へ整える）",
+      "example": "顔の比率も背景の距離感も肉眼に近く、歪みのない端正なバランスで収まる。",
+      "contrast": "広角では手前が膨らみすぎ、望遠では背景が張り付いて見え、肉眼の自然さから離れる。",
+      "useCases": ["端正なポートレート・スナップ・エディトリアル", "誇張を避けたいプロダクトやUI文脈カット"],
+      "pitfalls": ["構図や光の設計が弱いと平凡に見えやすい", "normal lens だけではAIが焦点距離を固定しにくい"],
+      "relatedCompositionIds": ["C-001", "C-002", "C-023"],
+      "aiInstruction": "50mm標準単焦点レンズ。広角の歪みや望遠の圧縮を避け、肉眼に近い自然な遠近感と端正なプロポーションで捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["50mm prime lens", "natural human perspective", "minimal optical distortion"],
+        "modifiers": { "lens": ["35mm or 50mm prime"], "lighting": ["natural window or golden hour light"], "motion": ["classic cinema pan"] },
+        "avoidTokens": ["normal lens", "standard photo"],
+        "negativeHints": ["no fisheye warping", "no extreme telephoto flattening"],
+        "templates": {
+          "stillEn": "Shot on 50mm prime lens capturing {subject} in {setting} with natural human perspective, honest proportions, and minimal optical distortion",
+          "videoEn": "Classic cinema 50mm pan following {subject} naturally across {setting}",
+          "jaGuide": "癖のない基準レンズ。ポートレートなら 50mm prime lens、環境込みなら 35mm prime lens が鉄板。"
+        },
+        "pairings": { "compositionIds": ["C-001", "C-002", "C-023"], "poseIds": ["P-001", "P-008", "P-013"] }
+      }
+    },
+    {
+      "id": "A-021",
+      "titleJa": "望遠圧縮効果（85–200mm）",
+      "titleEn": "Telephoto Compression",
+      "aliases": ["135mm telephoto", "telephoto compression", "望遠圧縮", "背景引き寄せ"],
+      "categoryId": "lens-depth",
+      "definition": "85〜200mm相当の望遠レンズで遠くから撮影し、背景の建物・山・月・群衆を被写体のすぐ背後へ引き寄せて重ねる表現。",
+      "whyItWorks": "遠くの要素が大きく迫って重なるため、画面の密度が高まり、映画的でグラフィックな積層感が生まれる。",
+      "changed": "焦点距離（24mm広角→135mm望遠へ伸ばし、背景を手前へ圧縮して引き寄せる）",
+      "example": "遠景の街並みや山が大きく引き寄せられ、人物の背後に層のように濃密に重なる。",
+      "contrast": "広角レンズでは遠景が小さく遠のいてしまい、背景の存在感や層の密集感は出せない。",
+      "useCases": ["夕日・月・高層ビル群を背負う人物カット", "人混みや並木道の密度を強調するシネマティック表現"],
+      "pitfalls": ["zoomed background だけだと単に画角が狭くなるだけで圧縮感が出にくい", "手ブレや背景ノイズが強調されやすい"],
+      "relatedCompositionIds": ["C-021", "C-022", "C-072"],
+      "aiInstruction": "135mm望遠レンズ。背景の建物や景色を被写体のすぐ後ろへ大きく引き寄せ、層が密集した圧縮パースを作る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["135mm telephoto lens", "strong background compression", "stacked spatial layers"],
+        "modifiers": { "lens": ["85mm-200mm telephoto"], "lighting": ["warm backlit haze separating stacked planes"], "motion": ["telephoto parallax slide"] },
+        "avoidTokens": ["zoomed background", "far zoom"],
+        "negativeHints": ["no wide-angle receding background", "no distorted protruding foreground"],
+        "templates": {
+          "stillEn": "Shot on 135mm telephoto lens with strong background compression pulling distant {setting} close behind {subject}, rich stacked layers and cinematic density",
+          "videoEn": "Smooth telephoto parallax slide tracking {subject} while compressed layers of {setting} glide dramatically behind",
+          "jaGuide": "135mm telephoto lens, background compression をセットで書くと背景の引き寄せ効果が明確に出る。"
+        },
+        "pairings": { "compositionIds": ["C-021", "C-022", "C-072"], "poseIds": ["P-009", "P-013"] }
+      }
+    },
+    {
+      "id": "A-022",
+      "titleJa": "浅い被写界深度（ボケ分離）",
+      "titleEn": "Shallow Depth of Field",
+      "aliases": ["shallow depth of field", "f/1.4 bokeh", "浅い被写界深度", "背景ボケ"],
+      "categoryId": "lens-depth",
+      "definition": "開放F値（f/1.4〜f/2.0）でピント面を極薄にし、主題だけを鋭く切り出して前景・背景を柔らかく溶かす光学表現。",
+      "whyItWorks": "雑多な背景のディテールを光の玉や色の面へ整理できるため、視線が迷わず主題の目元や質感へ吸い寄せられる。",
+      "changed": "被写界深度（f/11パンフォーカス→f/1.4浅い深度へ開き、背景をボケで分離）",
+      "example": "被写体の瞳や輪郭だけに鋭くピントが合い、背景の街灯や木漏れ日が滑らかなボケへ溶ける。",
+      "contrast": "パンフォーカスでは背景の看板や細部までくっきり写り、主題への視線集中が分散する。",
+      "useCases": ["ポートレート・夜景イルミネーション", "雑多な街中で人物やプロダクトだけを浮かび上がらせたい場面"],
+      "pitfalls": ["blurry background だけだとピンボケ写真全体になりやすい", "場所の文脈まで完全に溶かしてどこにいるかわからなくなる"],
+      "relatedCompositionIds": ["C-025", "C-067", "C-013"],
+      "aiInstruction": "浅い被写界深度（f/1.4）。主題にだけ鋭くピントを合わせ、背景は滑らかなボケへ溶かして主題を際立たせる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["shallow depth of field", "f/1.4 aperture", "razor-sharp subject with creamy bokeh background"],
+        "modifiers": { "lens": ["85mm f/1.4 prime lens"], "lighting": ["background point lights creating soft circular bokeh"], "motion": ["rack focus from foreground to subject eyes"] },
+        "avoidTokens": ["blurry background", "out of focus photo"],
+        "negativeHints": ["no soft out-of-focus subject eyes", "no harsh distracting background clutter"],
+        "templates": {
+          "stillEn": "Shallow depth of field at f/1.4 keeping {subject} razor-sharp while dissolving {setting} into soft creamy bokeh, luminous optical separation",
+          "videoEn": "Smooth rack focus pulling from blurred foreground detail onto the sharp eyes of {subject} against soft bokeh in {setting}",
+          "jaGuide": "crisp subject と f/1.4 bokeh を対で書くと、主役までボケる失敗を防げる。"
+        },
+        "pairings": { "compositionIds": ["C-025", "C-067", "C-013"], "poseIds": ["P-019", "P-020"] }
+      }
+    },
+    {
+      "id": "A-023",
+      "titleJa": "パンフォーカス（全域合焦）",
+      "titleEn": "Deep Focus",
+      "aliases": ["deep focus", "f/11 sharp", "パンフォーカス", "深い被写界深度"],
+      "categoryId": "lens-depth",
+      "definition": "絞り込んで（f/8〜f/16）手前の前景から奥の背景まで全域にピントを通し、空間全体の情報密度と多層的な物語を同時に見せる表現。",
+      "whyItWorks": "前景の人物と遠景の出来事を同じカット内で対等に読ませられ、建築の精密さや世界観の説得力が高まる。",
+      "changed": "被写界深度（f/1.4背景ボケ→f/11全域合焦へ絞り、前景から遠景まで鮮明に保つ）",
+      "example": "手前の小道具・中景の人物・奥の建築ディテールまですべてがシャープに描写される。",
+      "contrast": "浅い被写界深度では背景の物語や建築の細部がボケてしまい、空間全体の関係性が読み取れない。",
+      "useCases": ["建築・風景・世界観を隅々まで見せたい場面", "前景と背景で同時に物語が動くシネマティック構図"],
+      "pitfalls": ["明暗やシルエットの整理がないと画面全体がうるさく見える", "clear photo だけではAIがポートレートボケを勝手にかけやすい"],
+      "relatedCompositionIds": ["C-041", "C-020", "C-061"],
+      "aiInstruction": "パンフォーカス（f/11）。前景から背景の隅々まで全域にシャープにピントを通し、空間全体のディテールと関係性を鮮明に見せる。",
+      "aiPromptSpec": {
+        "primaryTokens": ["deep focus", "f/11 aperture", "sharp foreground detail and crisp distant background"],
+        "modifiers": { "lens": ["24mm-35mm wide lens"], "lighting": ["clear tonal separation between planes"], "motion": ["static deep-focus tableau"] },
+        "avoidTokens": ["clear photo", "everything sharp"],
+        "negativeHints": ["no artificial portrait bokeh", "no soft blurred background"],
+        "templates": {
+          "stillEn": "Deep focus at f/11 rendering foreground detail, {subject} in midground, and distant architecture of {setting} all razor-sharp simultaneously, rich cinematic clarity",
+          "videoEn": "Composed static deep-focus shot holding sharp detail across foreground, {subject}, and distant action in {setting}",
+          "jaGuide": "AIは人物がいると自動で背景をボカしがちなので、deep focus, f/11, no bokeh を明示する。"
+        },
+        "pairings": { "compositionIds": ["C-041", "C-020", "C-061"], "poseIds": ["P-004", "P-009"] }
+      }
+    },
+    {
+      "id": "A-024",
+      "titleJa": "ダッチアングル（斜め傾き）",
+      "titleEn": "Dutch Angle",
+      "aliases": ["dutch angle", "canted frame", "tilted horizon", "ダッチチルト"],
+      "categoryId": "lens-depth",
+      "definition": "カメラを意図的に左右へ15〜25度ほど傾け、水平線と垂直線を斜めにして不穏さ・緊張・めまい・疾走感を増幅するアングル。",
+      "whyItWorks": "重力基準である水平線が崩れることで脳に即座の違和感と警戒信号が走り、静かな場面でも異様な緊張感が生まれる。",
+      "changed": "カメラロール角（水平0度→15〜20度しっかり傾け、重力軸を崩す）",
+      "example": "床も壁も18度ほど傾き、斜めの緊張軸に沿って人物が迫る劇的なフレーム。",
+      "contrast": "水平が保たれていると秩序と安定が勝り、心理的な揺らぎや危うさは弱まる。",
+      "useCases": ["心理的不安・サスペンス・異変の予兆", "激しいアクション・疾走・衝撃の瞬間"],
+      "pitfalls": ["傾きが3〜5度と弱すぎると単なる手ブレの水平ミスに見える", "多用すると観る側が酔って効果が薄れる"],
+      "relatedCompositionIds": ["C-056", "C-005", "C-007"],
+      "aiInstruction": "ダッチアングル。カメラを約15〜20度明確に傾け、床の水平線も壁の垂直線も斜めにして緊張感と動揺を演出する。",
+      "aiPromptSpec": {
+        "primaryTokens": ["dutch angle", "canted frame", "horizon tilted 18 degrees"],
+        "modifiers": { "lens": ["24mm wide-angle lens"], "lighting": ["stark diagonal hard shadows"], "motion": ["dutch roll push-in"] },
+        "avoidTokens": ["tilted photo", "slanted camera"],
+        "negativeHints": ["no subtle 2-degree accidental tilt", "no level horizontal horizon"],
+        "templates": {
+          "stillEn": "Dutch angle canted frame with horizon tilted 18 degrees as {subject} confronts {setting}, slanted architectural verticals, high psychological tension",
+          "videoEn": "Unsettling dutch-angle push-in rolling 15 degrees as {subject} moves urgently through {setting}",
+          "jaGuide": "角度（15-20 degrees）を数値で指定すると、中途半端な水平ミスではなく意図的なダッチアングルになる。"
+        },
+        "pairings": { "compositionIds": ["C-056", "C-005"], "poseIds": ["P-014", "P-016", "P-017"] }
+      }
+    }
+  ]
+}
