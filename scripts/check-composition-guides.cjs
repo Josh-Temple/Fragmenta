@@ -72,6 +72,16 @@ for (const guide of source.guides) {
   assert(typeof guide.changed === 'string' && guide.changed.length >= 6, 'missing changed variable: ' + guide.id);
   assert(Array.isArray(guide.useCases) && guide.useCases.length >= 2, 'missing useCases: ' + guide.id);
   assert(Array.isArray(guide.pitfalls) && guide.pitfalls.length >= 2, 'missing pitfalls: ' + guide.id);
+  assert(guide.aiPromptSpec && Array.isArray(guide.aiPromptSpec.primaryTokens) && guide.aiPromptSpec.primaryTokens.length >= 3,
+    'missing aiPromptSpec.primaryTokens: ' + guide.id);
+  assert(Array.isArray(guide.aiPromptSpec.avoidTokens) && guide.aiPromptSpec.avoidTokens.length >= 2,
+    'missing aiPromptSpec.avoidTokens: ' + guide.id);
+  assert(typeof guide.aiPromptSpec.templates?.stillEn === 'string' && guide.aiPromptSpec.templates.stillEn.length >= 20,
+    'missing aiPromptSpec.templates.stillEn: ' + guide.id);
+  assert(typeof guide.aiPromptSpec.templates?.videoEn === 'string' && guide.aiPromptSpec.templates.videoEn.length >= 20,
+    'missing aiPromptSpec.templates.videoEn: ' + guide.id);
+  assert(typeof guide.aiPromptSpec.templates?.jaGuide === 'string' && guide.aiPromptSpec.templates.jaGuide.length >= 12,
+    'missing aiPromptSpec.templates.jaGuide: ' + guide.id);
   assert(guide.reviewStatus === 'draft_unreviewed' && guide.evidenceStatus === 'not_checked', 'draft status: ' + guide.id);
   for (const v of ['example', 'comparison']) {
     const diagram = guide.diagram[v];

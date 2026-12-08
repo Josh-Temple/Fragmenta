@@ -15,6 +15,7 @@ const target = path.join(root, 'data/composition-guides.json');
 const entriesDir = path.join(__dirname, 'entries');
 const { flatten } = require('./lib.cjs');
 const { categories, curated } = require('./curated36.cjs');
+const { aiPromptSpecs } = require('./ai-prompts.cjs');
 
 const TEXT_FIELDS = ['definition', 'whyItWorks', 'example', 'contrast', 'changed', 'comparisonPoint', 'aiInstruction'];
 const LIST_FIELDS = ['useCases', 'pitfalls'];
@@ -128,6 +129,7 @@ function build() {
       changed: entry.changed,
       comparisonPoint: entry.comparisonPoint,
       aiInstruction: entry.aiInstruction,
+      ...(aiPromptSpecs[spec.id] ? { aiPromptSpec: aiPromptSpecs[spec.id] } : {}),
       diagram: materialise(spec.id, entry),
       relatedLegacyIds: mergedLegacyIds,
       sourceIds: mergedSourceIds,
