@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "kind": "pose-guides",
+  "status": "draft_unreviewed",
+  "intro": "立ち姿と重心・体の向きとシルエット・動勢とアクション・手と視線の微細所作の厳選24項目（4分類×各6項目）を、1変数比較の幾何図解・アクションライン/重心X-RAY・画像／動画AI向け英語プロンプト語彙で体系化したポーズ・所作図鑑です。",
+  "categories": [
+    { "id": "stance-weight", "label": "立ち姿・座りと重心" },
+    { "id": "torso-silhouette", "label": "体の向き・捻り・シルエット" },
+    { "id": "motion-action", "label": "動勢・アクション・余韻" },
+    { "id": "hands-gaze", "label": "手・視線・微細所作" }
+  ],
+  "guides": [
+    {
+      "id": "P-001",
+      "titleJa": "コントラポスト（片足重心）",
+      "titleEn": "Contrapposto",
+      "aliases": ["contrapposto", "weight shift", "片足重心", "休め立ち"],
+      "categoryId": "stance-weight",
+      "definition": "体重を片脚に預け、軸脚側の骨盤が上がると同時に反対側の肩が上がる逆傾斜で自然な立ち姿を作る古典的バランス。",
+      "whyItWorks": "左右対称の棒立ちを崩すだけで重力感・骨格の連動・生きた立体感が立ち上がる。",
+      "changed": "重心と肩腰の傾き（左右均等の棒立ち→片足重心で肩線と腰線を逆傾斜）",
+      "example": "片脚に重心を乗せ、骨盤と肩が互いに逆方向へわずかに傾いた自然で優雅な立ち姿。",
+      "contrast": "両足に均等荷重した棒立ちは肩線も腰線も水平で、マネキンや証明写真のように硬く見える。",
+      "useCases": ["キャラクター立ち絵・ポートレート全般", "棒立ちを解消したいすべての自然立ちポーズ"],
+      "pitfalls": ["傾きが極端すぎて倒れそうに見える", "natural standing だけではAIが左右対称の棒立ちを出しやすい"],
+      "relatedCompositionIds": ["C-001", "C-004", "C-028"],
+      "relatedAngleIds": ["A-002", "A-007", "A-014"],
+      "aiInstruction": "コントラポスト（片足重心）。体重を片脚に預け、軸脚側の腰を高くし、肩は逆方向へわずかに傾けた自然な立ち姿にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["contrapposto stance", "weight shifted onto one leg", "opposing shoulder and hip tilt"],
+        "modifiers": { "lens": ["50mm prime lens"], "lighting": ["soft sculpted side key light"], "motion": ["subtle weight shift"] },
+        "avoidTokens": ["natural standing", "standing nicely"],
+        "negativeHints": ["no rigid symmetrical T-pose", "no stiff straight soldier posture"],
+        "templates": {
+          "stillEn": "Full-body shot of {subject} in a relaxed contrapposto stance inside {setting}, weight shifted onto one leg with subtle opposing shoulder and hip tilt, lifelike poise",
+          "videoEn": "Steady medium-full shot of {subject} in {setting} gently shifting weight onto one hip in a natural contrapposto stance",
+          "jaGuide": "weight shifted onto one leg, opposing shoulder and hip tilt を明記するとAIの棒立ち癖が消える。"
+        },
+        "pairings": { "compositionIds": ["C-001", "C-004"], "angleIds": ["A-002", "A-014"] }
+      }
+    },
+    {
+      "id": "P-002",
+      "titleJa": "C字・S字アクションライン",
+      "titleEn": "Line of Action (C / S-Curve)",
+      "aliases": ["line of action", "S-curve posture", "C-curve arch", "アクションライン"],
+      "categoryId": "stance-weight",
+      "definition": "頭頂から背骨・骨盤・足先までを一本の滑らかなC字またはS字の弧で貫き、姿勢全体に流れと生命感を通す設計。",
+      "whyItWorks": "細部のパーツより先に体幹の大きな弧が目に飛び込むため、優雅さ（S字）や力強い勢い（C字）が一目で伝わる。",
+      "changed": "背骨の軸線（直線の棒状体幹→頭から足先へ抜ける滑らかなC字／S字の弧）",
+      "example": "背骨から脚先まで一本のS字・C字カーブが通り、動きの方向とリズムが全身で統一されている。",
+      "contrast": "背骨が垂直直線のままだと手足だけ動かしても姿勢全体が硬直して見える。",
+      "useCases": ["ダンス・ファッション・躍動感ある立ち絵", "アクションや感情のうねりを見せたいイラスト"],
+      "pitfalls": ["S字を誇張しすぎて解剖学的に腰が折れたように見える", "dynamic pose だけだと手足がバラバラの方向へ散らかる"],
+      "relatedCompositionIds": ["C-008", "C-005", "C-012"],
+      "relatedAngleIds": ["A-002", "A-014", "A-019"],
+      "aiInstruction": "S字・C字のアクションライン。頭頂から背骨・足先まで一本の滑らかな曲線が通るしなやかな姿勢にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["flowing S-curve spine posture", "bold C-curve dynamic line of action", "graceful continuous body arc"],
+        "modifiers": { "lens": ["35mm lens", "50mm prime lens"], "lighting": ["rim light tracing curved silhouette"], "motion": ["fluid torso sway"] },
+        "avoidTokens": ["dynamic pose", "curvy body"],
+        "negativeHints": ["no rigid vertical straight spine", "no broken disconnected limbs"],
+        "templates": {
+          "stillEn": "{subject} poised along a flowing S-curve line of action in {setting}, head-to-toe rhythmic curve, supple natural elegance",
+          "videoEn": "Fluid tracking shot following {subject} swaying smoothly along a continuous S-curve line of action in {setting}",
+          "jaGuide": "優雅さなら S-curve spine posture、勢い・跳躍なら bold C-curve dynamic arch と使い分ける。"
+        },
+        "pairings": { "compositionIds": ["C-008", "C-005"], "angleIds": ["A-002", "A-014"] }
+      }
+    },
+    {
+      "id": "P-003",
+      "titleJa": "パワースタンス（仁王立ち）",
+      "titleEn": "Power Stance",
+      "aliases": ["power stance", "wide stance", "heroic stance", "仁王立ち"],
+      "categoryId": "stance-weight",
+      "definition": "両足を肩幅以上にしっかり開き、胸を張って両足均等に重心を落とすことで揺るぎない確信と威厳を示す立ち姿。",
+      "whyItWorks": "広い支持基底面が三角形シルエットを形成し、物理的な安定感と圧倒的な主導権を観る側へ伝える。",
+      "changed": "足の開きと胸の向き（片足重心の脱力→両足開脚・胸を張った安定三角形）",
+      "example": "両足を肩幅より広く踏ん張り、胸を開いて真っ直ぐ前を見据える力強い立ち姿。",
+      "contrast": "片足に預けた脱力立ちでは柔らかさや日常感が出る一方、威圧感や決意の固さは薄れる。",
+      "useCases": ["ヒーロー・リーダーの登場カット", "対決・宣言・自信を示すキービジュアル"],
+      "pitfalls": ["肩に力が入りすぎて不自然なロボット立ちになる", "strong pose だけではAIが筋肉誇張や拳握りに偏りやすい"],
+      "relatedCompositionIds": ["C-002", "C-006", "C-017"],
+      "relatedAngleIds": ["A-008", "A-013", "A-002"],
+      "aiInstruction": "パワースタンス（仁王立ち）。両足を肩幅より広く地面にしっかり踏ん張り、胸を開いた威厳ある立ち姿にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["wide power stance", "feet planted wider than shoulders", "squared open chest posture"],
+        "modifiers": { "lens": ["24mm-35mm low-angle lens"], "lighting": ["dramatic rim backlight"], "motion": ["firm grounded stance"] },
+        "avoidTokens": ["strong pose", "cool standing"],
+        "negativeHints": ["no narrow timid feet together", "no slouched shoulders"],
+        "templates": {
+          "stillEn": "Low-angle full-body shot of {subject} in a wide power stance with feet planted firmly wider than shoulders and chest open against {setting}, unmistakable authority",
+          "videoEn": "Slow low-angle push-in on {subject} holding a firm grounded power stance as wind ripples fabric in {setting}",
+          "jaGuide": "ローアングル（A-008）と三角構図（C-006）に組み合わせると威厳が最大化する。"
+        },
+        "pairings": { "compositionIds": ["C-002", "C-006"], "angleIds": ["A-008", "A-013"] }
+      }
+    },
+    {
+      "id": "P-004",
+      "titleJa": "壁・手すりへのもたれかかり",
+      "titleEn": "Casual Leaning Rest",
+      "aliases": ["leaning against wall", "casual rest", "もたれかかり", "脱力ポーズ"],
+      "categoryId": "stance-weight",
+      "definition": "背中や肩を壁・柱・手すりに預け、片膝を軽く曲げて重心を環境へ分散させることで日常感と余裕を演出するポーズ。",
+      "whyItWorks": "人物と背景建築が物理的に接触するため「合成っぽさ」が消え、空間に馴染んだ自然な居場所が生まれる。",
+      "changed": "重心の支え方（空間の中央で自立→壁や手すりへ背中・肩を預けて脱力）",
+      "example": "壁に肩と背中を軽く預け、片足を少し前へ出してリラックスした余裕ある立ち姿。",
+      "contrast": "何もない空間で直立すると緊張感が増し、待ち合わせや休憩のような生活感は出にくい。",
+      "useCases": ["街角スナップ・カフェ・待ち合わせシーン", "背景の建築や手すりと人物を自然に繋ぎたいとき"],
+      "pitfalls": ["壁との接地が甘く宙に浮いて見える", "relaxing pose だけでは椅子や床に寝転がる絵にブレやすい"],
+      "relatedCompositionIds": ["C-009", "C-004", "C-020"],
+      "relatedAngleIds": ["A-002", "A-004", "A-023"],
+      "aiInstruction": "壁や手すりへのもたれかかり。背中または肩を壁に預け、片膝を軽く曲げて肩の力を抜いた自然な立ち姿にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["casually leaning back against wall", "one knee slightly bent", "relaxed dropped shoulders"],
+        "modifiers": { "lens": ["35mm-50mm natural lens"], "lighting": ["warm late-afternoon architectural side light"], "motion": ["lazy shift off wall"] },
+        "avoidTokens": ["relaxing pose", "chilling"],
+        "negativeHints": ["no floating gap between back and wall", "no stiff straight knees"],
+        "templates": {
+          "stillEn": "{subject} casually leaning back against a textured wall in {setting}, one knee bent with relaxed shoulders and effortless candid ease",
+          "videoEn": "Candid 50mm shot of {subject} leaning casually against the wall in {setting}, subtly shifting posture as light drifts",
+          "jaGuide": "背景の具体物（wall / railing / doorway）を明記すると接触の破綻が減り空間に馴染む。"
+        },
+        "pairings": { "compositionIds": ["C-009", "C-004"], "angleIds": ["A-002", "A-020"] }
+      }
+    },
+    {
+      "id": "P-005",
+      "titleJa": "片膝立て座り",
+      "titleEn": "Perched & One-Knee-Up Sit",
+      "aliases": ["one knee up", "perched sitting", "片膝立て", "腰掛けポーズ"],
+      "categoryId": "stance-weight",
+      "definition": "段差・階段・床に腰掛け、片膝を立てて前腕を軽く乗せることで三角形シルエットと自然な抜けを作る座りポーズ。",
+      "whyItWorks": "座り姿に高低差と肘の角度が生まれるため、行儀よい正座や椅子座りよりも親密さ・軽快さ・物語性が出る。",
+      "changed": "脚の配置（両膝を揃えた行儀よい着座→片膝を立てて腕を乗せる非対称三角形）",
+      "example": "階段や縁に腰掛け、片膝を立てて前腕を預け、もう一方の脚を下げた軽快なシルエット。",
+      "contrast": "両膝を揃えて真っ直ぐ座るとシルエットが箱型に固まり、動きの余韻やリラックス感が薄れる。",
+      "useCases": ["階段・屋上・縁側での会話や休憩カット", "省スペースな縦長画面に全身を収めたいとき"],
+      "pitfalls": ["sitting pose だけでは単調な椅子座りになりやすい", "脚の重なりが複雑になるとAIが膝と足首を混同しやすい"],
+      "relatedCompositionIds": ["C-006", "C-027", "C-041"],
+      "relatedAngleIds": ["A-002", "A-010", "A-014"],
+      "aiInstruction": "片膝立て座り。段差や床に腰掛け、片膝を立てて前腕を軽く乗せ、もう一方の脚を自然に伸ばした三角形の座り姿にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["seated with one knee pulled up", "forearm resting casually on raised knee", "relaxed asymmetrical seated triangle"],
+        "modifiers": { "lens": ["35mm-50mm lens"], "lighting": ["natural outdoor daylight"], "motion": ["gentle knee sway"] },
+        "avoidTokens": ["sitting pose", "sitting on floor"],
+        "negativeHints": ["no tangled extra legs", "no stiff straight-backed chair posture"],
+        "templates": {
+          "stillEn": "{subject} perched casually on steps in {setting}, seated with one knee pulled up and forearm resting lightly on the knee, clean triangular silhouette",
+          "videoEn": "Intimate medium-wide shot of {subject} seated with one knee up in {setting}, gently resting forearm on knee while looking around",
+          "jaGuide": "one knee pulled up, forearm resting on knee と腕の置き場までセットで書くと破綻しにくい。"
+        },
+        "pairings": { "compositionIds": ["C-006", "C-027"], "angleIds": ["A-010", "A-014"] }
+      }
+    },
+    {
+      "id": "P-006",
+      "titleJa": "椅子への深いもたれ・脚組み",
+      "titleEn": "Lounging & Crossed Legs",
+      "aliases": ["lounging in chair", "crossed legs", "椅子座り", "脚組み"],
+      "categoryId": "stance-weight",
+      "definition": "椅子の背もたれに上体を斜めに預け、脚を自然に組んで余裕・知性・対話の落ち着きを演出する座りポーズ。",
+      "whyItWorks": "上体をわずかに斜めへ逃がすことで硬さが消え、脚組みの斜めラインが画面に洗練されたリズムを加える。",
+      "changed": "上体の角度と脚（直角の直立着座→背もたれへ斜めに預け脚を組む）",
+      "example": "背もたれに軽く体を傾け、脚を組んで片肘を肘掛けに添えた落ち着いた座り姿。",
+      "contrast": "背筋を直角に伸ばして両足を揃えると面接のような緊張感が出て、余裕や親密さは減る。",
+      "useCases": ["カフェ・書斎・インタビュー・対談シーン", "知性や大人の余裕を演出したいポートレート"],
+      "pitfalls": ["sitting cool だけでは不自然な踏ん反り返りになりやすい", "脚組みの前後関係がAIで崩れやすいので斜め45度から撮ると安定する"],
+      "relatedCompositionIds": ["C-006", "C-004", "C-027"],
+      "relatedAngleIds": ["A-003", "A-014", "A-020"],
+      "aiInstruction": "椅子への深いもたれ・脚組み。椅子の背もたれに上体を斜めに預け、脚を自然に組んで余裕ある落ち着いた姿勢にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["lounging back in chair", "torso slightly angled", "legs crossed effortlessly"],
+        "modifiers": { "lens": ["50mm prime lens"], "lighting": ["warm interior window light"], "motion": ["slow leg cross adjustment"] },
+        "avoidTokens": ["sitting cool", "chair pose"],
+        "negativeHints": ["no rigid 90-degree upright spine", "no anatomically impossible knee overlap"],
+        "templates": {
+          "stillEn": "Three-quarter shot of {subject} lounging comfortably back in a chair inside {setting}, torso slightly angled with legs crossed effortlessly, calm poise",
+          "videoEn": "Composed 50mm shot of {subject} lounging back in a chair in {setting}, slowly crossing legs with relaxed confidence",
+          "jaGuide": "斜め45度（A-014）と組み合わせると組んだ脚の前後関係がAIでも綺麗に描ける。"
+        },
+        "pairings": { "compositionIds": ["C-006", "C-004"], "angleIds": ["A-003", "A-014"] }
+      }
+    },
+    {
+      "id": "P-007",
+      "titleJa": "振り返り（肩越し視線）",
+      "titleEn": "Over-the-Shoulder Glance",
+      "aliases": ["looking back over shoulder", "twisted torso glance", "振り返り", "見返り"],
+      "categoryId": "torso-silhouette",
+      "definition": "体は奥へ向いたまま首と肩だけを捻って後ろを振り返るポーズ。動きの途中を切り取った強い物語性と誘引を生む。",
+      "whyItWorks": "胴体と顔の逆方向ツイストが自然な緊張感を生み、観る側に「呼び止められた・一緒に来て」という対話的余韻を残す。",
+      "changed": "首と視線の向き（完全な後ろ姿→肩越しに顔だけ振り返らせる）",
+      "example": "背中は奥へ向けたまま、肩越しに顔だけをカメラ側へ振り返らせて視線を合わせる。",
+      "contrast": "体ごと正面を向くと静止した記念写真になり、進行中の一瞬という物語性が失われる。",
+      "useCases": ["別れ際・誘い・ドラマチックなポートレート", "服装の背面デザインと表情を同時に見せたいとき"],
+      "pitfalls": ["looking back だけだと体ごと正面を向いてしまう", "首の捻りが180度近くになると不気味に壊れる"],
+      "relatedCompositionIds": ["C-088", "C-012", "C-068"],
+      "relatedAngleIds": ["A-004", "A-016", "A-022"],
+      "aiInstruction": "振り返り（肩越し視線）。体は奥へ向けたまま、肩越しに顔だけをカメラ側へ自然に振り返らせて視線を送る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["body facing away", "head turned back over shoulder", "natural twisted neck and torso glance"],
+        "modifiers": { "lens": ["85mm portrait lens"], "lighting": ["rim light catching cheek and hair"], "motion": ["slow head turn over shoulder"] },
+        "avoidTokens": ["looking back", "turn head"],
+        "negativeHints": ["no full front-facing torso", "no unnatural 180-degree owl neck twist"],
+        "templates": {
+          "stillEn": "{subject} with body facing away into {setting}, head turned naturally back over the shoulder toward the camera, evocative glance and subtle torso twist",
+          "videoEn": "Cinematic medium shot of {subject} walking away in {setting}, slowing slightly to turn their head gracefully back over one shoulder",
+          "jaGuide": "body facing away と head turned back over shoulder を対で書くと体ごと正面に戻るミスを防げる。"
+        },
+        "pairings": { "compositionIds": ["C-088", "C-068"], "angleIds": ["A-004", "A-016"] }
+      }
+    },
+    {
+      "id": "P-008",
+      "titleJa": "体と顔の角度差（逆捻り）",
+      "titleEn": "Torso-Head Counter-Rotation",
+      "aliases": ["torso angled head toward camera", "counter-rotation", "体斜め顔正面", "逆捻り"],
+      "categoryId": "torso-silhouette",
+      "definition": "胴体を斜め45度に逃がしつつ顔だけをカメラ側へ向け、証明写真的な硬直を消して立体感と親しみやすさを両立する基本技法。",
+      "whyItWorks": "肩幅が斜めに奥行きを作りつつ、視線だけは真っ直ぐ観る側と繋がるため、ポートレートで最も自然で映える比率になる。",
+      "changed": "胴体と顔の軸差（体も顔も正面0度→体だけ斜め45度へ逃がし顔は正面）",
+      "example": "肩と胸は斜め45度に構え、首だけを軽く回して顔をカメラ側へ真っ直ぐ向けている。",
+      "contrast": "体も顔も完全に正面を向くと平面的な証明写真になり、肩幅が広く硬く見えやすい。",
+      "useCases": ["プロフィール写真・ビジネス／クリエイターポートレート", "自然なカメラ目線を作りたいすべての場面"],
+      "pitfalls": ["posing for photo だけでは硬い正面立ちになりやすい", "肩と顔の角度差が小さすぎると効果が薄い"],
+      "relatedCompositionIds": ["C-013", "C-028", "C-001"],
+      "relatedAngleIds": ["A-004", "A-014", "A-020"],
+      "aiInstruction": "体と顔の角度差。胴体は斜め45度に構え、顔だけを自然にカメラ側へ回して硬さのない立体的なポートレートにする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["torso angled 45 degrees away", "head turned directly toward camera", "subtle natural counter-rotation"],
+        "modifiers": { "lens": ["50mm-85mm portrait lens"], "lighting": ["45-degree Rembrandt key light"], "motion": ["subtle chin turn to lens"] },
+        "avoidTokens": ["posing for photo", "portrait pose"],
+        "negativeHints": ["no flat squared-off passport shoulders", "no awkward stiff neck"],
+        "templates": {
+          "stillEn": "Medium portrait of {subject} in {setting} with torso angled 45 degrees away while head turns gently toward the camera, effortless dimensional poise",
+          "videoEn": "Smooth medium close-up of {subject} in {setting}, torso angled slightly as they turn their chin naturally toward the lens",
+          "jaGuide": "正面ポートレートの硬さを一発で消せる王道プロンプト。45度胴体＋正面顔の組み合わせ。"
+        },
+        "pairings": { "compositionIds": ["C-013", "C-001"], "angleIds": ["A-004", "A-014"] }
+      }
+    },
+    {
+      "id": "P-009",
+      "titleJa": "開いたシルエット（抜け確保）",
+      "titleEn": "Open Silhouette",
+      "aliases": ["open silhouette", "clear negative space", "limb separation", "開いたシルエット"],
+      "categoryId": "torso-silhouette",
+      "definition": "腕と胴体、両脚の間に意図的な隙間（ネガティブスペース）を作り、黒一色に塗りつぶしても一目でポーズが読める明快な輪郭設計。",
+      "whyItWorks": "縮小サムネイルや逆光・版画調でも「何をしている姿勢か」が瞬時に判読でき、開放感とデザインのキレが出る。",
+      "changed": "四肢の隙間（腕を胴体に密着→脇・腰・脚の間に明快な抜けを作る）",
+      "example": "肘や手が胴体から離れ、シルエットの輪郭と背景の抜けがはっきり読み取れる。",
+      "contrast": "腕が胴体に重なって塊になると、逆光や縮小表示でただの縦棒に見えてポーズが潰れる。",
+      "useCases": ["逆光シルエット・版画調・アイコン的イラスト", "スマホ一覧サムネイルで瞬時に形を伝えたい場面"],
+      "pitfalls": ["腕を広げすぎて不自然なTポーズになる", "clear pose だけでは四肢の分離まで制御できない"],
+      "relatedCompositionIds": ["C-025", "C-061", "C-014"],
+      "relatedAngleIds": ["A-002", "A-015", "A-023"],
+      "aiInstruction": "開いたシルエット。腕と胴体・両脚の間に明快な隙間（抜け）を作り、黒塗りシルエットにしても一目で姿勢が読める輪郭にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["open readable silhouette", "clear negative space between arms and torso", "separated limb contours"],
+        "modifiers": { "lens": ["50mm prime lens"], "lighting": ["strong clean backlight separating contour"], "motion": ["expansive arm opening"] },
+        "avoidTokens": ["clear pose", "nice silhouette"],
+        "negativeHints": ["no arms pressed flat against torso", "no overlapping cluttered limbs"],
+        "templates": {
+          "stillEn": "{subject} captured in an open readable silhouette against bright uncluttered {setting}, clear negative space separating arms and torso, unmistakable graphic contour",
+          "videoEn": "Crisp wide shot of {subject} opening their posture into a clean readable silhouette against bright {setting}",
+          "jaGuide": "clear negative space between arms and torso を入れると、縮小表示でも潰れない強い絵になる。"
+        },
+        "pairings": { "compositionIds": ["C-025", "C-061"], "angleIds": ["A-002", "A-015"] }
+      }
+    },
+    {
+      "id": "P-010",
+      "titleJa": "閉じたシルエット（腕組み・抱え）",
+      "titleEn": "Closed / Guarded Posture",
+      "aliases": ["arms crossed", "closed posture", "guarded stance", "腕組み", "抱え込み"],
+      "categoryId": "torso-silhouette",
+      "definition": "胸の前で腕を組む・肩をわずかに内へ丸めるなどシルエットを内側に閉じ、内省・警戒・思考・寒さといった心理的防壁を示すポーズ。",
+      "whyItWorks": "胸郭を覆う腕が視覚的なバリアとして働き、言葉なしで「距離を置いている・考え込んでいる・緊張している」感情を伝える。",
+      "changed": "シルエットの開閉（開いた受容姿勢→腕組み・肩を閉じて内向きの防壁を作る）",
+      "example": "胸の前で腕を組み、わずかに肩をすぼめて内側へ重心を収めた内省的・警戒的な姿勢。",
+      "contrast": "開いた姿勢では親しみや解放感が勝り、緊張感やミステリアスな距離感は出にくい。",
+      "useCases": ["思索・警戒・対立・寒冷シーン", "ローキー照明と合わせた内面描写"],
+      "pitfalls": ["shy pose や angry pose だけだと顔芸に寄りすぎて姿勢が定まらない", "腕組みの指先がAIで絡まりやすいので肘と前腕の重なりをシンプルに保つ"],
+      "relatedCompositionIds": ["C-065", "C-061", "C-014"],
+      "relatedAngleIds": ["A-004", "A-005", "A-014"],
+      "aiInstruction": "閉じたシルエット（腕組み・抱え）。胸の前で腕を組み、肩をわずかに内側に閉じた内省的・警戒的な姿勢にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["arms crossed over chest", "shoulders slightly drawn inward", "closed guarded silhouette"],
+        "modifiers": { "lens": ["50mm-85mm lens"], "lighting": ["moody low-key side shadow"], "motion": ["tightening folded arms"] },
+        "avoidTokens": ["shy pose", "angry pose"],
+        "negativeHints": ["no wide open outstretched arms", "no tangled malformed fingers"],
+        "templates": {
+          "stillEn": "Moody medium shot of {subject} standing in {setting} with arms crossed tightly over chest and shoulders slightly drawn inward, introspective guarded posture",
+          "videoEn": "Slow push-in on {subject} in {setting} folding arms closer across chest in quiet contemplation",
+          "jaGuide": "感情語（angry/shy）ではなく身体動作（arms crossed over chest, shoulders drawn inward）で書くのが確実。"
+        },
+        "pairings": { "compositionIds": ["C-065", "C-061"], "angleIds": ["A-004", "A-014"] }
+      }
+    },
+    {
+      "id": "P-011",
+      "titleJa": "見上げ・胸を開く仰け反り",
+      "titleEn": "Looking Up & Lifted Chest",
+      "aliases": ["looking up", "lifted chest", "arched back", "見上げ姿勢", "空を仰ぐ"],
+      "categoryId": "torso-silhouette",
+      "definition": "顎と胸をわずかに空へ持ち上げ、首筋から胸郭へ伸びるラインを作って解放感・希望・光や雨を受け止める感情を体現するポーズ。",
+      "whyItWorks": "喉元と胸を開く無防備なラインが空や光源と直結し、観る側の視線も自然と上方の空間へ引き上げられる。",
+      "changed": "顎と胸の角度（水平視線→顎と胸を上方へ開き、空・光へ接続する）",
+      "example": "顎を軽く上げ、胸を開いて空や差し込む光を全身で受け止める伸びやかな姿勢。",
+      "contrast": "水平を向いたままでは視線が地面と平行に留まり、空の広がりや解放感との一体感が薄い。",
+      "useCases": ["希望・再出発・光や雨を感じる感情カット", "ローアングルや低い地平線（C-040）と組み合わせる場面"],
+      "pitfalls": ["looking at sky だけでは後頭部しか見えなくなることがある", "反りすぎると不自然なブリッジ姿勢になる"],
+      "relatedCompositionIds": ["C-040", "C-017", "C-065"],
+      "relatedAngleIds": ["A-008", "A-010", "A-015"],
+      "aiInstruction": "見上げ・胸を開く姿勢。顎を軽く上げ、胸を空や光へ向かって自然に開いた解放感ある姿勢にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["chin tilted gently upward", "chest lifted open toward sky", "eyes gazing high into light"],
+        "modifiers": { "lens": ["35mm-50mm lens"], "lighting": ["warm overhead sunlight illuminating upturned face"], "motion": ["slow upward gaze into light"] },
+        "avoidTokens": ["looking at sky", "head back"],
+        "negativeHints": ["no extreme painful backward neck bend", "no face completely hidden from camera"],
+        "templates": {
+          "stillEn": "{subject} standing in {setting} with chin tilted gently upward and chest lifted open toward the sky, warm light washing across upturned face, serene liberation",
+          "videoEn": "Graceful upward-tilting shot as {subject} lifts their chin and opens their chest toward sunlight breaking over {setting}",
+          "jaGuide": "chin tilted gently upward, chest lifted open と書くと顔が見えなくなる失敗を防げる。"
+        },
+        "pairings": { "compositionIds": ["C-040", "C-017"], "angleIds": ["A-008", "A-015"] }
+      }
+    },
+    {
+      "id": "P-012",
+      "titleJa": "前傾・身を乗り出す",
+      "titleEn": "Forward-Leaning Engagement",
+      "aliases": ["leaning forward", "engaged stance", "前傾姿勢", "身を乗り出す"],
+      "categoryId": "torso-silhouette",
+      "definition": "上体をレンズや相手の方向へ前傾させ、肘や肩を前へ突き出すことで集中・親密さ・迫力・対話の熱量を一気に高めるポーズ。",
+      "whyItWorks": "カメラとの物理距離が縮まり顔と肩が大きくなるため、観る側へ強く語りかける没入感と圧が生まれる。",
+      "changed": "上体の前後傾き（垂直の受け身姿勢→カメラ側へ前傾して距離を詰める）",
+      "example": "テーブル越し・あるいは立ち姿勢で上体を前へ傾け、強い関心と迫力でこちらを見据える。",
+      "contrast": "背もたれへ引いた姿勢では客観的・冷静な印象になり、前のめりな熱量や切迫感は出にくい。",
+      "useCases": ["交渉・告白・本音を語る対話シーン", "カメラへ迫るインテンシティの高いポートレート"],
+      "pitfalls": ["leaning だけだと左右への傾きと混同される", "広角で近づきすぎると頭だけ不自然に大きくなる"],
+      "relatedCompositionIds": ["C-013", "C-054", "C-056"],
+      "relatedAngleIds": ["A-004", "A-008", "A-017"],
+      "aiInstruction": "前傾・身を乗り出す姿勢。上体をカメラ側へ明確に前傾させ、集中力と親密さ・迫力のある距離感を作る。",
+      "aiPromptSpec": {
+        "primaryTokens": ["leaning torso forward toward camera", "elbows braced forward", "intense engaged posture"],
+        "modifiers": { "lens": ["35mm-50mm lens"], "lighting": ["dramatic key light accentuating forward face"], "motion": ["leaning in closer to lens"] },
+        "avoidTokens": ["leaning", "bent over"],
+        "negativeHints": ["no passive backward slouch", "no sideways tilt instead of forward lean"],
+        "templates": {
+          "stillEn": "Medium shot of {subject} leaning torso forward toward the camera inside {setting}, elbows braced forward with intense focused engagement",
+          "videoEn": "Intimate medium shot as {subject} leans forward toward the lens in {setting}, closing the psychological distance",
+          "jaGuide": "leaning torso forward toward camera と方向を明記すると左右傾きと混同されない。"
+        },
+        "pairings": { "compositionIds": ["C-013", "C-054"], "angleIds": ["A-004", "A-017"] }
+      }
+    },
+    {
+      "id": "P-013",
+      "titleJa": "歩行の瞬間（ミッドストライド）",
+      "titleEn": "Mid-Stride Walk",
+      "aliases": ["mid-stride", "walking motion", "歩行瞬間", "歩きスナップ"],
+      "categoryId": "motion-action",
+      "definition": "前脚のかかとが着地し後ろ脚のつま先が地面を蹴る「歩幅が最大に開いた瞬間」を捉え、腕の逆振りと衣服の揺れで自然な前進感を描く。",
+      "whyItWorks": "両脚が交差して重なる瞬間ではなく開いた瞬間を切り取ることで、静止画でも確実に「歩いている」ことが伝わる。",
+      "changed": "脚の開きと腕の振り（静止立ち→前脚接地・後脚蹴り出し＋腕の逆振り）",
+      "example": "前後の脚が明快な三角形を作り、逆側の腕が自然に振られ、コートや髪がわずかに後方へなびく。",
+      "contrast": "両脚が揃った瞬間を切り取ると棒立ちと見分けがつかず、歩いている臨場感が消える。",
+      "useCases": ["街頭スナップ・ファッションランウェイ", "旅・通勤・日常の自然な移動カット"],
+      "pitfalls": ["walking だけだと両脚が閉じた静止立ちになりやすい", "同じ側の手足が同時に前に出て不自然なナンバ歩きになる"],
+      "relatedCompositionIds": ["C-023", "C-010", "C-021"],
+      "relatedAngleIds": ["A-002", "A-012", "A-015"],
+      "aiInstruction": "歩行の瞬間（ミッドストライド）。前脚のかかとが接地し後ろ脚が蹴り出す歩幅が開いた一瞬を、自然な腕の逆振りとともに捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["caught mid-stride", "front heel striking and back toe pushing off", "natural opposite arm swing"],
+        "modifiers": { "lens": ["50mm-85mm lens"], "lighting": ["crisp daylight freezing stride"], "motion": ["continuous stride cycle"] },
+        "avoidTokens": ["walking", "person walks"],
+        "negativeHints": ["no closed legs looking static", "no same-side arm and leg forward"],
+        "templates": {
+          "stillEn": "Candid full-body shot of {subject} caught mid-stride walking across {setting}, front heel striking with back toe pushing off and natural opposite arm swing",
+          "videoEn": "Smooth lateral tracking shot matching {subject} in a natural continuous walking stride across {setting}",
+          "jaGuide": "caught mid-stride, front heel striking, opposite arm swing の3点セットで棒立ち歩行を完全に防げる。"
+        },
+        "pairings": { "compositionIds": ["C-023", "C-010"], "angleIds": ["A-002", "A-012", "A-015"] }
+      }
+    },
+    {
+      "id": "P-014",
+      "titleJa": "疾走・急前傾ダッシュ",
+      "titleEn": "Sprinting Forward Lean",
+      "aliases": ["sprinting", "forward lean dash", "全力疾走", "ダッシュ"],
+      "categoryId": "motion-action",
+      "definition": "体幹を進行方向へ約30度鋭く前傾させ、重心を足より前に放り出すことで圧倒的な加速感と切迫感を生むアクションポーズ。",
+      "whyItWorks": "重心が支持基底面より前に出る「倒れ込みの力学」が、ジョギングとは別次元の全力スピード感を可視化する。",
+      "changed": "体幹の前傾角（直立ジョギング→30度前傾＋後脚空中蹴り出し）",
+      "example": "体幹が鋭い斜め軸を描き、後ろ脚が大きく宙へ蹴り上げられ、肘が鋭角に引かれた全力疾走。",
+      "contrast": "上体が立ったままの走り姿は軽いジョギングに見え、緊迫した疾走感が出ない。",
+      "useCases": ["追跡・脱出・スポーツの決定的瞬間", "対角線構図（C-005）やダッチアングル（A-024）との連携"],
+      "pitfalls": ["running fast だけだと上体が直立した軽いジョギングになりやすい", "進行方向の余白（リードルーム）が狭いと壁にぶつかりそうに見える"],
+      "relatedCompositionIds": ["C-005", "C-023", "C-056"],
+      "relatedAngleIds": ["A-012", "A-015", "A-024"],
+      "aiInstruction": "疾走・急前傾ダッシュ。体幹を進行方向へ約30度鋭く前傾させ、後ろ脚が地面を離れて蹴り出す全力疾走の一瞬を捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["sprinting at full speed", "torso leaning sharply 30 degrees forward", "trailing foot airborne with sharp bent elbows"],
+        "modifiers": { "lens": ["24mm-35mm wide lens"], "lighting": ["hard directional light with subtle background motion blur"], "motion": ["high-speed lateral sprint"] },
+        "avoidTokens": ["running fast", "jogging"],
+        "negativeHints": ["no upright casual jogging torso", "no both feet planted flat on ground"],
+        "templates": {
+          "stillEn": "Dynamic action shot of {subject} sprinting at full speed across {setting}, torso leaning sharply 30 degrees forward with trailing foot airborne and crisp forward momentum",
+          "videoEn": "High-speed low lateral tracking shot racing alongside {subject} sprinting sharply forward through {setting}",
+          "jaGuide": "torso leaning sharply 30 degrees forward を入れると、ジョギングではなく全力ダッシュになる。"
+        },
+        "pairings": { "compositionIds": ["C-005", "C-056"], "angleIds": ["A-012", "A-024"] }
+      }
+    },
+    {
+      "id": "P-015",
+      "titleJa": "跳躍・滞空ピーク",
+      "titleEn": "Mid-Air Apex Leap",
+      "aliases": ["mid-air jump", "apex leap", "跳躍", "滞空ポーズ"],
+      "categoryId": "motion-action",
+      "definition": "地面から完全に離れて最高到達点に達した無重力の一瞬を、折り畳んだ膝と遅れてなびく髪・衣服（フォロースルー）で描くポーズ。",
+      "whyItWorks": "足元と地面の明確な空間ギャップと、下方向へ遅れて残る布・髪の軌跡が「空中に浮いている説得力」を完成させる。",
+      "changed": "接地状態とフォロースルー（離陸直後→滞空頂点の無重力瞬間＋髪・布の遅れ）",
+      "example": "足元に十分な空間があり、膝を引き付け、髪やコートの裾が上昇の名残で下後方へ流れている。",
+      "contrast": "地面が映らないと単なる奇妙な座り姿勢に見え、布や髪が止まっていると宙に浮いた人形に見える。",
+      "useCases": ["爽快なジャンプ・パルクール・ファンタジー浮遊", "ローアングルやワームズアイ（A-009）との組み合わせ"],
+      "pitfalls": ["jumping だけだと地面が切れて跳んでいる高さが伝わらない", "影や地面の基準線が消えると浮遊感が弱まる"],
+      "relatedCompositionIds": ["C-005", "C-068", "C-014"],
+      "relatedAngleIds": ["A-008", "A-009", "A-002"],
+      "aiInstruction": "跳躍・滞空ピーク。地面との間に明快な空間を残して最高点で宙に浮き、髪や衣服が遅れてなびく無重力の一瞬を捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["suspended at peak height of jump", "clear air gap above ground", "trailing hair and coat fabric follow-through"],
+        "modifiers": { "lens": ["24mm-35mm low-angle lens"], "lighting": ["crisp sunlight casting detached shadow below"], "motion": ["slow-motion mid-air apex"] },
+        "avoidTokens": ["jumping", "in the air"],
+        "negativeHints": ["no feet touching ground", "no cropped ground plane hiding jump height"],
+        "templates": {
+          "stillEn": "Low-angle action shot of {subject} suspended at the peak height of a leap above {setting}, clear air gap under tucked legs with hair and fabric trailing behind",
+          "videoEn": "Slow-motion capture peaking as {subject} reaches mid-air apex over {setting}, hair and coat billowing weightlessly",
+          "jaGuide": "clear air gap above ground と trailing hair and fabric を必ず添えると滞空感が一気にリアルになる。"
+        },
+        "pairings": { "compositionIds": ["C-068", "C-005"], "angleIds": ["A-008", "A-009"] }
+      }
+    },
+    {
+      "id": "P-016",
+      "titleJa": "遠近強調リーチ（手前突き出し）",
+      "titleEn": "Foreshortened Reach",
+      "aliases": ["foreshortened reach", "hand toward camera", "遠近リーチ", "手前突き出し"],
+      "categoryId": "motion-action",
+      "definition": "手や武器・靴をカメラのレンズ真正面へ突き出し、極端な短縮遠近（フォアショートニング）で2D画面を突き破る迫力を作るポーズ。",
+      "whyItWorks": "手前の手のひらが顔より大きく描かれる奥行き圧縮が、観る側との境界線を越える強烈なインパクトと没入感を生む。",
+      "changed": "腕の伸ばす軸（横方向への伸ばし→カメラの奥行き軸へ真っ直ぐ突き出す）",
+      "example": "大きく誇張された手のひらが前景に迫り、その奥に腕と引き締まった表情が収まるダイナミックな構図。",
+      "contrast": "横方向へ腕を伸ばすと平面的なシルエットに留まり、画面から飛び出す奥行き迫力は出ない。",
+      "useCases": ["「手を掴む・差し出す」ドラマチックな場面", "アクション・コミック表紙・広角24mm（A-019）との連携"],
+      "pitfalls": ["reaching out だけだと横向きに手を伸ばす絵になりやすい", "指の破綻を防ぐため手のひらの角度とピント位置を明記する"],
+      "relatedCompositionIds": ["C-056", "C-007", "C-010"],
+      "relatedAngleIds": ["A-019", "A-018", "A-024"],
+      "aiInstruction": "遠近強調リーチ。片手をカメラのレンズに向かって真っ直ぐ突き出し、前景の手を大きく誇張した強烈な奥行きパースにする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["hand reaching straight toward camera lens", "dramatic foreshortening perspective", "enlarged foreground palm with sharp face behind"],
+        "modifiers": { "lens": ["20mm-24mm wide-angle lens"], "lighting": ["strong rim light separating foreground hand"], "motion": ["rapid hand reach toward camera"] },
+        "avoidTokens": ["reaching out", "stretch hand"],
+        "negativeHints": ["no flat sideways outstretched arm", "no extra fingers on foreground palm"],
+        "templates": {
+          "stillEn": "Wide-angle 24mm shot of {subject} in {setting} with one hand reaching straight toward the camera lens, dramatic foreshortening enlarging the foreground palm",
+          "videoEn": "Urgent 24mm shot as {subject} reaches a hand straight out toward the lens in {setting}, dramatic depth shift",
+          "jaGuide": "dramatic foreshortening, hand reaching straight toward lens と 24mm 広角の併用が最強。"
+        },
+        "pairings": { "compositionIds": ["C-056", "C-007"], "angleIds": ["A-019", "A-018"] }
+      }
+    },
+    {
+      "id": "P-017",
+      "titleJa": "構えと予備動作（溜め）",
+      "titleEn": "Coiled Anticipation",
+      "aliases": ["anticipation stance", "coiled ready stance", "予備動作", "構えの溜め"],
+      "categoryId": "motion-action",
+      "definition": "跳ぶ・斬る・駆け出す直前に重心を低く沈め、後ろ脚へバネのように力を溜めた「静から動へ爆発する臨界点」のポーズ。",
+      "whyItWorks": "実際の打撃や動作そのものより「今まさに動く直前」の緊張のほうが、観る側の想像力を刺激し劇的な期待感を生む。",
+      "changed": "重心と関節の溜め（直立待機→腰を低く落とし後ろ脚へ荷重したバネの構え）",
+      "example": "膝を曲げて重心を低く沈め、後ろ脚に体重を乗せ、視線だけを前方へ鋭く固定した構え。",
+      "contrast": "直立したまま武器や手を構えても重心の溜めがなく、動き出す前の迫力や説得力が薄い。",
+      "useCases": ["戦闘・スポーツ・スタート直前の緊張カット", "カウボーイショット（A-003）やダッチアングル（A-024）との連携"],
+      "pitfalls": ["action pose だけだと意味不明な空中ポーズになりやすい", "腰が高すぎると溜めの緊張感が消える"],
+      "relatedCompositionIds": ["C-007", "C-056", "C-005"],
+      "relatedAngleIds": ["A-003", "A-012", "A-024"],
+      "aiInstruction": "構えと予備動作（溜め）。腰を低く落として後ろ脚へ重心を溜め、今まさに前へ飛び出す直前の緊張感ある構えにする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["coiled ready stance", "low center of gravity", "weight loaded on back leg before launch"],
+        "modifiers": { "lens": ["28mm-35mm lens"], "lighting": ["high-contrast dramatic side light"], "motion": ["tense breathing before launch"] },
+        "avoidTokens": ["action pose", "fighting pose"],
+        "negativeHints": ["no high stiff upright knees", "no relaxed casual slouch"],
+        "templates": {
+          "stillEn": "{subject} crouched in a coiled anticipation stance inside {setting}, low center of gravity with weight loaded on the back leg, razor-sharp tension before motion",
+          "videoEn": "Tense low-angle shot holding {subject} in a coiled ready stance in {setting}, subtle chest breathing right before explosive launch",
+          "jaGuide": "action pose の代わりに coiled ready stance, low center of gravity を使うと一気に玄人感が出る。"
+        },
+        "pairings": { "compositionIds": ["C-007", "C-056"], "angleIds": ["A-003", "A-024"] }
+      }
+    },
+    {
+      "id": "P-018",
+      "titleJa": "回転振り向き・フォロースルー",
+      "titleEn": "Mid-Turn Swirl & Follow-Through",
+      "aliases": ["mid-turn", "swirling coat and hair", "follow-through", "回転振り向き"],
+      "categoryId": "motion-action",
+      "definition": "体が勢いよく回った瞬間を捉え、遠心力で遅れて広がる髪・コート・スカートの軌跡（フォロースルー）で動きの風と余韻を描くポーズ。",
+      "whyItWorks": "体幹はすでに止まりかけているのに髪と布だけが大きく遅れて広がる時間差が、静止画に華やかな運動エネルギーを宿す。",
+      "changed": "衣服と髪の遅れ（静止した振り返り→回転の遠心力で髪とコートが外へ広がる）",
+      "example": "体をひねって振り返った瞬間、ロングコートの裾と髪が円弧を描いて空中にふわりと舞う。",
+      "contrast": "布や髪が重力どおり真下に垂れていると、振り返りの動きが止まったポーズ写真に見える。",
+      "useCases": ["ファッション・ドラマチックな振り返り・ダンス", "逆光リムライト（C-068）で舞う髪と布を光らせる場面"],
+      "pitfalls": ["turning around だけでは動きのない静止立ちになりやすい", "布が広がりすぎると体幹のシルエットが埋もれる"],
+      "relatedCompositionIds": ["C-008", "C-012", "C-068"],
+      "relatedAngleIds": ["A-002", "A-004", "A-021"],
+      "aiInstruction": "回転振り向き・フォロースルー。勢いよく体を回した瞬間、遠心力で髪やコートの裾が外へ舞い広がる動きの余韻を捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["caught mid-turn spinning torso", "flowing hair and coat flaring outward from momentum", "dynamic fabric follow-through"],
+        "modifiers": { "lens": ["50mm-85mm lens"], "lighting": ["backlit rim light illuminating flying hair strands"], "motion": ["fluid 180-degree spin"] },
+        "avoidTokens": ["turning around", "windy hair"],
+        "negativeHints": ["no static limp vertical clothing", "no stiff stationary feet"],
+        "templates": {
+          "stillEn": "{subject} caught mid-turn inside {setting}, spinning torso with flowing hair and coat flaring gracefully outward from momentum, backlit kinetic elegance",
+          "videoEn": "Slow-motion 50mm shot capturing {subject} executing a fluid 180-degree spin in {setting} as hair and coat flare in follow-through",
+          "jaGuide": "flaring outward from momentum を添えると、人工的な扇風機風ではなく回転に伴う自然な広がりになる。"
+        },
+        "pairings": { "compositionIds": ["C-008", "C-068"], "angleIds": ["A-002", "A-021"] }
+      }
+    },
+    {
+      "id": "P-019",
+      "titleJa": "カメラ目線 vs 外し視線",
+      "titleEn": "Direct vs. Off-Camera Gaze",
+      "aliases": ["direct eye contact", "off-camera gaze", "カメラ目線", "外し視線"],
+      "categoryId": "hands-gaze",
+      "definition": "レンズを真っ直ぐ射抜く「カメラ目線」と、フレーム外の余白へ視線を逃がす「外し視線」の切り替えで、観る側との心理距離を制御する。",
+      "whyItWorks": "カメラ目線は観る側を当事者として引き込み、外し視線は物語世界の奥行きと映画的な観察感（スナップ感）を生む。",
+      "changed": "視線の行き先（レンズ直視のカメラ目線→フレーム外の余白へ視線を外す）",
+      "example": "視線をフレーム左外へ柔らかく逃がし、観る側に「何を見ているのか」という静かな余韻を残す。",
+      "contrast": "カメラ目線は強い訴求力を持つ反面、日常の盗み見や物語の余白のような映画的客観性は薄れる。",
+      "useCases": ["映画的スナップ・エモいポートレート（外し視線）", "広告・宣言・強い対話感（カメラ目線）"],
+      "pitfalls": ["looking away だけだと後ろを向いたり目を閉じたりしやすい", "外した視線の先に余白（リードルーム）がないと窮屈になる"],
+      "relatedCompositionIds": ["C-023", "C-088", "C-014"],
+      "relatedAngleIds": ["A-005", "A-007", "A-022"],
+      "aiInstruction": "外し視線（またはカメラ目線の対比）。カメラを直視せず、フレーム外の余白方向へ柔らかく視線を向けた映画的な表情にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["gazing softly off-camera to the left", "candid unposed eye line", "direct unbroken eye contact (contrast)"],
+        "modifiers": { "lens": ["85mm f/1.4 portrait lens"], "lighting": ["natural catchlight illuminating iris direction"], "motion": ["eyes shifting off-camera"] },
+        "avoidTokens": ["looking away", "not looking"],
+        "negativeHints": ["no awkward side-eye glare", "no closed eyes unless intentional"],
+        "templates": {
+          "stillEn": "Intimate close-up of {subject} in {setting} gazing softly off-camera to the left with generous lead room ahead, candid cinematic quietude",
+          "videoEn": "Close-up 85mm shot of {subject} in {setting} holding direct eye contact briefly before shifting gaze gently off-camera",
+          "jaGuide": "方向を具体的に gazing off-camera to the left / right と書くと、狙い通りの映画的外し視線になる。"
+        },
+        "pairings": { "compositionIds": ["C-023", "C-088"], "angleIds": ["A-005", "A-022"] }
+      }
+    },
+    {
+      "id": "P-020",
+      "titleJa": "頬杖・顎に添える指先",
+      "titleEn": "Chin Rest & Hand Framing Face",
+      "aliases": ["chin rest", "hand near face", "頬杖", "顎に手"],
+      "categoryId": "hands-gaze",
+      "definition": "指先を顎や頬の輪郭へ軽く添えることで、手自体を顔の額縁として使い、思索・親密さ・柔らかい表情のニュアンスを引き出す所作。",
+      "whyItWorks": "顔の近くに手が入ると視線が顔面へ集中し、指の繊細な角度がポートレートに豊かな表情とストーリーを加える。",
+      "changed": "手の位置（腕を降ろした無表情配置→指先を顎・頬の輪郭へ軽く添えて額縁化）",
+      "example": "手のひらで顔を潰さず、指先を顎や頬のラインに軽く触れる程度に添えて顔を美しく縁取る。",
+      "contrast": "手をフレーム外へ降ろしたままだと、クローズアップで変化や親密さのフックが少なくなる。",
+      "useCases": ["カフェ・デスクでの思索ポートレート", "クローズアップ（A-005）に情緒を足したいとき"],
+      "pitfalls": ["hand on face だけだと手のひらで口や頬がベッタリ隠れやすい", "頬を強く押し潰して輪郭が歪む"],
+      "relatedCompositionIds": ["C-067", "C-065", "C-029"],
+      "relatedAngleIds": ["A-005", "A-006", "A-022"],
+      "aiInstruction": "頬杖・顎に添える指先。顔を隠さず、指先だけを顎や頬の輪郭に軽く添えて顔を縁取る思索的なポーズにする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["fingertips resting lightly against chin", "delicate hand framing the jawline", "thoughtful relaxed expression"],
+        "modifiers": { "lens": ["85mm portrait lens f/2"], "lighting": ["soft window side light"], "motion": ["gentle finger tap on chin"] },
+        "avoidTokens": ["hand on face", "touching face"],
+        "negativeHints": ["no palm squishing cheek", "no hand covering mouth or eyes"],
+        "templates": {
+          "stillEn": "Close-up portrait of {subject} in {setting} with fingertips resting lightly against the chin framing the jawline, thoughtful intimate mood",
+          "videoEn": "Soft 85mm close-up of {subject} resting fingertips lightly on chin in {setting}, subtle thoughtful blink",
+          "jaGuide": "hand on face は顔が隠れやすいので fingertips resting lightly against chin と書くのがコツ。"
+        },
+        "pairings": { "compositionIds": ["C-067", "C-065"], "angleIds": ["A-005", "A-022"] }
+      }
+    },
+    {
+      "id": "P-021",
+      "titleJa": "後ろ手（バッククラップ）",
+      "titleEn": "Hands Clasped Behind Back",
+      "aliases": ["hands behind back", "back clasp", "後ろ手", "背中で手を組む"],
+      "categoryId": "hands-gaze",
+      "definition": "両手を背中の後ろで軽く組み、上体をわずかに前へ傾けることで、胴体の輪郭をすっきり保ちつつ可憐さ・余裕・隠し事のニュアンスを出すポーズ。",
+      "whyItWorks": "AIが破綻しやすい手指を自然に背面へ隠せるうえ、胸と肩のラインが綺麗に開き、親しみや知的な余裕が生まれる。",
+      "changed": "手の収め位置（体の前に垂らす→背中の後ろで軽く組み上体をわずかに前傾）",
+      "example": "両手を後ろで軽く組み、少し前のめりに相手を覗き込む、あるいは景色を眺めるすっきりした立ち姿。",
+      "contrast": "両腕を横に垂らしたままだと手の置き場に困った印象になり、表情との連動も弱くなる。",
+      "useCases": ["散歩・ギャラリー鑑賞・親密な覗き込みカット", "手指の破綻リスクを下げつつ可愛い・上品な印象にしたいとき"],
+      "pitfalls": ["cute pose だけでは意図しない過剰なピースやウインクになりやすい", "肩を引きすぎると胸を張りすぎて硬くなる"],
+      "relatedCompositionIds": ["C-001", "C-025", "C-004"],
+      "relatedAngleIds": ["A-002", "A-003", "A-014"],
+      "aiInstruction": "後ろ手。両手を背中の後ろで軽く組み、上体をわずかに前へ傾けたすっきり軽やかな立ち姿にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["hands clasped loosely behind back", "slightly leaning torso forward", "clean uncluttered front silhouette"],
+        "modifiers": { "lens": ["50mm prime lens"], "lighting": ["soft bright natural daylight"], "motion": ["playful sway with hands behind"] },
+        "avoidTokens": ["cute pose", "hands hidden"],
+        "negativeHints": ["no arms hanging awkwardly at sides", "no stiff military parade rest"],
+        "templates": {
+          "stillEn": "{subject} standing in {setting} with hands clasped loosely behind back and torso leaning gently forward, charming uncluttered silhouette",
+          "videoEn": "Lighthearted medium-full shot of {subject} strolling or swaying gently in {setting} with hands clasped behind back",
+          "jaGuide": "AIで手が崩れやすいときの救世主にもなる実用ポーズ。clean front silhouette も同時に手に入る。"
+        },
+        "pairings": { "compositionIds": ["C-001", "C-025"], "angleIds": ["A-003", "A-014"] }
+      }
+    },
+    {
+      "id": "P-022",
+      "titleJa": "ポケットイン・腰に手",
+      "titleEn": "Hands in Pockets / On Hips",
+      "aliases": ["hands in pockets", "hands on hips", "ポケットイン", "腰に手"],
+      "categoryId": "hands-gaze",
+      "definition": "片手をポケットへ入れる、あるいは腰に手を当てて肘で三角形の抜けを作ることで、手の収まり先を確定させ余裕や自信を示すポーズ。",
+      "whyItWorks": "「手のやり場に困った棒立ち」を一撃で解消し、肘が胴体の外へ張り出すことでシルエットに明快なリズムと抜けが生まれる。",
+      "changed": "腕と手の収まり（真下に垂らした棒腕→ポケットインまたは腰当てで肘の三角形を作る）",
+      "example": "片手をさりげなくポケットへ差し込み、あるいは腰に手を当てて肘の内側に抜けを作った自信ある姿。",
+      "contrast": "両腕が胴体に沿って真下に落ちていると、緊張や棒立ち感が抜けない。",
+      "useCases": ["カジュアルスナップ・ストリートファッション（ポケットイン）", "自信・決意・リーダー感（腰に手）"],
+      "pitfalls": ["casual hands だけでは不自然に手が浮きやすい", "両手ともポケットへ深く突っ込むと肩がすくみすぎて猫背に見える"],
+      "relatedCompositionIds": ["C-025", "C-088", "C-006"],
+      "relatedAngleIds": ["A-002", "A-003", "A-007"],
+      "aiInstruction": "ポケットイン（または腰に手）。片手を自然にポケットへ入れ、肘と胴体の間に抜けを作って余裕とこなれ感を出す。",
+      "aiPromptSpec": {
+        "primaryTokens": ["one hand casually tucked in pocket", "hands resting firmly on hips with elbows angled out", "confident relaxed arm silhouette"],
+        "modifiers": { "lens": ["35mm-50mm prime lens"], "lighting": ["crisp urban daylight"], "motion": ["sliding hand into pocket"] },
+        "avoidTokens": ["casual hands", "cool hands"],
+        "negativeHints": ["no arms hanging straight down stiffly", "no hunched shoulders from deep pockets"],
+        "templates": {
+          "stillEn": "Cowboy shot of {subject} in {setting} with one hand casually tucked into a pocket and elbows creating clean silhouette space, effortless confidence",
+          "videoEn": "Natural medium shot of {subject} in {setting} smoothly sliding one hand into a coat pocket while holding an easy gaze",
+          "jaGuide": "両手より one hand casually tucked in pocket（片手だけ）にすると非対称のこなれ感が出る。"
+        },
+        "pairings": { "compositionIds": ["C-025", "C-006"], "angleIds": ["A-003", "A-007"] }
+      }
+    },
+    {
+      "id": "P-023",
+      "titleJa": "髪・襟・眼鏡を整える所作",
+      "titleEn": "Adjusting Hair, Collar or Glasses",
+      "aliases": ["brushing hair behind ear", "adjusting glasses", "adjusting collar", "髪を耳にかける", "身だしなみ所作"],
+      "categoryId": "hands-gaze",
+      "definition": "風で乱れた髪を耳にかける・襟や袖口・眼鏡を直すといった「目的のある小さな動作」の途中を切り取り、圧倒的なスナップ的自然さを生む所作。",
+      "whyItWorks": "カメラのために作ったポーズではなく「日常の瞬間を偶然捉えた」リアリティが宿り、手と指の動きにも明確な理由が生まれる。",
+      "changed": "動作の目的性（静止した作りポーズ→髪・襟・眼鏡を整える日常の微細動作中）",
+      "example": "指先で髪をそっと耳の後ろへ払う、あるいは眼鏡のブリッジを軽く押し上げる自然な一瞬。",
+      "contrast": "何もせずカメラに向かって静止すると作り物感が出やすく、生活感や時間の流れが薄れる。",
+      "useCases": ["スナップ写真・日常系イラスト・ブランドビジュアル", "自然な動画冒頭のマイクロアクション"],
+      "pitfalls": ["natural gesture だけではAIが何をすればいいか迷って手が崩れる", "動作を1つに絞らず複数書くと手が3本になる原因になる"],
+      "relatedCompositionIds": ["C-070", "C-001", "C-013"],
+      "relatedAngleIds": ["A-004", "A-005", "A-018"],
+      "aiInstruction": "髪・襟・眼鏡を整える微細所作。指先で髪を耳にかける、または襟元・眼鏡を軽く直す自然な動作の瞬間を捉える。",
+      "aiPromptSpec": {
+        "primaryTokens": ["fingers lightly brushing hair behind ear", "adjusting collar or glasses mid-motion", "authentic candid micro-gesture"],
+        "modifiers": { "lens": ["50mm-85mm prime lens"], "lighting": ["soft candid natural light"], "motion": ["tucking stray hair behind ear"] },
+        "avoidTokens": ["natural gesture", "doing something"],
+        "negativeHints": ["no stiff posed mannequin hands", "no multiple conflicting hand actions"],
+        "templates": {
+          "stillEn": "Candid medium close-up of {subject} in {setting} caught mid-motion with fingers lightly brushing stray hair behind one ear, authentic unposed warmth",
+          "videoEn": "Intimate 85mm shot of {subject} in {setting} gently tucking a strand of hair behind their ear as a breeze passes",
+          "jaGuide": "抽象的な natural gesture を捨て、具体的な1動作（brushing hair behind ear 等）に絞ると破綻せず最高に自然になる。"
+        },
+        "pairings": { "compositionIds": ["C-070", "C-001"], "angleIds": ["A-004", "A-005"] }
+      }
+    },
+    {
+      "id": "P-024",
+      "titleJa": "腕上げ・伸び",
+      "titleEn": "Arms Raised & Stretching",
+      "aliases": ["arms raised", "stretching upward", "腕上げ", "背伸び"],
+      "categoryId": "hands-gaze",
+      "definition": "片腕または両腕を頭上へ大きく伸ばして胸郭と脇腹を引き上げ、解放感・勝利・朝の目覚め・空や光との呼応を表現するポーズ。",
+      "whyItWorks": "縦方向のシルエットが大きく伸びて脇の抜けが最大化するため、画面に爽快な上昇感とエネルギーが満ちる。",
+      "changed": "腕の高さと体幹の伸び（腕を降ろした通常立ち→頭上へ腕を伸ばし肋骨を引き上げる）",
+      "example": "片腕あるいは両腕を頭上へ気持ちよく伸ばし、胸郭と背筋が縦にすっと伸びた解放的なシルエット。",
+      "contrast": "腕を下げた姿勢では重心が下へ落ち着くため、上昇感や弾けるような開放感は表現しにくい。",
+      "useCases": ["朝の伸び・達成感・ライブや自然の中での解放カット", "逆光や低い地平線（C-040）でシルエットを際立たせたい場面"],
+      "pitfalls": ["hands up だけだと警察に囲まれた降参ポーズに化けやすい", "手がフレーム上端で切れると窮屈になるので頭上の余白を確保する"],
+      "relatedCompositionIds": ["C-025", "C-040", "C-014"],
+      "relatedAngleIds": ["A-002", "A-008", "A-020"],
+      "aiInstruction": "腕上げ・伸び。頭上の余白を十分に取り、片腕または両腕を空へ気持ちよく伸ばして体幹を縦に引き上げた解放感ある姿勢にする。",
+      "aiPromptSpec": {
+        "primaryTokens": ["both arms stretching upward overhead", "elongated ribcage and open silhouette", "joyful expansive morning stretch"],
+        "modifiers": { "lens": ["35mm lens with generous headroom"], "lighting": ["bright warm morning sunlight"], "motion": ["slow morning stretch"] },
+        "avoidTokens": ["hands up", "arms up"],
+        "negativeHints": ["no surrender hands-up posture", "no hands cropped off at top frame edge"],
+        "templates": {
+          "stillEn": "Full-body shot of {subject} in {setting} stretching arms upward overhead with elongated torso and generous headroom, sunlit feeling of pure release",
+          "videoEn": "Warm sunlit medium-full shot of {subject} taking a slow expansive stretch overhead in {setting}",
+          "jaGuide": "hands up は降参ポーズになるため、stretching upward overhead, elongated ribcage と書くのがポイント。"
+        },
+        "pairings": { "compositionIds": ["C-025", "C-040"], "angleIds": ["A-002", "A-008"] }
+      }
+    }
+  ]
+}

@@ -35,6 +35,7 @@ for (const url of known) {
 const totals = {
   composition: 36,
   angles: 24,
+  poses: 24,
   styles: 24,
   browse: 18,
   tools: 2,
@@ -59,6 +60,10 @@ for (const i of items) {
     i.path,
   );
   assert(html.includes('出典') && html.includes('権利'), i.path);
+  if (i.section === 'poses') {
+    assert.equal((html.match(/<figure>/g) || []).length, 2, i.id);
+    assert(doc.aiPromptSpec?.primaryTokens?.length >= 3, i.id);
+  }
   if (i.section === 'angles') {
     assert.equal((html.match(/<figure>/g) || []).length, 2, i.id);
     assert(doc.aiPromptSpec?.primaryTokens?.length >= 3, i.id);
