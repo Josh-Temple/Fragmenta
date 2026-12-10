@@ -44,7 +44,7 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
   const [copyStatus, setCopyStatus] = useState('');
   const [promptTab, setPromptTab] = useState<PromptTab>('ui');
   const [tokenFormat, setTokenFormat] = useState<TokenFormat>('css');
-  const [showTokens, setShowTokens] = useState(Boolean(styleId));
+  const [showTokens, setShowTokens] = useState(false);
   const [mixEnabled, setMixEnabled] = useState(false);
   const [secondaryWeight, setSecondaryWeight] = useState(30);
   const first = designStyles.find(item => item.id === primary) ?? designStyles[0];
