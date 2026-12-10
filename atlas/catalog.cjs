@@ -2,6 +2,7 @@ const { load } = require('../scripts/load-data.cjs');
 const { compositionGuides, compositionCategories, compositionCatalog, compositionBrief } =
   load('data/composition');
 const { cameraAngleGuides, cameraAngleCategories, cameraAngleBrief } = load('data/camera-angles');
+const { poseGuides, poseCategories, poseBrief } = load('data/pose-guides');
 const { compositionPurposes, getCompositionDiscovery, getCompositionChoices, getReview } = load(
   'data/composition-discovery',
 );
@@ -18,6 +19,7 @@ const { statuses } = require('./html.mjs');
 const sections = {
   composition: ['構図図鑑', 'Composition'],
   angles: ['カメラ・アングル図鑑', 'Camera & Angle'],
+  poses: ['ポーズ・所作図鑑', 'Pose & Gesture'],
   styles: ['デザインスタイル', 'Design styles'],
   browse: ['UIパターン', 'UI patterns'],
   tools: ['実用ツール', 'Tools'],
@@ -27,7 +29,7 @@ const sections = {
   'tools/upcoming': ['ツールの企画', 'Tool proposals'],
 };
 const labels = Object.fromEntries(
-  [...compositionCategories, ...cameraAngleCategories, ...designStyleGroups, ...categories].map((c) => [c.id, c.label]),
+  [...compositionCategories, ...cameraAngleCategories, ...poseCategories, ...designStyleGroups, ...categories].map((c) => [c.id, c.label]),
 );
 Object.assign(labels, patternKindLabels, {
   writing: '文章作成',
@@ -38,7 +40,7 @@ Object.assign(labels, patternKindLabels, {
 const items = [];
 function add(section, id, title, summary, status, record, opts = {}) {
   const path = opts.path || '/' + section + '/' + id;
-  const artwork = ['composition', 'angles', 'styles', 'browse'].includes(section)
+  const artwork = ['composition', 'angles', 'poses', 'styles', 'browse'].includes(section)
     ? '/art/' + section + '/' + id + '.svg'
     : undefined;
   const row = {
@@ -61,6 +63,7 @@ const { guidesToPath } = require('../scripts/composition/render.cjs');
 const { styleGuide } = require('./style-art.cjs');
 const { guides: patternGuides } = require('./pattern-art.cjs');
 const { angleGuide } = require('./angle-art.cjs');
+const { poseGuide } = require('./pose-art.cjs');
 for (const g of compositionGuides) {
   const choices = getCompositionChoices(g.id),
     discovery = getCompositionDiscovery(g);
@@ -118,6 +121,27 @@ for (const a of cameraAngleGuides) {
     data: {
       ...a,
       aiBrief: cameraAngleBrief(a),
+      rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
+    },
+  });
+}
+for (const p of poseGuides) {
+  add('poses', p.id, p.titleJa, p.definition, 'draft', p, {
+    category: p.categoryId,
+    guide: poseGuide(p) || undefined,
+    keywords: [
+      p.titleEn,
+      ...(p.aliases || []),
+      labels[p.categoryId],
+      p.whyItWorks,
+      p.changed,
+      ...(p.useCases || []),
+      ...(p.aiPromptSpec?.primaryTokens || []),
+      ...(p.aiPromptSpec?.avoidTokens || []),
+    ],
+    data: {
+      ...p,
+      aiBrief: poseBrief(p),
       rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
     },
   });

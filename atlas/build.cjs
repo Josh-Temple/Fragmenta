@@ -18,6 +18,7 @@ const { retiredRedirects } = require('../scripts/composition/curated36.cjs');
 const { styleArt } = require('./style-art.cjs');
 const { patternArt } = require('./pattern-art.cjs');
 const { angleThumb, anglesPosterSvg } = require('./angle-art.cjs');
+const { poseThumb, posesPosterSvg } = require('./pose-art.cjs');
 const origin = 'https://fragmenta-6ke.pages.dev';
 function materialize(template, emit) {
   const paths = [];
@@ -158,6 +159,7 @@ function materialize(template, emit) {
             height: 200,
           });
       if (item.section === 'angles') svg = angleThumb(item.record);
+      if (item.section === 'poses') svg = poseThumb(item.record);
       if (item.section === 'styles') svg = styleArt(item.record);
       if (item.section === 'browse') svg = patternArt(item.id);
       emit(item.artwork.slice(1), svg);
@@ -172,6 +174,7 @@ function materialize(template, emit) {
   }
   for (const [id, svg] of Object.entries(poster)) emit('art/home/' + id + '.svg', svg);
   emit('art/home/angles.svg', anglesPosterSvg);
+  emit('art/home/poses.svg', posesPosterSvg);
   emit('catalog/index/search.json', JSON.stringify(items.map(indexRow)));
   emit(
     'catalog/filters.json',
