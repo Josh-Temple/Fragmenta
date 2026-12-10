@@ -768,11 +768,50 @@ const woodblockExamples = {
 
 const poster = {
   composition: svg(
-    '<path d="M-20 217 176 -12h54L59 214Zm124-9L280-12h29L144 213Z" fill="' +
+    '<rect x="200" y="0" width="100" height="152" fill="' +
+      mist +
+      '" opacity="0.52"/>' +
+      '<rect x="0" y="152" width="300" height="48" fill="' +
+      mist +
+      '" opacity="0.45"/>' +
+      '<polygon points="0,200 132,138 244,138 300,200" fill="' +
+      stone +
+      '" opacity="0.34"/>' +
+      '<polygon points="0,18 96,64 96,152 0,188" fill="' +
       ink +
-      '"/><circle cx="106" cy="57" r="36" fill="' +
+      '"/>' +
+      '<polygon points="96,64 134,82 134,138 96,152" fill="' +
+      graphite +
+      '"/>' +
+      '<rect x="258" y="34" width="22" height="118" fill="' +
+      graphite +
+      '"/>' +
+      '<g fill="none" stroke="' +
+      stone +
+      '" stroke-width="0.9" opacity="0.65">' +
+      '<line x1="100" y1="0" x2="100" y2="200"/>' +
+      '<line x1="200" y1="0" x2="200" y2="200"/>' +
+      '<line x1="0" y1="66.7" x2="300" y2="66.7"/>' +
+      '<line x1="0" y1="133.3" x2="300" y2="133.3"/>' +
+      '</g>' +
+      '<circle cx="200" cy="86" r="22" fill="' +
       red +
-      '"/>',
+      '"/>' +
+      '<g fill="none" stroke="' +
+      cobalt +
+      '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.88">' +
+      '<line x1="0" y1="18" x2="200" y2="86"/>' +
+      '<line x1="0" y1="188" x2="200" y2="86"/>' +
+      '<line x1="300" y1="24" x2="200" y2="86"/>' +
+      '<line x1="300" y1="190" x2="200" y2="86"/>' +
+      '</g>' +
+      '<g fill="none" stroke="' +
+      cobalt +
+      '" stroke-width="1.8" stroke-linecap="square">' +
+      '<path d="M24 32V18h14M276 32V18h-14M24 168v14h14M276 168v14h-14"/>' +
+      '<circle cx="200" cy="86" r="30" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<path d="M192 86h-6M214 86h-6M200 78v-6M200 100v-6" stroke-width="1.4"/>' +
+      '</g>',
   ),
   styles: svg(
     '<path d="M80 200V77a70 70 0 0 1 140 0v123" fill="' +
