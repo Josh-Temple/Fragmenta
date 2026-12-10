@@ -6,7 +6,7 @@ const { spawnSync } = require('node:child_process');
 const { renderIndex } = require('./knowledge-render.cjs');
 const root = path.resolve(__dirname, '..');
 const original = JSON.parse(fs.readFileSync(path.join(root, 'data/content-ideas.json'), 'utf8'));
-const required = ['scripts/check-content-ideas.cjs','scripts/knowledge-render.cjs','scripts/knowledge-baseline.json','data/design-styles.ts','data/definitions.tsx','data/patterns/practical-patterns.tsx'];
+const required = ['scripts/check-content-ideas.cjs','scripts/knowledge-render.cjs','scripts/knowledge-baseline.json','data/design-styles.ts','data/definitions.tsx','data/patterns/practical-patterns.tsx','data/patterns/planned-batch-a.tsx'];
 const cases = [
   ['removed draft', d => { delete d.ideas.find(x => x.id === 'idea-visual-history-01').editorial; }, 'Baseline draft removed'],
   ['overwritten draft', d => { d.ideas.find(x => x.id === 'idea-visual-history-01').editorial.summary = '意図しない上書き'; }, 'Baseline draft changed'],
