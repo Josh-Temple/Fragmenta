@@ -9,8 +9,9 @@ const {
   indexRow,
   itemJson,
   exportPath,
+  promptBuilderPayload,
 } = require('./catalog.cjs');
-const { header, footer, home, listing } = require('./views.cjs');
+const { header, footer, home, listing, promptBuilder } = require('./views.cjs');
 const { detail, diagram, island, json } = require('./details.cjs');
 const { poster, covers, woodblockExamples } = require('./art.cjs');
 const { toSvg } = require('../scripts/composition/render.cjs');
@@ -187,6 +188,13 @@ function materialize(template, emit) {
       labels,
     }),
   );
+  emit('catalog/prompt-builder.json', JSON.stringify(promptBuilderPayload()));
+  page(
+    '/prompt-builder',
+    '3軸プロンプト・コンボビルダー',
+    '構図（36件）× カメラ・アングル（24件）× ポーズ・所作（24件）を組み合わせて静止画・動画生成AI向けプロンプトを合成するインタラクティブ・ビルダー。',
+    promptBuilder(),
+  );
   page('/search', '横断検索', '図鑑・ツール・企画を、名前や用途で横断検索。', listing('search'), {
     noindex: true,
   });
@@ -215,7 +223,7 @@ function materialize(template, emit) {
   emit(
     'llms.txt',
     llms.replaceAll('/#/', '/') +
-      '\n## 正規URLと項目単位の配布\n- 全項目の索引: /catalog/index/search.json\n- サイトマップ: /sitemap.xml\n- UIパターン一覧の別名: /ui （正規URL /browse へ転送）\n- 各項目のHTMLにJSONのalternateリンクがあります。publicationStatusは掲載状態、reviewStatus・evidenceStatusは編集上の検証状況です。利用条件は各項目と /licenses を参照してください。\n',
+      '\n## 正規URLと項目単位の配布\n- 全項目の索引: /catalog/index/search.json\n- 3軸プロンプト・コンボビルダー: /prompt-builder （3軸JSON: /catalog/prompt-builder.json）\n- サイトマップ: /sitemap.xml\n- UIパターン一覧の別名: /ui （正規URL /browse へ転送）\n- 各項目のHTMLにJSONのalternateリンクがあります。publicationStatusは掲載状態、reviewStatus・evidenceStatusは編集上の検証状況です。利用条件は各項目と /licenses を参照してください。\n',
   );
   const compositionCaseRedirects = items
     .filter((i) => i.section === 'composition')

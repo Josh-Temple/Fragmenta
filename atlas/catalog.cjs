@@ -242,7 +242,67 @@ function itemJson(item) {
     licenses: '/licenses',
   };
 }
+function compactAxisItem(section, g) {
+  const spec = g.aiPromptSpec || {};
+  return {
+    id: g.id,
+    titleJa: g.titleJa,
+    titleEn: g.titleEn,
+    categoryId: g.categoryId,
+    definition: g.definition,
+    path: '/' + section + '/' + g.id,
+    aiInstruction: g.aiInstruction || '',
+    relatedCompositionIds: g.relatedCompositionIds || [],
+    relatedAngleIds: g.relatedAngleIds || [],
+    aiPromptSpec: {
+      primaryTokens: spec.primaryTokens || [],
+      modifiers: {
+        lens: spec.modifiers?.lens || [],
+        lighting: spec.modifiers?.lighting || [],
+        motion: spec.modifiers?.motion || [],
+      },
+      avoidTokens: spec.avoidTokens || [],
+      negativeHints: spec.negativeHints || [],
+      templates: {
+        stillEn: spec.templates?.stillEn || '',
+        videoEn: spec.templates?.videoEn || '',
+        jaGuide: spec.templates?.jaGuide || '',
+      },
+      pairings: {
+        compositionIds: spec.pairings?.compositionIds || [],
+        angleIds: spec.pairings?.angleIds || [],
+        poseIds: spec.pairings?.poseIds || [],
+      },
+    },
+  };
+}
+function promptBuilderPayload() {
+  return {
+    version: '1.0',
+    axes: {
+      composition: {
+        labelJa: '構図',
+        labelEn: 'Composition',
+        categories: compositionCategories.map(({ id, label }) => ({ id, label })),
+        items: compositionGuides.map((g) => compactAxisItem('composition', g)),
+      },
+      angles: {
+        labelJa: 'カメラ・アングル',
+        labelEn: 'Camera & Angle',
+        categories: cameraAngleCategories.map(({ id, label }) => ({ id, label })),
+        items: cameraAngleGuides.map((g) => compactAxisItem('angles', g)),
+      },
+      poses: {
+        labelJa: 'ポーズ・所作',
+        labelEn: 'Pose & Gesture',
+        categories: poseCategories.map(({ id, label }) => ({ id, label })),
+        items: poseGuides.map((g) => compactAxisItem('poses', g)),
+      },
+    },
+  };
+}
 module.exports = {
+  promptBuilderPayload,
   sections,
   items,
   byPath,

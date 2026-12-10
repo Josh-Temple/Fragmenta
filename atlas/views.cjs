@@ -1,5 +1,5 @@
 const { escape: e, link, para, mark, crumbs, statuses } = require('./html.mjs');
-const { sections, items, labels, compositionPurposes, byId, indexRow } = require('./catalog.cjs');
+const { sections, items, labels, compositionPurposes, byId, indexRow, promptBuilderPayload } = require('./catalog.cjs');
 const { results } = require('./list.mjs');
 const names = Object.entries(sections);
 const searchIcon =
@@ -12,6 +12,7 @@ function header(path) {
     ['/composition', '構図'],
     ['/angles', 'アングル'],
     ['/poses', 'ポーズ'],
+    ['/prompt-builder', 'ビルダー'],
     ['/styles', 'スタイル'],
     ['/browse', 'UI'],
     ['/tools', 'ツール'],
@@ -41,7 +42,7 @@ function header(path) {
   );
 }
 const footer =
-  '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/browse">UIパターン</a><a href="/">展示室</a><a href="/composition">構図</a><a href="/angles">アングル</a><a href="/poses">ポーズ</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form></dialog>';
+  '<footer class="quiet-footer"><a href="/">Fragmenta<span>.</span></a><nav aria-label="資料"><a href="/prompt-builder">3軸ビルダー</a><a href="/collections">コレクション</a><a href="/guide">使い方</a><a href="/licenses">権利・利用条件</a><a href="/llms.txt">AI向け索引</a></nav></footer><nav class="mobile-nav" aria-label="モバイル操作"><a href="/browse">UIパターン</a><a href="/">展示室</a><a href="/composition">構図</a><a href="/angles">アングル</a><a href="/poses">ポーズ</a><a href="/styles">スタイル</a><a href="/search" data-search>検索</a><a href="/tools">ツール</a></nav><dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">図鑑を横断検索</h2><form method="dialog"><button class="close" aria-label="検索を閉じる">Esc ×</button></form></div><form action="/search" role="search"><label for="dialog-q">名称・ID・用途・キーワード</label><div class="input-row"><input type="search" name="q" id="dialog-q" placeholder="三分割法、Swiss、文字の余白、C-001"><button>検索</button></div></form></dialog>';
 function home() {
   const groups = [
     ['composition', '36件 · 比較模式図72点 ＋ 作例36点', 'draft'],
@@ -90,6 +91,9 @@ function home() {
       )
       .join('') +
     '</div></section><nav class="home-index" aria-label="ツールと知識台帳">' +
+    '<a class="index-cell" href="/prompt-builder"><span><small lang="en">3-Axis Prompt Builder</small><strong>3軸プロンプトビルダー</strong><em>構図36 × アングル24 × ポーズ24</em></span>' +
+    mark('tool', false) +
+    '</a>' +
     '<a class="index-cell" href="/tools"><span><small lang="en">Tools</small><strong>実用ツール</strong><em>公開2件 ＋ 企画10件</em></span>' +
     mark('tool', false) +
     '</a>' +
@@ -136,14 +140,17 @@ function listing(section, page = 1) {
     '</form></div>';
   const addons = {
     composition: [
+      ['/prompt-builder', '3軸プロンプト・コンボビルダーで組み合わせる'],
       ['/angles', 'カメラ・アングル図鑑（24件）'],
       ['/poses', 'ポーズ・所作図鑑（24件）'],
     ],
     angles: [
+      ['/prompt-builder', '3軸プロンプト・コンボビルダーで組み合わせる'],
       ['/composition', '構図図鑑（36件）'],
       ['/poses', 'ポーズ・所作図鑑（24件）'],
     ],
     poses: [
+      ['/prompt-builder', '3軸プロンプト・コンボビルダーで組み合わせる'],
       ['/composition', '構図図鑑（36件）'],
       ['/angles', 'カメラ・アングル図鑑（24件）'],
     ],
@@ -151,7 +158,7 @@ function listing(section, page = 1) {
       ['/collections', '用途別コレクション（4種）'],
       ['/upcoming', 'UIパターンの企画（12件）'],
     ],
-    tools: [['/tools/upcoming', 'ツールの企画一覧（10件）']],
+    tools: [['/prompt-builder', '3軸プロンプト・コンボビルダー（構図 × アングル × ポーズ）'], ['/tools/upcoming', 'ツールの企画一覧（10件）']],
     knowledge: [['/composition', '構図の比較図鑑（36件）']],
   };
   const catStrip =
@@ -281,4 +288,143 @@ function listing(section, page = 1) {
     '</div>'
   );
 }
-module.exports = { header, footer, home, listing };
+
+const PROMPT_BUILDER_PRESETS = [
+  {
+    id: 'dramatic-low',
+    label: 'ドラマチック見上げポートレート',
+    c: 'C-006',
+    a: 'A-008',
+    p: 'P-003',
+    s: 'a lone hero standing on a windswept rooftop at dusk',
+  },
+  {
+    id: 'quiet-back',
+    label: '静謐な余白と後ろ姿',
+    c: 'C-014',
+    a: 'A-016',
+    p: 'P-007',
+    s: 'a lone traveler in a rain-soaked neon alley',
+  },
+  {
+    id: 'dynamic-aerial',
+    label: '躍動アクション俯瞰',
+    c: 'C-005',
+    a: 'A-010',
+    p: 'P-015',
+    s: 'a rooftop runner vaulting across city skylights',
+  },
+  {
+    id: 'cinematic-thirds',
+    label: '三分割シネマティックポートレート',
+    c: 'C-001',
+    a: 'A-022',
+    p: 'P-001',
+    s: 'a designer pausing beside a sunlit studio window',
+  },
+  {
+    id: 'wide-reach',
+    label: '迫力の広角リーチ',
+    c: 'C-056',
+    a: 'A-019',
+    p: 'P-016',
+    s: 'a street dancer reaching toward the camera under subway lights',
+  },
+];
+function axisSelectOptions(axis) {
+  const byCat = new Map(axis.categories.map((cat) => [cat.id, []]));
+  for (const item of axis.items) {
+    if (!byCat.has(item.categoryId)) byCat.set(item.categoryId, []);
+    byCat.get(item.categoryId).push(item);
+  }
+  return (
+    '<option value="">指定なし</option>' +
+    axis.categories
+      .map((cat) => {
+        const list = byCat.get(cat.id) || [];
+        if (!list.length) return '';
+        return (
+          '<optgroup label="' +
+          e(cat.label) +
+          '">' +
+          list
+            .map(
+              (item) =>
+                '<option value="' +
+                e(item.id) +
+                '">' +
+                e(item.id + ' ' + item.titleJa + '（' + item.titleEn + '）') +
+                '</option>',
+            )
+            .join('') +
+          '</optgroup>'
+        );
+      })
+      .join('')
+  );
+}
+function promptBuilder() {
+  const payload = promptBuilderPayload();
+  const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+  const presetsHtml = PROMPT_BUILDER_PRESETS.map(
+    (pr) =>
+      '<button type="button" class="pb-preset-btn" data-pb-preset="' +
+      e(pr.id) +
+      '" data-c="' +
+      e(pr.c) +
+      '" data-a="' +
+      e(pr.a) +
+      '" data-p="' +
+      e(pr.p) +
+      '" data-s="' +
+      e(pr.s) +
+      '">' +
+      e(pr.label) +
+      '</button>',
+  ).join('');
+  return (
+    '<div class="pb-page" data-prompt-builder>' +
+    crumbs([['展示室', '/'], ['3軸プロンプト・コンボビルダー']]) +
+    '<div class="title-row"><div class="title-main"><p class="eyebrow" lang="en">3-Axis AI Prompt Combo Builder</p><h1>3軸プロンプト・コンボビルダー</h1></div><div class="title-meta"><span class="count">構図 36 × アングル 24 × ポーズ 24</span></div></div>' +
+    '<p class="catalog-note">構図・カメラアングル・ポーズの3軸を組み合わせて、重複語彙を整理した静止画／動画生成AI向けプロンプトと破綻防止ガードを即座に合成できます。</p>' +
+    '<section class="pb-presets" aria-label="おすすめプリセット"><span class="pb-presets-label">1タップ・プリセット</span><div class="pb-preset-list">' +
+    presetsHtml +
+    '<button type="button" class="pb-preset-btn pb-reset-btn" data-pb-reset>リセット</button>' +
+    '</div></section>' +
+    '<noscript><p class="noscript-note">コンボビルダーのリアルタイム合成にはJavaScriptが必要です。各図鑑ページから個別のプロンプト語彙を参照できます。</p></noscript>' +
+    '<div class="pb-layout">' +
+    '<div class="pb-controls">' +
+    '<section class="pb-card pb-subject-box" aria-labelledby="pb-subject-label"><div class="pb-card-head"><label id="pb-subject-label" for="pb-subject">被写体・シーン（任意）</label><span class="pb-card-sub">英語推奨・空欄でも生成可</span></div><div class="pb-input-wrap"><input id="pb-subject" type="text" placeholder="例: a lone traveler in a rain-soaked neon alley" autocomplete="off"><button type="button" class="pb-clear-input" id="pb-subject-clear" aria-label="被写体をクリア" hidden>×</button></div></section>' +
+    '<section class="pb-card pb-axis-card" data-pb-axis="composition" aria-labelledby="pb-comp-label"><div class="pb-card-head"><label id="pb-comp-label" for="pb-comp"><span class="pb-axis-tag" lang="en">AXIS 1</span> 構図</label><span class="pb-card-sub">C-001〜 · 36件</span></div><select id="pb-comp" class="pb-select">' +
+    axisSelectOptions(payload.axes.composition) +
+    '</select><div class="pb-axis-meta" id="pb-comp-meta"></div><div class="pb-pairings" id="pb-comp-pairings" hidden></div></section>' +
+    '<section class="pb-card pb-axis-card" data-pb-axis="angles" aria-labelledby="pb-angle-label"><div class="pb-card-head"><label id="pb-angle-label" for="pb-angle"><span class="pb-axis-tag" lang="en">AXIS 2</span> カメラ・アングル</label><span class="pb-card-sub">A-001〜 · 24件</span></div><select id="pb-angle" class="pb-select">' +
+    axisSelectOptions(payload.axes.angles) +
+    '</select><div class="pb-axis-meta" id="pb-angle-meta"></div><div class="pb-pairings" id="pb-angle-pairings" hidden></div></section>' +
+    '<section class="pb-card pb-axis-card" data-pb-axis="poses" aria-labelledby="pb-pose-label"><div class="pb-card-head"><label id="pb-pose-label" for="pb-pose"><span class="pb-axis-tag" lang="en">AXIS 3</span> ポーズ・所作</label><span class="pb-card-sub">P-001〜 · 24件</span></div><select id="pb-pose" class="pb-select">' +
+    axisSelectOptions(payload.axes.poses) +
+    '</select><div class="pb-axis-meta" id="pb-pose-meta"></div><div class="pb-pairings" id="pb-pose-pairings" hidden></div></section>' +
+    '</div>' +
+    '<div class="pb-output-col">' +
+    '<section class="pb-card pb-output-card" aria-labelledby="pb-output-heading"><div class="pb-output-head"><h2 id="pb-output-heading">統合プロンプト出力</h2><div class="seg-group pb-mode-group" role="group" aria-label="出力モード"><button type="button" data-pb-mode="still" aria-pressed="true">静止画EN</button><button type="button" data-pb-mode="video" aria-pressed="false">動画EN</button><button type="button" data-pb-mode="tokens" aria-pressed="false">英語語彙のみ</button><button type="button" data-pb-mode="ja" aria-pressed="false">日本語構成メモ</button></div></div>' +
+    '<div class="pb-summary-pills" id="pb-summary-pills"></div>' +
+    '<pre class="ai-preview pb-preview" id="pb-output" lang="en">上のプリセット、または構図・アングル・ポーズを選択すると、統合プロンプトがここに表示されます。</pre>' +
+    '<div class="pb-actions"><button class="action pb-primary-btn" type="button" id="pb-copy-btn">プロンプトをコピー</button><button class="action" type="button" id="pb-copy-url-btn">URLをコピー</button><span class="copy-status" id="pb-copy-status" role="status" aria-live="polite"></span></div>' +
+    '</section>' +
+    '<section class="pb-card pb-warnings-card" id="pb-warnings" aria-labelledby="pb-warnings-heading"><h2 id="pb-warnings-heading">品質チェック・破綻防止</h2><div class="pb-warning-block"><h3>避けるべき曖昧語（Avoid）</h3><div class="prompt-chips" id="pb-avoid-chips"><span class="pb-empty-note">項目を選択すると表示されます。</span></div></div><div class="pb-warning-block"><div class="pb-warning-head"><h3>破綻防止ガード（Guard / Negative Hints）</h3><button type="button" class="pb-mini-btn" id="pb-copy-guard-btn" hidden>ガード語彙をコピー</button></div><div class="prompt-chips" id="pb-guard-chips"><span class="pb-empty-note">項目を選択すると表示されます。</span></div></div></section>' +
+    '</div>' +
+    '</div>' +
+    '<nav class="article-links" aria-label="3軸図鑑へ戻る">' +
+    link('/composition', '構図図鑑（36件） →') +
+    link('/angles', 'カメラ・アングル図鑑（24件） →') +
+    link('/poses', 'ポーズ・所作図鑑（24件） →') +
+    link('/tools', '実用ツール一覧 →') +
+    '</nav>' +
+    '<script type="application/json" id="prompt-builder-data">' +
+    safeJson +
+    '</script>' +
+    '</div>'
+  );
+}
+
+module.exports = { header, footer, home, listing, promptBuilder };

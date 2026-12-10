@@ -488,6 +488,476 @@ function keyboardNavigation() {
   window.addEventListener('pageshow', restore);
   restore();
 }
+
+function injectComboBuilderLink() {
+  const m = /^\/(composition|angles|poses)\/([CAP]-\d{3})$/.exec(location.pathname);
+  if (!m) return;
+  const actions = $('.sheet-actions');
+  if (!actions || $('.pb-jump-btn', actions)) return;
+  const param = m[1] === 'composition' ? 'c' : m[1] === 'angles' ? 'a' : 'p';
+  const a = document.createElement('a');
+  a.className = 'action pb-jump-btn';
+  a.href = '/prompt-builder?' + param + '=' + encodeURIComponent(m[2]);
+  a.textContent = 'コンボビルダーで開く →';
+  actions.appendChild(a);
+}
+function promptBuilder() {
+  const root = $('[data-prompt-builder]');
+  if (!root) return;
+  const payload = data('#prompt-builder-data');
+  if (!payload?.axes) return;
+  const maps = {
+    composition: new Map(payload.axes.composition.items.map((x) => [x.id, x])),
+    angles: new Map(payload.axes.angles.items.map((x) => [x.id, x])),
+    poses: new Map(payload.axes.poses.items.map((x) => [x.id, x])),
+  };
+  const els = {
+    subject: $('#pb-subject', root),
+    subjectClear: $('#pb-subject-clear', root),
+    comp: $('#pb-comp', root),
+    angle: $('#pb-angle', root),
+    pose: $('#pb-pose', root),
+    compMeta: $('#pb-comp-meta', root),
+    angleMeta: $('#pb-angle-meta', root),
+    poseMeta: $('#pb-pose-meta', root),
+    compPairings: $('#pb-comp-pairings', root),
+    anglePairings: $('#pb-angle-pairings', root),
+    posePairings: $('#pb-pose-pairings', root),
+    summaryPills: $('#pb-summary-pills', root),
+    output: $('#pb-output', root),
+    copyBtn: $('#pb-copy-btn', root),
+    copyUrlBtn: $('#pb-copy-url-btn', root),
+    copyGuardBtn: $('#pb-copy-guard-btn', root),
+    copyStatus: $('#pb-copy-status', root),
+    avoidChips: $('#pb-avoid-chips', root),
+    guardChips: $('#pb-guard-chips', root),
+    modeBtns: all('[data-pb-mode]', root),
+    presetBtns: all('[data-pb-preset]', root),
+    resetBtn: $('[data-pb-reset]', root),
+  };
+  const validModes = new Set(['still', 'video', 'tokens', 'ja']);
+  const state = { c: '', a: '', p: '', s: '', mode: 'still' };
+
+  function normalizeToken(raw) {
+    return String(raw || '').trim().replace(/\s+/g, ' ');
+  }
+  function dedupeTokens(list) {
+    const out = [];
+    const seen = [];
+    for (const raw of list) {
+      const clean = normalizeToken(raw);
+      if (!clean) continue;
+      const lower = clean.toLowerCase();
+      if (seen.some((prev) => prev === lower || prev.includes(lower))) continue;
+      const subsumedIdx = seen.findIndex((prev) => lower.includes(prev));
+      if (subsumedIdx !== -1) {
+        out[subsumedIdx] = clean;
+        seen[subsumedIdx] = lower;
+      } else {
+        out.push(clean);
+        seen.push(lower);
+      }
+    }
+    return out;
+  }
+  function fillTemplate(tpl, subject) {
+    let text = String(tpl || '');
+    const subj = normalizeToken(subject);
+    if (subj) {
+      text = text.replaceAll('{subject}', subj);
+      if (/\b(in|on|at|beside|under|inside|against|through|across|near)\b/i.test(subj)) {
+        text = text
+          .replace(/\s+(?:in|inside|within|across|against)\s+(?:vast\s+)?\{setting\}/gi, '')
+          .replace(/of\s+\{setting\},\s*/gi, '')
+          .replaceAll('{setting}', 'the surrounding environment');
+      } else {
+        text = text.replaceAll('{setting}', 'an atmospheric environment');
+      }
+    } else {
+      text = text
+        .replaceAll('{subject}', 'the subject')
+        .replaceAll('{setting}', 'an atmospheric environment');
+    }
+    return text.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+  }
+  function buildCombined() {
+    const comp = maps.composition.get(state.c) || null;
+    const angle = maps.angles.get(state.a) || null;
+    const pose = maps.poses.get(state.p) || null;
+    const active = [comp, angle, pose].filter(Boolean);
+    const subj = normalizeToken(state.s);
+    if (!active.length) {
+      return {
+        text: '上のプリセット、または構図・アングル・ポーズの少なくとも1軸を選ぶと、統合プロンプトがここに生成されます。',
+        lang: 'ja',
+        empty: true,
+        avoid: [],
+        guard: [],
+      };
+    }
+    const ordered = [angle, pose, comp].filter(Boolean);
+    const primary = dedupeTokens(ordered.flatMap((x) => x.aiPromptSpec?.primaryTokens || []));
+    const lens =
+      angle?.aiPromptSpec?.modifiers?.lens?.[0] ||
+      comp?.aiPromptSpec?.modifiers?.lens?.[0] ||
+      pose?.aiPromptSpec?.modifiers?.lens?.[0] ||
+      '';
+    const lighting = dedupeTokens(
+      ordered.flatMap((x) => x.aiPromptSpec?.modifiers?.lighting || []),
+    ).slice(0, 2);
+    const motion = dedupeTokens(
+      [angle, comp, pose]
+        .filter(Boolean)
+        .flatMap((x) => x.aiPromptSpec?.modifiers?.motion || []),
+    );
+    const avoid = dedupeTokens(active.flatMap((x) => x.aiPromptSpec?.avoidTokens || []));
+    const guard = dedupeTokens(active.flatMap((x) => x.aiPromptSpec?.negativeHints || []));
+
+    let text = '';
+    let lang = 'en';
+    if (state.mode === 'still') {
+      if (active.length === 1 && active[0].aiPromptSpec?.templates?.stillEn) {
+        const base = fillTemplate(active[0].aiPromptSpec.templates.stillEn, subj);
+        const extras = dedupeTokens([lens, ...lighting]).filter(
+          (tok) => !base.toLowerCase().includes(tok.toLowerCase()),
+        );
+        text = extras.length ? base + ', ' + extras.join(', ') : base;
+      } else {
+        const parts = dedupeTokens([subj, ...primary, lens, ...lighting]);
+        text = parts.join(', ');
+      }
+    } else if (state.mode === 'video') {
+      if (active.length === 1 && active[0].aiPromptSpec?.templates?.videoEn) {
+        const base = fillTemplate(active[0].aiPromptSpec.templates.videoEn, subj);
+        const extras = dedupeTokens([...motion, lens, ...lighting]).filter(
+          (tok) => !base.toLowerCase().includes(tok.toLowerCase()),
+        );
+        text = extras.length ? base + ', ' + extras.join(', ') : base;
+      } else {
+        const parts = dedupeTokens([
+          subj,
+          ...primary,
+          ...motion,
+          lens,
+          ...lighting,
+          'smooth continuous cinematic motion',
+        ]);
+        text = parts.join(', ');
+      }
+    } else if (state.mode === 'tokens') {
+      text = dedupeTokens([subj, ...primary, lens, ...lighting, ...motion]).join(', ');
+    } else {
+      lang = 'ja';
+      const lines = [];
+      if (subj) lines.push('【被写体】' + subj);
+      if (comp) {
+        lines.push(
+          '【構図】' +
+            comp.id +
+            ' ' +
+            comp.titleJa +
+            '（' +
+            comp.titleEn +
+            '）\n  ' +
+            comp.aiInstruction +
+            (comp.aiPromptSpec?.templates?.jaGuide
+              ? '\n  要点: ' + comp.aiPromptSpec.templates.jaGuide
+              : ''),
+        );
+      }
+      if (angle) {
+        lines.push(
+          '【カメラ・アングル】' +
+            angle.id +
+            ' ' +
+            angle.titleJa +
+            '（' +
+            angle.titleEn +
+            '）\n  ' +
+            angle.aiInstruction +
+            (angle.aiPromptSpec?.templates?.jaGuide
+              ? '\n  要点: ' + angle.aiPromptSpec.templates.jaGuide
+              : ''),
+        );
+      }
+      if (pose) {
+        lines.push(
+          '【ポーズ・所作】' +
+            pose.id +
+            ' ' +
+            pose.titleJa +
+            '（' +
+            pose.titleEn +
+            '）\n  ' +
+            pose.aiInstruction +
+            (pose.aiPromptSpec?.templates?.jaGuide
+              ? '\n  要点: ' + pose.aiPromptSpec.templates.jaGuide
+              : ''),
+        );
+      }
+      if (avoid.length) lines.push('【避けるべき曖昧語】' + avoid.join(' / '));
+      if (guard.length) lines.push('【破綻防止ガード】' + guard.join(' / '));
+      text = lines.join('\n\n');
+    }
+    return { text, lang, empty: false, avoid, guard };
+  }
+
+  function renderAxisMeta(container, item) {
+    if (!container) return;
+    if (!item) {
+      container.innerHTML = '';
+      return;
+    }
+    container.innerHTML =
+      '<p class="pb-axis-def">' +
+      e(item.definition) +
+      '</p><a class="sheet-jump" href="' +
+      e(item.path) +
+      '">' +
+      e(item.id + ' ' + item.titleJa) +
+      ' の図鑑を見る ↗</a>';
+  }
+
+  function renderPairings(container, axisKey, candidateIds, selectedId, headingText) {
+    if (!container) return;
+    const map = maps[axisKey];
+    const unique = [...new Set(candidateIds)].filter((id) => map.has(id)).slice(0, 6);
+    if (!unique.length) {
+      container.hidden = true;
+      container.innerHTML = '';
+      return;
+    }
+    container.hidden = false;
+    container.innerHTML =
+      '<span class="pb-pair-label">' +
+      e(headingText) +
+      '</span><div class="pb-pair-chips">' +
+      unique
+        .map((id) => {
+          const item = map.get(id);
+          const active = id === selectedId;
+          return (
+            '<button type="button" class="pb-pair-chip" data-pb-pick-axis="' +
+            e(axisKey) +
+            '" data-pb-pick-id="' +
+            e(id) +
+            '" aria-pressed="' +
+            String(active) +
+            '">' +
+            e(id + ' ' + item.titleJa) +
+            '</button>'
+          );
+        })
+        .join('') +
+      '</div>';
+  }
+
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (state.c) params.set('c', state.c);
+    if (state.a) params.set('a', state.a);
+    if (state.p) params.set('p', state.p);
+    if (state.mode && state.mode !== 'still') params.set('mode', state.mode);
+    if (normalizeToken(state.s)) params.set('s', normalizeToken(state.s));
+    const url = '/prompt-builder' + (params.size ? '?' + params.toString() : '');
+    history.replaceState({}, '', url);
+  }
+
+  function render(shouldSyncUrl = false) {
+    if (els.comp) els.comp.value = state.c;
+    if (els.angle) els.angle.value = state.a;
+    if (els.pose) els.pose.value = state.p;
+    if (els.subject && els.subject.value !== state.s) els.subject.value = state.s;
+    if (els.subjectClear) els.subjectClear.hidden = !state.s;
+
+    els.modeBtns.forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.pbMode === state.mode)),
+    );
+    els.presetBtns.forEach((b) => {
+      const matches = b.dataset.c === state.c && b.dataset.a === state.a && b.dataset.p === state.p;
+      b.setAttribute('aria-pressed', String(matches));
+    });
+
+    const comp = maps.composition.get(state.c) || null;
+    const angle = maps.angles.get(state.a) || null;
+    const pose = maps.poses.get(state.p) || null;
+
+    renderAxisMeta(els.compMeta, comp);
+    renderAxisMeta(els.angleMeta, angle);
+    renderAxisMeta(els.poseMeta, pose);
+
+    const recComp = [
+      ...(angle?.aiPromptSpec?.pairings?.compositionIds || []),
+      ...(angle?.relatedCompositionIds || []),
+      ...(pose?.aiPromptSpec?.pairings?.compositionIds || []),
+      ...(pose?.relatedCompositionIds || []),
+    ];
+    const recAngle = [
+      ...(comp?.aiPromptSpec?.pairings?.angleIds || []),
+      ...(pose?.aiPromptSpec?.pairings?.angleIds || []),
+      ...(pose?.relatedAngleIds || []),
+    ];
+    const recPose = [
+      ...(comp?.aiPromptSpec?.pairings?.poseIds || []),
+      ...(angle?.aiPromptSpec?.pairings?.poseIds || []),
+    ];
+
+    renderPairings(els.compPairings, 'composition', recComp, state.c, '相性の良い構図');
+    renderPairings(els.anglePairings, 'angles', recAngle, state.a, '相性の良いアングル');
+    renderPairings(els.posePairings, 'poses', recPose, state.p, '相性の良いポーズ');
+
+    if (els.summaryPills) {
+      const pills = [
+        comp ? '<span class="pb-pill"><b>構図</b> ' + e(comp.id + ' ' + comp.titleJa) + '</span>' : '',
+        angle
+          ? '<span class="pb-pill"><b>アングル</b> ' + e(angle.id + ' ' + angle.titleJa) + '</span>'
+          : '',
+        pose ? '<span class="pb-pill"><b>ポーズ</b> ' + e(pose.id + ' ' + pose.titleJa) + '</span>' : '',
+      ].filter(Boolean);
+      els.summaryPills.innerHTML = pills.join('');
+    }
+
+    const res = buildCombined();
+    if (els.output) {
+      els.output.textContent = res.text;
+      els.output.lang = res.lang;
+      els.output.dataset.empty = String(res.empty);
+    }
+    if (els.copyBtn) els.copyBtn.disabled = res.empty;
+    if (els.avoidChips) {
+      els.avoidChips.innerHTML = res.avoid.length
+        ? res.avoid.map((t) => '<span class="prompt-chip prompt-chip-avoid" lang="en">' + e(t) + '</span>').join('')
+        : '<span class="pb-empty-note">項目を選択すると表示されます。</span>';
+    }
+    if (els.guardChips) {
+      els.guardChips.innerHTML = res.guard.length
+        ? res.guard.map((t) => '<span class="prompt-chip prompt-chip-guard" lang="en">' + e(t) + '</span>').join('')
+        : '<span class="pb-empty-note">項目を選択すると表示されます。</span>';
+    }
+    if (els.copyGuardBtn) {
+      els.copyGuardBtn.hidden = !res.guard.length;
+      els.copyGuardBtn.dataset.guardText = res.guard.join(', ');
+    }
+    if (shouldSyncUrl) syncUrl();
+  }
+
+  async function copyText(text, successMsg, fallbackEl) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (els.copyStatus) els.copyStatus.textContent = successMsg;
+    } catch {
+      if (fallbackEl) {
+        const r = document.createRange();
+        r.selectNodeContents(fallbackEl);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      }
+      if (els.copyStatus) els.copyStatus.textContent = 'テキストを選択しました。手動でコピーできます。';
+    }
+  }
+
+  els.comp?.addEventListener('change', () => {
+    state.c = els.comp.value;
+    if (els.copyStatus) els.copyStatus.textContent = '';
+    render(true);
+  });
+  els.angle?.addEventListener('change', () => {
+    state.a = els.angle.value;
+    if (els.copyStatus) els.copyStatus.textContent = '';
+    render(true);
+  });
+  els.pose?.addEventListener('change', () => {
+    state.p = els.pose.value;
+    if (els.copyStatus) els.copyStatus.textContent = '';
+    render(true);
+  });
+  els.subject?.addEventListener('input', () => {
+    state.s = els.subject.value;
+    if (els.copyStatus) els.copyStatus.textContent = '';
+    render(true);
+  });
+  els.subjectClear?.addEventListener('click', () => {
+    state.s = '';
+    if (els.subject) els.subject.focus();
+    render(true);
+  });
+  els.modeBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.pbMode;
+      if (validModes.has(m)) {
+        state.mode = m;
+        if (els.copyStatus) els.copyStatus.textContent = '';
+        render(true);
+      }
+    }),
+  );
+  els.presetBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.c = maps.composition.has(btn.dataset.c) ? btn.dataset.c : '';
+      state.a = maps.angles.has(btn.dataset.a) ? btn.dataset.a : '';
+      state.p = maps.poses.has(btn.dataset.p) ? btn.dataset.p : '';
+      state.s = btn.dataset.s || '';
+      if (els.copyStatus) els.copyStatus.textContent = '';
+      render(true);
+    }),
+  );
+  els.resetBtn?.addEventListener('click', () => {
+    state.c = '';
+    state.a = '';
+    state.p = '';
+    state.s = '';
+    state.mode = 'still';
+    if (els.copyStatus) els.copyStatus.textContent = '';
+    render(true);
+  });
+  root.addEventListener('click', (ev) => {
+    const chip = ev.target.closest('[data-pb-pick-axis]');
+    if (!chip) return;
+    const axis = chip.dataset.pbPickAxis;
+    const id = chip.dataset.pbPickId;
+    if (axis === 'composition' && maps.composition.has(id)) state.c = id;
+    else if (axis === 'angles' && maps.angles.has(id)) state.a = id;
+    else if (axis === 'poses' && maps.poses.has(id)) state.p = id;
+    if (els.copyStatus) els.copyStatus.textContent = '';
+    render(true);
+  });
+  els.copyBtn?.addEventListener('click', () => {
+    if (!els.output || els.output.dataset.empty === 'true') return;
+    copyText(els.output.textContent, 'プロンプトをコピーしました。', els.output);
+  });
+  els.copyUrlBtn?.addEventListener('click', () => {
+    syncUrl();
+    copyText(location.href, '共有URLをコピーしました。');
+  });
+  els.copyGuardBtn?.addEventListener('click', () => {
+    const txt = els.copyGuardBtn.dataset.guardText;
+    if (txt) copyText(txt, '破綻防止ガード語彙をコピーしました。');
+  });
+
+  // Hydrate initial state from query params (or default showcase combo)
+  const q = new URLSearchParams(location.search);
+  const rawC = (q.get('c') || '').toUpperCase();
+  const rawA = (q.get('a') || '').toUpperCase();
+  const rawP = (q.get('p') || '').toUpperCase();
+  const rawM = q.get('mode') || '';
+  const rawS = q.get('s') || '';
+  const hasParams = q.has('c') || q.has('a') || q.has('p') || q.has('s') || q.has('mode');
+  if (hasParams) {
+    state.c = maps.composition.has(rawC) ? rawC : '';
+    state.a = maps.angles.has(rawA) ? rawA : '';
+    state.p = maps.poses.has(rawP) ? rawP : '';
+    state.s = rawS;
+    state.mode = validModes.has(rawM) ? rawM : 'still';
+  } else {
+    state.c = maps.composition.has('C-001') ? 'C-001' : '';
+    state.a = maps.angles.has('A-008') ? 'A-008' : '';
+    state.p = maps.poses.has('P-001') ? 'P-001' : '';
+    state.mode = 'still';
+  }
+  render(false);
+}
+
 const target = canonicalLocation(location.href);
 if (target) location.replace(target);
 else {
@@ -496,6 +966,8 @@ else {
   searchDialog();
   gallery();
   detail();
+  injectComboBuilderLink();
+  promptBuilder();
   carousel();
   if ($('[data-widget]') || $('[data-inspection]')) import('./widgets.tsx').then((m) => m.hydrate());
   window.addEventListener('hashchange', () => {

@@ -55,6 +55,7 @@ export async function verifyAtlas({
       '/',
       '/composition',
       '/composition/C-001',
+      '/prompt-builder',
       '/styles/swiss',
       '/p/elastic-button',
       '/tools/contrast',
@@ -219,8 +220,21 @@ export async function verifyAtlas({
       'document.querySelector("article[aria-label=タイポグラフィのプレビュー]").innerText.includes("文字組みの試験")',
     );
   }, 'typography preview');
+  await go('/prompt-builder?c=C-001&a=A-008&p=P-001', '/prompt-builder');
+  assert.equal(await js('document.querySelector("#pb-comp").value'), 'C-001');
+  assert.equal(await js('document.querySelector("#pb-angle").value'), 'A-008');
+  assert.equal(await js('document.querySelector("#pb-pose").value'), 'P-001');
+  assert(await js('document.querySelector("#pb-output").textContent.includes("rule of thirds")'));
+  assert(await js('document.querySelectorAll("#pb-avoid-chips .prompt-chip").length >= 3'));
+  assert(await js('document.querySelectorAll("#pb-guard-chips .prompt-chip").length >= 3'));
+  await click('[data-pb-mode="video"]');
+  assert(await js('location.search.includes("mode=video") && document.querySelector("#pb-output").textContent.includes("motion")'));
+  await click('[data-pb-mode="ja"]');
+  assert(await js('document.querySelector("#pb-output").textContent.includes("【構図】")'));
+  await click('[data-pb-preset="quiet-back"]');
+  assert(await js('document.querySelector("#pb-comp").value === "C-014" && location.search.includes("c=C-014")'));
   console.log(
-    'PASS Stage 3: style comparison and CSS, all 18 pattern prompts, generated code, contrast and typography.',
+    'PASS Stage 3: style comparison and CSS, all 18 pattern prompts, generated code, contrast, typography, and 3-axis prompt combo builder.',
   );
   await go('/knowledge?category=visual-history');
   await wait('!!document.querySelector("#active-filters a")', 'knowledge category');

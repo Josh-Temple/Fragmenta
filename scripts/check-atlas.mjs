@@ -105,6 +105,8 @@ for (const [from, to] of [
   ['/ui', '/browse'],
   ['/ui/elastic-button', '/p/elastic-button'],
   ['/a/elastic-button', '/p/elastic-button'],
+  ['/prompt-builder?c=c-001&a=a-008&p=p-001', '/prompt-builder?c=C-001&a=A-008&p=P-001'],
+  ['/#/prompt-builder?c=C-106&a=a-008', '/prompt-builder?c=C-001&a=A-008'],
 ])
   assert.equal(canonicalLocation(origin + from), to);
 assert.deepEqual(retiredCompositionRedirects, retiredRedirects, 'ESM and CJS retired redirect maps must match');
@@ -125,6 +127,14 @@ if (firstDynamicIdx !== -1) {
 }
 assert(read('_headers').includes('X-Content-Type-Options: nosniff'));
 assert(read('composition/C-001.html').includes('"@type":"TechArticle"'));
+assert(paths.includes('/prompt-builder'), 'sitemap must include /prompt-builder');
+const pbHtml = read('prompt-builder.html');
+assert(pbHtml.includes('data-prompt-builder') && pbHtml.includes('id="prompt-builder-data"'), '/prompt-builder HTML missing builder root or data');
+const pbJson = JSON.parse(read('catalog/prompt-builder.json'));
+assert.equal(pbJson.axes.composition.items.length, 36, 'prompt-builder composition count');
+assert.equal(pbJson.axes.angles.items.length, 24, 'prompt-builder angles count');
+assert.equal(pbJson.axes.poses.items.length, 24, 'prompt-builder poses count');
+assert(read('llms.txt').includes('/prompt-builder'), 'llms.txt must reference /prompt-builder');
 assert.equal(pageUrl('search', 2, new URLSearchParams({ q: 'UI' })), '/search?q=UI&page=2');
 console.log(
   'PASS atlas: ' +
