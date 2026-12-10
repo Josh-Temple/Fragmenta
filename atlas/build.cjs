@@ -9,8 +9,9 @@ const {
   indexRow,
   itemJson,
   exportPath,
+  promptBuilderPayload,
 } = require('./catalog.cjs');
-const { header, footer, home, listing } = require('./views.cjs');
+const { header, footer, home, listing, promptBuilder } = require('./views.cjs');
 const { detail, diagram, island, json } = require('./details.cjs');
 const { poster, covers, woodblockExamples } = require('./art.cjs');
 const { toSvg } = require('../scripts/composition/render.cjs');
@@ -186,6 +187,13 @@ function materialize(template, emit) {
       })),
       labels,
     }),
+  );
+  emit('catalog/prompt-builder.json', JSON.stringify(promptBuilderPayload()));
+  page(
+    '/prompt-builder',
+    '3軸プロンプト・コンボビルダー',
+    '構図（36件）× カメラ・アングル（24件）× ポーズ・所作（24件）を組み合わせて静止画・動画生成AI向けプロンプトを合成するインタラクティブ・ビルダー。',
+    promptBuilder(),
   );
   page('/search', '横断検索', '図鑑・ツール・企画を、名前や用途で横断検索。', listing('search'), {
     noindex: true,

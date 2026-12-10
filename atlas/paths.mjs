@@ -22,6 +22,20 @@ export function canonicalLocation(input) {
   }
   const compMatch = /^\/composition\/([cC]-\d{3})$/.exec(path);
   if (compMatch) path = '/composition/' + resolveCompositionId(compMatch[1]);
+  if (path === '/prompt-builder') {
+    if (q.has('c')) {
+      const cVal = q.get('c');
+      if (cVal) q.set('c', resolveCompositionId(cVal));
+    }
+    if (q.has('a')) {
+      const aVal = q.get('a');
+      if (aVal) q.set('a', aVal.replace(/^a-(\d{3})$/i, 'A-$1'));
+    }
+    if (q.has('p')) {
+      const pVal = q.get('p');
+      if (pVal) q.set('p', pVal.replace(/^p-(\d{3})$/i, 'P-$1'));
+    }
+  }
   if (path === '/styles' && q.has('style')) {
     const id = q.get('style');
     q.delete('style');
