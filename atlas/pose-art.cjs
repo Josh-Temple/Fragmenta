@@ -28,9 +28,9 @@ function wrap(body, guides = '', title = '') {
     (guides
       ? '<g data-layer="guides" fill="none" stroke="' +
         XRAY +
-        '" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.9">' +
+        '" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.9"><path d="' +
         guides +
-        '</g>'
+        '"/></g>'
       : '') +
     '<rect x="0.5" y="0.5" width="299" height="199" fill="none" stroke="#D5D2CA" stroke-width="1"/>' +
     '</svg>'
