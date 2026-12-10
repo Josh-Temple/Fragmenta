@@ -7,9 +7,30 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { DesignStyleSpecimen } from '../components/DesignStyleSpecimen';
 import { getStyleMotion } from '../data/design-style-motion';
 import { designStyleGroups, designStyles, type DesignStyleGroup } from '../data/design-styles';
-import { createStylePrompt, createBlendedStylePrompt, createStyleCss, type DemoScreen } from '../data/design-style-export';
+import {
+  createStylePrompt,
+  createBlendedStylePrompt,
+  createStyleTokenBundle,
+  getDesignStyleAiPrompt,
+  type DemoScreen,
+  type TokenFormat,
+} from '../data/design-style-export';
 
 type Family = 'all' | DesignStyleGroup;
+type PromptTab = 'ui' | 'tokens' | 'image' | 'brief';
+
+const promptTabs: ReadonlyArray<{ id: PromptTab; label: string; copyLabel: string }> = [
+  { id: 'ui', label: 'Web UI実装 (JA)', copyLabel: 'Web UI実装プロンプト' },
+  { id: 'tokens', label: '英語キーワード', copyLabel: '英語スタイルキーワード' },
+  { id: 'image', label: '画像生成 (EN)', copyLabel: '画像生成プロンプト' },
+  { id: 'brief', label: '詳細ブリーフ', copyLabel: '詳細プロンプト' },
+];
+
+const tokenTabs: ReadonlyArray<{ id: TokenFormat; label: string; copyLabel: string }> = [
+  { id: 'css', label: 'CSS Variables', copyLabel: 'CSS Variablesトークン' },
+  { id: 'tailwind', label: 'Tailwind v4 @theme', copyLabel: 'Tailwind v4 @themeトークン' },
+  { id: 'json', label: 'W3C JSON', copyLabel: 'W3C JSONトークン' },
+];
 
 type Props = { styleId?: string; relatedEntries?: { id: string; titleJa: string }[] };
 const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
@@ -21,7 +42,9 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
   const [compare, setCompare] = useState(styleId ? 'none' : 'neo-brutalism');
   const [screen, setScreen] = useState<DemoScreen>('dashboard');
   const [copyStatus, setCopyStatus] = useState('');
-  const [showCss, setShowCss] = useState(false);
+  const [promptTab, setPromptTab] = useState<PromptTab>('ui');
+  const [tokenFormat, setTokenFormat] = useState<TokenFormat>('css');
+  const [showTokens, setShowTokens] = useState(Boolean(styleId));
   const [mixEnabled, setMixEnabled] = useState(false);
   const [secondaryWeight, setSecondaryWeight] = useState(30);
   const first = designStyles.find(item => item.id === primary) ?? designStyles[0];
@@ -60,8 +83,21 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
     if (id === 'none' || id === primary) setMixEnabled(false);
     setCopyStatus('');
   };
-  const prompt = mixing && second ? createBlendedStylePrompt(first, second, screen, secondaryWeight) : createStylePrompt(first, screen);
-  const css = createStyleCss(first);
+  const briefPrompt = mixing && second ? createBlendedStylePrompt(first, second, screen, secondaryWeight) : createStylePrompt(first, screen);
+  const aiPrompt = getDesignStyleAiPrompt(first);
+  const tokenBundle = createStyleTokenBundle(first);
+  const activePrompt = mixing
+    ? briefPrompt
+    : promptTab === 'ui'
+      ? aiPrompt.uiPromptJa
+      : promptTab === 'tokens'
+        ? aiPrompt.primaryTokens.join(', ')
+        : promptTab === 'image'
+          ? aiPrompt.imagePromptEn
+          : briefPrompt;
+  const activePromptMeta = promptTabs.find(tab => tab.id === promptTab) ?? promptTabs[0];
+  const activeTokenCode = tokenBundle[tokenFormat];
+  const activeTokenMeta = tokenTabs.find(tab => tab.id === tokenFormat) ?? tokenTabs[0];
   const copyText = async (value: string, label: string) => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
@@ -216,7 +252,7 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
       <section id="structure" aria-labelledby="recipe-heading" className="pt-6 pb-5 border-t border-ink-border">
         <h2 id="recipe-heading" className="text-lg font-bold">特徴とAI用の指定文</h2>
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-3 text-sm leading-relaxed">
+          <div className="min-w-0 space-y-3 text-sm leading-relaxed">
             <h3 className="text-base font-bold">{first.name} / {first.ja}</h3>
             <p>{first.summary}。{first.use}に向いています。</p>
             <p><strong>向く理由　</strong>{selection.reason}</p>
@@ -232,39 +268,95 @@ const DesignStyles: React.FC<Props> = ({ styleId, relatedEntries = [] }) => {
               {first.avoid.map(value => <li key={value}>{value}</li>)}
             </ul>
           </div>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <div className="border border-ink-border bg-surface p-4 text-sm leading-relaxed">
               <h4 className="font-bold">条件を変えて試すスタイル</h4>
               <ul className="mt-2 space-y-2">{selection.alternatives.map(a => <li key={a.id}><Link to={'/styles/' + a.id} className="font-semibold underline underline-offset-4">{a.titleJa}</Link>　{a.reason}</li>)}</ul>
               <p className="mt-3 text-xs text-ink-muted">{selection.sourceScope}</p>
               <CopyReviewBrief text={styleSelectionBrief(first)} />
             </div>
-            <div id="ai-code" className="border border-ink-border p-4">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold">{mixing ? 'AI向け配合プロンプト' : 'AI向けプロンプト'}</h3>
-                <button type="button" onClick={() => void copyText(prompt, 'プロンプト')}
+
+            <div id="ai-code" className="min-w-0 border border-ink-border p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold">{mixing ? 'AI向け配合プロンプト' : '構造化AIプロンプト語彙'}</h3>
+                <button type="button" onClick={() => void copyText(activePrompt, mixing ? '配合プロンプト' : activePromptMeta.copyLabel)}
                   className="motion-control min-h-11 border border-ink-border bg-surface px-3 py-2 text-xs font-semibold hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                   コピー
                 </button>
               </div>
-              <textarea readOnly aria-label="AI用プロンプト" rows={8} value={prompt}
-                onFocus={e => e.currentTarget.select()} className="mt-2 w-full bg-surface border border-ink-border p-3 font-mono text-xs leading-relaxed text-ink resize-y"/>
-              {mixing && <p className="mt-2 text-xs leading-relaxed text-ink-muted">下のCSSはスタイルAのみのトークンです。配合した完成CSSを生成する機能はまだありません。</p>}
-              <button type="button" onClick={() => setShowCss(value => !value)} aria-expanded={showCss} aria-controls="atlas-css"
+              {!mixing && (
+                <div role="group" aria-label="AIプロンプト形式の切替" className="mt-3 flex flex-wrap gap-1.5">
+                  {promptTabs.map(tab => (
+                    <button key={tab.id} type="button" aria-pressed={promptTab === tab.id}
+                      onClick={() => { setPromptTab(tab.id); setCopyStatus(''); }}
+                      className={'motion-control border px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
+                        (promptTab === tab.id ? 'bg-ink text-paper border-ink' : 'bg-surface text-ink border-ink-border hover:border-primary')}>
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <textarea readOnly aria-label="AI用プロンプト" rows={7}
+                lang={!mixing && (promptTab === 'tokens' || promptTab === 'image') ? 'en' : 'ja'}
+                value={activePrompt}
+                onFocus={e => e.currentTarget.select()}
+                className="mt-2 min-w-0 w-full bg-surface border border-ink-border p-3 font-mono text-xs leading-relaxed text-ink resize-y"/>
+
+              {!mixing && (
+                <div className="mt-3 space-y-3 border-t border-ink-border pt-3">
+                  <div>
+                    <h4 className="text-xs font-bold text-ink-muted">避けるべき表現・AI定型 (Avoid)</h4>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {aiPrompt.avoidTokens.map(token => (
+                        <span key={token} lang="en"
+                          className="inline-block max-w-full break-words border border-dashed border-ink-border bg-paper px-2 py-1 font-mono text-[11px] leading-snug text-ink-muted">
+                          {token}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-ink-muted">可読性・コントラスト指針 (Guard)</h4>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {aiPrompt.guardHints.map(hint => (
+                        <span key={hint}
+                          className="inline-block max-w-full break-words border border-ink-border bg-surface px-2 py-1 text-[11px] leading-snug text-ink">
+                          {hint}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {mixing && <p className="mt-2 text-xs leading-relaxed text-ink-muted">下のトークンはスタイルAのみの出力です。配合した完成CSSを生成する機能はまだありません。</p>}
+
+              <button type="button" onClick={() => setShowTokens(value => !value)} aria-expanded={showTokens} aria-controls="atlas-css"
                 className="motion-control mt-3 min-h-11 w-full text-left border border-ink-border bg-surface px-3 py-2 text-xs font-bold hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                {showCss ? 'CSSトークンを閉じる −' : 'CSSトークンを見る ＋'}
+                {showTokens ? '3形式デザイントークンを閉じる −' : '3形式デザイントークンを見る（CSS / Tailwind v4 / JSON） ＋'}
               </button>
-              {showCss && (
-                <div id="atlas-css" className="mt-3">
-                  <div className="flex justify-end">
-                    <button type="button" onClick={() => void copyText(css, 'CSS')}
+              {showTokens && (
+                <div id="atlas-css" className="mt-3 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div role="group" aria-label="デザイントークン形式の切替" className="flex flex-wrap gap-1.5">
+                      {tokenTabs.map(tab => (
+                        <button key={tab.id} type="button" aria-pressed={tokenFormat === tab.id}
+                          onClick={() => { setTokenFormat(tab.id); setCopyStatus(''); }}
+                          className={'motion-control border px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
+                            (tokenFormat === tab.id ? 'bg-ink text-paper border-ink' : 'bg-surface text-ink border-ink-border hover:border-primary')}>
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => void copyText(activeTokenCode, activeTokenMeta.copyLabel)}
                       className="motion-control min-h-11 border border-ink-border bg-surface px-3 py-2 text-xs font-semibold hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                      CSSをコピー
+                      {activeTokenMeta.label}をコピー
                     </button>
                   </div>
-                  <textarea aria-label="CSSトークン" readOnly rows={12} value={css}
-                    onFocus={e => e.currentTarget.select()} className="mt-2 w-full bg-surface border border-ink-border p-3 font-mono text-xs leading-relaxed text-ink resize-y"/>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">CSSは設計用トークン例です。画面全体の完成コードではありません。</p>
+                  <textarea aria-label={activeTokenMeta.label} readOnly rows={12} lang="en" value={activeTokenCode}
+                    onFocus={e => e.currentTarget.select()}
+                    className="mt-2 min-w-0 w-full bg-surface border border-ink-border p-3 font-mono text-xs leading-relaxed text-ink resize-y"/>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">MITライセンス表記付きの設計トークン例です。実画面のコンテンツに合わせてコントラストとフォーカス状態を検証してください。</p>
                 </div>
               )}
               <p className="mt-2 text-xs text-primary" role="status" aria-live="polite">{copyStatus}</p>

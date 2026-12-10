@@ -16,6 +16,7 @@ const { woodblockExamples } = require('./art.cjs');
 const { angleArt } = require('./angle-art.cjs');
 const { poseArt } = require('./pose-art.cjs');
 const Diagram = load('components/CompositionDiagram').default;
+const { createStyleTokenBundle, getDesignStyleAiPrompt } = load('data/design-style-export');
 const h = React.createElement;
 const pageComponents = {
   styles: ['DesignStyles', '/styles/:id'],
@@ -702,6 +703,88 @@ function pose(item) {
   );
 }
 
+function styleTokensToolkit(style) {
+  const tokens = createStyleTokenBundle(style);
+  const modes = [
+    ['css', 'CSS Variables', tokens.css],
+    ['tailwind', 'Tailwind v4 @theme', tokens.tailwind],
+    ['json', 'W3C JSON', tokens.json],
+  ];
+  const buttons = modes
+    .map(
+      ([key, label, val], i) =>
+        '<button type="button" data-prompt-tab="' +
+        key +
+        '" data-prompt-target="style-tokens-code" data-prompt-value="' +
+        e(val) +
+        '" aria-pressed="' +
+        (i === 0 ? 'true' : 'false') +
+        '">' +
+        e(label) +
+        '</button>',
+    )
+    .join('');
+  return (
+    '<div class="prompt-toolkit" data-prompt-group>' +
+    '<div class="seg-group prompt-tabs" role="group" aria-label="デザイントークン形式の切替">' +
+    buttons +
+    '</div>' +
+    '<pre class="ai-preview" id="style-tokens-code" lang="en">' +
+    e(tokens.css) +
+    '</pre>' +
+    '<div class="sheet-actions"><button class="action" type="button" data-copy-prompt="style-tokens-code">トークンをコピー</button><span class="copy-status" role="status"></span></div>' +
+    '</div>'
+  );
+}
+
+function stylePromptToolkit(style) {
+  const spec = getDesignStyleAiPrompt(style);
+  const tokensText = spec.primaryTokens.join(', ');
+  const modes = [
+    ['tokens', '英語キーワード', tokensText],
+    ['ja', 'Web UI実装 (JA)', spec.uiPromptJa],
+    ['image', '画像生成 (EN)', spec.imagePromptEn],
+  ];
+  const buttons = modes
+    .map(
+      ([key, label, val], i) =>
+        '<button type="button" data-prompt-tab="' +
+        key +
+        '" data-prompt-target="style-ai-prompt" data-prompt-value="' +
+        e(val) +
+        '" aria-pressed="' +
+        (i === 0 ? 'true' : 'false') +
+        '">' +
+        e(label) +
+        '</button>',
+    )
+    .join('');
+  const chips = (arr, cls) =>
+    arr && arr.length
+      ? '<div class="prompt-chips">' +
+        arr.map((t) => '<span class="prompt-chip ' + cls + '">' + e(t) + '</span>').join('') +
+        '</div>'
+      : '';
+  return (
+    '<div class="prompt-toolkit" data-prompt-group>' +
+    '<div class="seg-group prompt-tabs" role="group" aria-label="スタイルAIプロンプト形式の切替">' +
+    buttons +
+    '</div>' +
+    '<pre class="ai-preview" id="style-ai-prompt" lang="en">' +
+    e(tokensText) +
+    '</pre>' +
+    '<div class="sheet-actions"><button class="action" type="button" data-copy-prompt="style-ai-prompt">プロンプトをコピー</button><span class="copy-status" role="status"></span></div>' +
+    '<div class="prompt-meta">' +
+    '<div><h3>避けるべき表現・AI定型 (Avoid)</h3>' +
+    chips(spec.avoidTokens, 'prompt-chip-avoid') +
+    '</div>' +
+    '<div><h3>可読性・コントラスト指針 (Guard)</h3>' +
+    chips(spec.guardHints, 'prompt-chip-guard') +
+    '</div>' +
+    '</div></div>'
+  );
+}
+
 function detail(item) {
   if (item.section === 'composition') return composition(item);
   if (item.section === 'angles') return angle(item);
@@ -731,6 +814,18 @@ function detail(item) {
       link('#sources', '出典・利用条件') +
       '</div>' +
       island(key, item.path, props) +
+      (key === 'styles'
+        ? block(
+            'style-tokens',
+            '3形式デザイントークン（CSS / Tailwind v4 / W3C JSON）',
+            styleTokensToolkit(item.record),
+          ) +
+          block(
+            'style-ai-prompts',
+            'AIプロンプト語彙（英語キーワード・Avoid・Guard）',
+            stylePromptToolkit(item.record),
+          )
+        : '') +
       block(
         'sources',
         '出典・権利と検証状況',
