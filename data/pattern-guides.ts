@@ -1,4 +1,5 @@
 import { practicalExamples } from './patterns/practical-patterns';
+import { plannedBatchAExamples } from './patterns/planned-batch-a';
 
 export interface PatternGuide {
   codeFormat: string;
@@ -11,6 +12,27 @@ export interface PatternGuide {
 
 // Describe the current generated examples, not certified components.
 export const patternGuides: Record<string, PatternGuide> = {
+  ...Object.fromEntries(plannedBatchAExamples.map(example => [example.id, {
+    codeFormat: 'HTML + CSS + インラインJS（Tailwind / React版あり）',
+    useWhen: example.description,
+    integrationSteps: [
+      'HTML・CSS・インラインJS（またはTailwind / React版）をまとめて組み込みます。外部UIライブラリは不要です。',
+      '文言、候補データ、実際の操作ハンドラーをアプリ仕様に合わせて差し替えます。',
+      '360px〜1280pxの画面幅、キーボード操作、Light/Dark配色、動きを減らす設定を実画面で確認します。',
+    ],
+    limitations: [
+      example.guidance,
+      'プレビューは単体デモです。本番アプリでは状態管理、通信エラー処理、フォーカス復帰をアプリ全体の設計に合わせて接続してください。',
+    ],
+    parameterTips: [
+      '要素の間隔（--space）を変えると外枠・内側の余白と要素間ギャップが連動します。',
+      '角の丸み（--radius）は外観トーンの調整用です。操作性と44px最小タップ領域は保たれます。',
+    ],
+    verificationChecks: [
+      '画面幅360・768・1280pxで横はみ出しとタップ領域（44px以上）を確認します。',
+      'キーボード操作（Tab / Enter / Escape / 矢印キー）と prefers-reduced-motion: reduce を確認します。',
+    ],
+  }])),
   ...Object.fromEntries(practicalExamples.map(example => [example.id, {
     codeFormat: 'HTML + CSS（ネイティブCSSネスト）',
     useWhen: example.description,

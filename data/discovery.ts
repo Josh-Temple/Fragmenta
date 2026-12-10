@@ -18,6 +18,12 @@ export const patternSearchAliases: Record<string, string> = {
   'breadcrumb-trail': 'Breadcrumb Trail Navigation Breadcrumb HTML パンくず ナビゲーション 階層',
   'empty-state': 'Empty State Feedback Empty State Content 空 データなし 検索結果なし',
   'responsive-data-table': 'Responsive Data Table Table Data Responsive 表 データ 比較 レスポンシブ',
+  'command-palette': 'Command Palette Cmd+K Quick Switcher Keyboard Search コマンド パレット 検索 ショートカット',
+  'modal-dialog-drawer': 'Modal Dialog Drawer Sheet Overlay Responsive ダイアログ モーダル ドロワー シート',
+  'toast-notifications': 'Toast Notification Snackbar Status Alert Feedback トースト 通知 フィードバック',
+  'ai-chat-interface': 'AI Chat Interface Conversation Stream Prompt Composer チャット AI 会話 模擬応答',
+  'tabs-segmented-control': 'Tabs Segmented Control Tablist Radiogroup Switch タブ 区分選択 セグメント 切替',
+  'filter-chips': 'Filter Chips Multi Select Tag Toggle Facet 絞り込み チップ タグ フィルター',
 };
 
 export const styleSearchAliases: Record<string, string> = {
