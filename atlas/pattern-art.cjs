@@ -61,45 +61,181 @@ const shapes = {
     rect(68, 134, 146, 5, red, 2) +
     rect(68, 143, 92, 4, '#4c4f57', 2),
   'article-table-of-contents':
-    panel + rect(59, 48, 4, 105, red) + lines(73, 55, 3, 45) + lines(145, 58, 9, 85),
-  'readable-article': panel + text(66, 78, 'Aa', 43) + lines(67, 96, 6, 150),
+    panel +
+    rect(52, 42, 74, 116, '#efeae0', 5) +
+    rect(60, 51, 44, 4, '#9b9890', 2) +
+    rect(58, 64, 62, 20, '#f4e6e2', 3) +
+    rect(58, 64, 3, 20, red, 1) +
+    rect(67, 71, 44, 5, red, 2) +
+    rect(67, 94, 48, 4, '#4c4f57', 2) +
+    rect(67, 112, 40, 4, '#4c4f57', 2) +
+    rect(67, 130, 46, 4, '#9b9890', 2) +
+    rect(138, 44, 82, 7, ink, 2) +
+    rect(138, 58, 106, 4, '#4c4f57', 2) +
+    rect(138, 68, 98, 4, '#9b9890', 2) +
+    rect(138, 78, 76, 4, '#9b9890', 2) +
+    rect(138, 102, 72, 7, ink, 2) +
+    rect(138, 116, 104, 4, '#4c4f57', 2) +
+    rect(138, 126, 94, 4, '#9b9890', 2) +
+    rect(138, 136, 68, 4, '#9b9890', 2),
+  'readable-article':
+    panel +
+    rect(62, 40, 54, 4, '#9b9890', 2) +
+    text(60, 76, 'Aa', 34) +
+    rect(114, 52, 122, 7, ink, 2) +
+    rect(114, 65, 94, 5, '#4c4f57', 2) +
+    rect(62, 88, 174, 4, '#4c4f57', 2) +
+    rect(62, 98, 156, 4, '#9b9890', 2) +
+    rect(62, 114, 176, 30, '#efeae0', 4) +
+    rect(62, 114, 4, 30, red, 2) +
+    rect(74, 123, 146, 4, ink, 2) +
+    rect(74, 133, 110, 4, '#4c4f57', 2) +
+    rect(62, 154, 176, 1.5, '#d8d1c3') +
+    rect(62, 161, 98, 4, '#9b9890', 2),
   'native-faq':
     panel +
-    Array.from(
-      { length: 3 },
-      (_, i) =>
-        lines(61, 54 + i * 40, 1, 84) +
-        line(59, 72 + i * 40, 236, 72 + i * 40) +
-        text(218, 59 + i * 40, '+', 19, red),
-    ).join(''),
-  'pricing-comparison': [0, 1, 2]
-    .map(
-      (i) =>
-        rect(33 + i * 80, 46, 73, 110, i === 1 ? ink : '#f8f4e8') +
-        rect(44 + i * 80, 73, 43, 6, i === 1 ? paper : ink) +
-        rect(44 + i * 80, 129, 44, 10, red),
-    )
-    .join(''),
+    rect(54, 40, 192, 56, red, 5) +
+    rect(55.5, 41.5, 189, 53, paper, 4) +
+    rect(64, 51, 130, 6, ink, 2) +
+    circle(232, 54, 8, '#f4e6e2') +
+    rect(228, 53, 8, 2, red, 1) +
+    rect(62, 66, 176, 1, '#d8d1c3') +
+    rect(64, 73, 156, 4, '#4c4f57', 2) +
+    rect(64, 83, 114, 4, '#9b9890', 2) +
+    rect(54, 104, 192, 26, '#d8d1c3', 5) +
+    rect(55, 105, 190, 24, paper, 4) +
+    rect(64, 114, 118, 5, ink, 2) +
+    circle(232, 117, 7, '#efeae0') +
+    rect(228.5, 116, 7, 2, ink, 1) +
+    rect(231, 113.5, 2, 7, ink, 1) +
+    rect(54, 136, 192, 26, '#d8d1c3', 5) +
+    rect(55, 137, 190, 24, paper, 4) +
+    rect(64, 146, 136, 5, ink, 2) +
+    circle(232, 149, 7, '#efeae0') +
+    rect(228.5, 148, 7, 2, ink, 1) +
+    rect(231, 145.5, 2, 7, ink, 1),
+  'pricing-comparison':
+    panel +
+    rect(54, 38, 98, 4, '#9b9890', 2) +
+    rect(54, 49, 90, 110, '#d8d1c3', 5) +
+    rect(55, 50, 88, 108, paper, 4) +
+    rect(64, 60, 48, 5, ink, 2) +
+    rect(64, 73, 38, 11, ink, 2) +
+    rect(64, 93, 66, 4, '#4c4f57', 2) +
+    rect(64, 103, 54, 4, '#9b9890', 2) +
+    rect(64, 113, 60, 4, '#9b9890', 2) +
+    rect(64, 132, 70, 18, ink, 4) +
+    rect(65.5, 133.5, 67, 15, paper, 3) +
+    rect(82, 139, 34, 4, ink, 2) +
+    rect(156, 49, 90, 110, red, 5) +
+    rect(158, 51, 86, 106, paper, 4) +
+    rect(166, 60, 42, 5, ink, 2) +
+    rect(214, 59, 22, 7, '#f4e6e2', 3) +
+    rect(166, 73, 44, 11, ink, 2) +
+    rect(166, 93, 68, 4, '#4c4f57', 2) +
+    rect(166, 103, 58, 4, '#9b9890', 2) +
+    rect(166, 113, 62, 4, '#9b9890', 2) +
+    rect(166, 132, 70, 18, red, 4) +
+    rect(182, 139, 38, 4, paper, 2),
   'release-timeline':
-    line(93, 31, 93, 165) +
-    [55, 99, 143].map((y, i) => circle(93, y, 6, i ? ink : red) + lines(113, y - 5, 2, 85)).join(''),
+    panel +
+    line(76, 40, 76, 162, '#8c887e') +
+    circle(76, 56, 6, red) +
+    rect(92, 42, 152, 34, red, 5) +
+    rect(93.5, 43.5, 149, 31, paper, 4) +
+    rect(102, 50, 42, 4, '#9b9890', 2) +
+    rect(150, 49, 28, 6, '#f4e6e2', 2) +
+    rect(102, 60, 118, 5, ink, 2) +
+    circle(76, 98, 5, ink) +
+    rect(92, 84, 152, 34, '#d8d1c3', 5) +
+    rect(93, 85, 150, 32, paper, 4) +
+    rect(102, 92, 42, 4, '#9b9890', 2) +
+    rect(150, 91, 26, 6, '#efeae0', 2) +
+    rect(102, 102, 108, 5, ink, 2) +
+    circle(76, 140, 5, ink) +
+    rect(92, 126, 152, 34, '#d8d1c3', 5) +
+    rect(93, 127, 150, 32, paper, 4) +
+    rect(102, 134, 42, 4, '#9b9890', 2) +
+    rect(150, 133, 24, 6, '#efeae0', 2) +
+    rect(102, 144, 96, 5, ink, 2),
   'metric-summary':
     panel +
-    text(62, 94, '78', 56) +
-    [30, 49, 40, 70, 94].map((n, i) => rect(138 + i * 19, 148 - n, 12, n, i === 4 ? red : ink)).join(''),
-  'breadcrumb-trail': [50, 120, 190]
-    .map(
-      (x, i) =>
-        rect(x, 88, 45, 22, i === 2 ? red : ink, 2) + (i === 2 ? '' : text(x + 51, 107, '›', 28)),
-    )
-    .join(''),
-  'empty-state': panel + circle(150, 79, 22, ink) + rect(135, 76, 30, 5, paper) + lines(103, 118, 2, 92),
+    rect(52, 40, 84, 6, ink, 2) +
+    rect(176, 41, 71, 4, '#9b9890', 2) +
+    [
+      { x: 52, val: '128', featured: true, pill: '#f4e6e2', pillInk: red },
+      { x: 119, val: '4.2', featured: false, pill: '#efeae0', pillInk: ink },
+      { x: 186, val: '16', featured: false, pill: '#efeae0', pillInk: '#4c4f57' },
+    ]
+      .map(
+        (m) =>
+          rect(m.x, 56, 61, 102, m.featured ? red : '#d8d1c3', 5) +
+          rect(m.x + 1.5, 57.5, 58, 99, paper, 4) +
+          rect(m.x + 9, 68, 38, 4, '#9b9890', 2) +
+          text(m.x + 9, 104, m.val, 22, ink) +
+          rect(m.x + 9, 114, 30, 4, '#9b9890', 2) +
+          rect(m.x + 9, 130, 38, 12, m.pill, 3) +
+          rect(m.x + 15, 134, 26, 4, m.pillInk, 2),
+      )
+      .join(''),
+  'breadcrumb-trail':
+    panel +
+    rect(52, 56, 196, 36, '#efeae0', 6) +
+    rect(60, 67, 40, 14, paper, 3) +
+    rect(66, 72, 28, 4, ink, 1) +
+    text(106, 78, '/', 13, '#8c887e') +
+    rect(116, 67, 46, 14, paper, 3) +
+    rect(122, 72, 34, 4, ink, 1) +
+    text(168, 78, '/', 13, '#8c887e') +
+    rect(178, 66, 62, 16, red, 4) +
+    rect(185, 72, 48, 4, paper, 2) +
+    rect(52, 104, 196, 52, '#d8d1c3', 5) +
+    rect(53, 105, 194, 50, paper, 4) +
+    rect(64, 116, 86, 6, ink, 2) +
+    rect(64, 129, 158, 4, '#4c4f57', 2) +
+    rect(64, 139, 122, 4, '#9b9890', 2),
+  'empty-state':
+    panel +
+    '<rect x="54" y="40" width="192" height="120" rx="6" fill="' +
+    paper +
+    '" stroke="#8c887e" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+    circle(150, 68, 16, '#efeae0') +
+    '<circle cx="148" cy="66" r="6" fill="none" stroke="' +
+    ink +
+    '" stroke-width="2"/>' +
+    line(153, 71, 158, 76, ink) +
+    rect(104, 92, 92, 6, ink, 2) +
+    rect(86, 104, 128, 4, '#9b9890', 2) +
+    rect(102, 112, 96, 4, '#9b9890', 2) +
+    rect(82, 126, 66, 20, red, 4) +
+    rect(94, 134, 42, 4, paper, 2) +
+    rect(154, 126, 64, 20, '#8c887e', 4) +
+    rect(155.5, 127.5, 61, 17, paper, 3) +
+    rect(166, 134, 40, 4, ink, 2),
   'responsive-data-table':
     panel +
-    rect(57, 48, 186, 20, ink) +
-    [78, 102, 126, 150].map((y) => line(57, y, 242, y)).join('') +
-    line(126, 48, 126, 150) +
-    line(191, 48, 191, 150),
+    rect(54, 38, 138, 4, '#9b9890', 2) +
+    rect(54, 48, 192, 104, ink, 5) +
+    rect(55.5, 49.5, 189, 101, paper, 4) +
+    rect(56, 50, 188, 16, '#f8f4e8') +
+    rect(64, 56, 86, 4, ink, 2) +
+    rect(56, 66, 188, 18, ink) +
+    rect(64, 73, 36, 4, paper, 2) +
+    rect(122, 73, 46, 4, paper, 2) +
+    rect(198, 73, 36, 4, paper, 2) +
+    [84, 106, 128]
+      .map(
+        (y, i) =>
+          (i > 0 ? rect(56, y, 188, 1, '#d8d1c3') : '') +
+          rect(64, y + 9, 34, 4, ink, 2) +
+          rect(122, y + 9, 50, 4, '#4c4f57', 2) +
+          rect(206, y + 9, 28, 4, i === 0 ? red : '#4c4f57', 2),
+      )
+      .join('') +
+    rect(114, 66, 1, 84, '#d8d1c3') +
+    rect(184, 66, 1, 84, '#d8d1c3') +
+    rect(54, 158, 192, 4, '#d8d1c3', 2) +
+    rect(64, 158, 86, 4, red, 2),
   'elastic-button':
     rect(83, 81, 147, 61, ink, 30) + rect(75, 70, 147, 61, red, 30) + line(116, 100, 182, 100, paper),
   'smart-skeleton':
@@ -134,15 +270,15 @@ const patternArt = (id) => {
 // Structural guides follow the edges, axes or baselines of the specific cover.
 const guides = {
   'inline-validation': 'M56 0v200M244 0v200M0 72h300M0 114h300M0 124h300',
-  'article-table-of-contents': 'M59 0v200M145 0v200',
-  'readable-article': 'M66 0v200M0 78h300',
-  'native-faq': 'M60 0v200M0 72h300M0 112h300',
-  'pricing-comparison': 'M33 0v200M113 0v200M193 0v200',
-  'release-timeline': 'M93 0v200M113 0v200',
-  'metric-summary': 'M0 148h300M138 0v200',
-  'breadcrumb-trail': 'M0 99h300',
-  'empty-state': 'M150 0v200M0 79h300',
-  'responsive-data-table': 'M126 0v200M191 0v200M0 48h300',
+  'article-table-of-contents': 'M52 0v200M126 0v200M138 0v200M0 64h300M0 102h300',
+  'readable-article': 'M62 0v200M238 0v200M0 76h300M0 114h300M0 144h300',
+  'native-faq': 'M54 0v200M246 0v200M0 66h300M0 104h300M0 136h300',
+  'pricing-comparison': 'M54 0v200M144 0v200M156 0v200M246 0v200M0 132h300M0 150h300',
+  'release-timeline': 'M76 0v200M92 0v200M244 0v200M0 56h300M0 98h300M0 140h300',
+  'metric-summary': 'M52 0v200M119 0v200M186 0v200M247 0v200M0 56h300M0 158h300',
+  'breadcrumb-trail': 'M52 0v200M248 0v200M0 56h300M0 92h300M0 104h300',
+  'empty-state': 'M150 0v200M54 0v200M246 0v200M0 68h300M0 126h300',
+  'responsive-data-table': 'M54 0v200M114 0v200M184 0v200M246 0v200M0 66h300M0 84h300',
   'elastic-button': 'M0 100h300M150 0v200',
   'smart-skeleton': 'M66 0v200M120 0v200',
   'fluid-toggle': 'M0 100h300M191 0v200',
