@@ -234,7 +234,7 @@ export async function verifyAtlas({
   await click('[data-pb-preset="quiet-back"]');
   assert(await js('document.querySelector("#pb-comp").value === "C-014" && location.search.includes("c=C-014")'));
   console.log(
-    'PASS Stage 3: style comparison and CSS, all 18 pattern prompts, generated code, contrast, typography, and 3-axis prompt combo builder.',
+    'PASS Stage 3: style comparison and CSS, all 24 pattern prompts, generated code, contrast, typography, and 3-axis prompt combo builder.',
   );
   await go('/knowledge?category=visual-history');
   await wait('!!document.querySelector("#active-filters a")', 'knowledge category');
@@ -243,7 +243,7 @@ export async function verifyAtlas({
   await wait('!!document.querySelector(".empty")', 'empty search');
   for (const route of ['/composition/missing', '/knowledge/missing', '/p/missing', '/styles/missing'])
     assert.equal((await fetch(baseUrl + route)).status, 404);
-  await go('/upcoming/command-palette');
+  await go('/upcoming/before-after-slider');
   assert(await js('document.querySelector("main").innerText.includes("企画段階")'));
   for (const features of [
     [{ name: 'forced-colors', value: 'active' }],
