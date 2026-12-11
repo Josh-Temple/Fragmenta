@@ -156,7 +156,7 @@ function listing(section, page = 1) {
     ],
     browse: [
       ['/collections', '用途別コレクション（4種）'],
-      ['/upcoming', 'UIパターンの企画（12件）'],
+      ['/upcoming', 'UIパターンの企画一覧'],
     ],
     tools: [['/prompt-builder', '3軸プロンプト・コンボビルダー（構図 × アングル × ポーズ）'], ['/tools/upcoming', 'ツールの企画一覧（10件）']],
     knowledge: [['/composition', '構図の比較図鑑（36件）']],

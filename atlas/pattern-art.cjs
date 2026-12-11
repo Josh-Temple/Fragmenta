@@ -1,4 +1,5 @@
 const { svg, ink, paper, red } = require('./art.cjs');
+const batchBArt = require('./pattern-art-batch-b.cjs');
 const rect = (x, y, w, h, fill = ink, r = 0) =>
   '<rect x="' +
   x +
@@ -45,6 +46,7 @@ const text = (x, y, txt, size, color = ink) =>
   '</text>';
 const panel = rect(40, 27, 220, 147, '#f8f4e8');
 const shapes = {
+  ...batchBArt.paths,
   'inline-validation':
     panel +
     rect(56, 44, 78, 7, ink, 2) +
@@ -385,6 +387,7 @@ const patternArt = (id) => {
 
 // Structural guides follow the edges, axes or baselines of the specific cover.
 const guides = {
+  ...batchBArt.guides,
   'inline-validation': 'M56 0v200M244 0v200M0 72h300M0 114h300M0 124h300',
   'article-table-of-contents': 'M52 0v200M126 0v200M138 0v200M0 64h300M0 102h300',
   'readable-article': 'M62 0v200M238 0v200M0 76h300M0 114h300M0 144h300',

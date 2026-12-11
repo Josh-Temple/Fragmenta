@@ -44,7 +44,7 @@ fs.writeFileSync(path.join(root, 'public', 'llms.txt'), [
   '- [Composition draft guides](/knowledge/composition-guides.json): '+composition.guides.length+' curated draft composition guides ('+composition.categories.length+' categories), '+(composition.guides.length*2)+' comparison diagrams, '+composition.guides.length+' woodblock examples, '+discovery.purposes.length+' purpose-based filters, reasons, cautions, alternatives and source scope.',
   '- [Browse composition guides](/#/composition): independent draft collection.',
   '- [Design style selection guide](/knowledge/style-guides.json): reasons to choose or avoid 24 styles, alternatives, and checks.',
-  '- [UI pattern selection guide](/knowledge/pattern-guides.json): conditions, checks, alternatives and reuse status for 24 examples.',
+  '- [UI pattern selection guide](/knowledge/pattern-guides.json): conditions, checks, alternatives and reuse status for 30 examples.',
   '- [Design styles](/#/styles): illustrative previews, not official reconstructions.',
   '- [Working UI examples](/#/browse) and [licensing](/#/licenses): verify reuse rights before copying.', '',
 ].join('\n'));

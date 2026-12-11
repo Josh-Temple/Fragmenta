@@ -24,6 +24,12 @@ export const patternSearchAliases: Record<string, string> = {
   'ai-chat-interface': 'AI Chat Interface Conversation Stream Prompt Composer チャット AI 会話 模擬応答',
   'tabs-segmented-control': 'Tabs Segmented Control Tablist Radiogroup Switch タブ 区分選択 セグメント 切替',
   'filter-chips': 'Filter Chips Multi Select Tag Toggle Facet 絞り込み チップ タグ フィルター',
+  'before-after-slider': 'Before After Slider Image Compare Split Range 比較 スライダー 変更前後 ビフォーアフター',
+  'scroll-progress-reveal': 'Scroll Progress Reveal Reading Indicator Motion スクロール 進捗 進行 表示効果',
+  'aurora-gradient': 'Aurora Gradient Ambient Mesh Background Backdrop オーロラ グラデーション 背景',
+  'kinetic-typography': 'Kinetic Typography Animated Headline Text Effect 動き 文字組み タイポグラフィ 演出',
+  'responsive-bento-grid': 'Responsive Bento Grid Card Layout Dashboard ベントー グリッド カード レイアウト',
+  'file-upload-dropzone': 'File Upload Dropzone Drag Drop Input Attachment ファイル ドラッグ ドロップ アップロード',
 };
 
 export const styleSearchAliases: Record<string, string> = {

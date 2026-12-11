@@ -1,5 +1,6 @@
 import { practicalExamples } from './patterns/practical-patterns';
 import { plannedBatchAExamples } from './patterns/planned-batch-a';
+import { plannedBatchBRights } from './patterns/planned-batch-b-meta';
 
 /**
  * Rights inventory for all entries in data/definitions.tsx.
@@ -32,6 +33,7 @@ export const patternRights: Record<string, PatternRightsRecord> = {
     dependencyNote: 'Written for Fragmenta v2 batch A; no imported template, remote asset, or third-party runtime library.',
     sampleTextNote: 'The rights holder authorized MIT for the exported code and sample text.',
   }])),
+  ...plannedBatchBRights,
   'elastic-button': {
     status: 'CONFIRMED', grantActive: true,
     sourcePath: 'data/animations/elastic-button.tsx', outputFormat: 'HTML + CSS',

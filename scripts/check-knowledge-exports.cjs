@@ -38,7 +38,7 @@ if (require.main === module) {
       return new Map(doc.guides.map(g => [g.id, g]));
     };
     const styles = exportsFor('style-guides.json', 24);
-    const patterns = exportsFor('pattern-guides.json', 24);
+    const patterns = exportsFor('pattern-guides.json', 30);
     for (const style of designStyles) {
       const guide = getStyleSelection(style), brief = styleSelectionBrief(style);
       assert.deepEqual(styles.get(style.id), { ...guide, canonical: '/styles/' + style.id, reviewBrief: brief });

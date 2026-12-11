@@ -16,9 +16,9 @@ const definitions = load('data/definitions.tsx').definitions;
 const rights = load('data/pattern-rights.ts').patternRights;
 const ids = Object.keys(definitions).sort();
 const rightIds = Object.keys(rights).sort();
-assert.equal(ids.length, 24, 'expected exactly twenty-four registered pattern IDs');
+assert.equal(ids.length, 30, 'expected exactly thirty registered pattern IDs');
 assert.deepEqual(ids, rightIds, 'rights inventory and definitions must have exactly the same IDs');
-assert.equal(new Set(ids.map(id => definitions[id].id)).size, 24, 'duplicate embedded IDs');
+assert.equal(new Set(ids.map(id => definitions[id].id)).size, 30, 'duplicate embedded IDs');
 
 fs.mkdirSync(out, { recursive: true });
 const records = [];
@@ -27,7 +27,7 @@ const legacyIds = new Set([
   'glitch-text', 'morph-fab', 'warm-neo-brutalist-editorial', 'editorial-split-layout',
 ]);
 assert.equal(ids.filter(id => legacyIds.has(id)).length, 8);
-assert.equal(ids.filter(id => !legacyIds.has(id)).length, 16);
+assert.equal(ids.filter(id => !legacyIds.has(id)).length, 22);
 
 for (const id of ids) {
   const def = definitions[id];
@@ -109,13 +109,13 @@ for (const id of ids) {
   assert.notEqual(outputs[0], outputs[1], id + ': parameter change has no generated effect');
   console.log('PASS manifest ' + id + ': default and changed outputs checked');
 }
-assert.equal(records.length, 48, '24 IDs x 2 variants required');
-fs.writeFileSync(path.join(out, '24-pattern-manifest.json'), JSON.stringify({
+assert.equal(records.length, 60, '30 IDs x 2 variants required');
+fs.writeFileSync(path.join(out, '30-pattern-manifest.json'), JSON.stringify({
   schemaVersion: 1, sourceCommit: process.env.GITHUB_SHA || null,
-  totalPatterns: ids.length, legacyPatterns: 8, practicalPatterns: 16,
+  totalPatterns: ids.length, legacyPatterns: 8, practicalPatterns: 22,
   variants: ['default', 'changed'], totalOutputs: records.length,
   browserWidthsPlanned: [360, 768, 1280],
   browserNote: 'Standalone Chromium coverage and actual clipboard equality require separate tests.',
   records,
 }, null, 2) + '\n');
-console.log('PASS all 24 pattern IDs, 48 generated outputs, rights-key parity and machine-readable manifest');
+console.log('PASS all 30 pattern IDs, 60 generated outputs, rights-key parity and machine-readable manifest');
