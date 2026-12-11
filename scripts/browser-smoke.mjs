@@ -1567,10 +1567,10 @@ try {
   // Load the generated artifacts as standalone HTML files, not inside the
   // Fragmenta Preview component. React JSX is compiled and server-rendered
   // by the fixture builder; browser checks here cover the exported markup/CSS.
-  const fixtureIds = [
-    'elastic-button', 'smart-skeleton', 'glass-tilt', 'fluid-toggle',
-    'glitch-text', 'morph-fab', 'warm-neo-brutalist-editorial', 'editorial-split-layout'
-  ];
+  const manifest = await (await fetch(baseUrl + '/pattern-fixtures/30-pattern-manifest.json')).json();
+  const fixtureIds = [...new Set(manifest.records.map(row => row.id))];
+  if (fixtureIds.length !== manifest.totalPatterns || fixtureIds.length !== 30)
+    throw new Error('Standalone manifest missing registry entries');
   for (const id of fixtureIds) {
     for (const variant of ['default', 'changed']) {
       errors.length = 0;

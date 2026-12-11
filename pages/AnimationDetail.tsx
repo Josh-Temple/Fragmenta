@@ -108,14 +108,6 @@ const PatternDetail: React.FC<Props> = ({ relatedEntries = [] }) => {
     }
   };
 
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      window.location.assign('/browse');
-    }
-  };
-
   const values = { ...Object.fromEntries(def.params.map(param => [param.key, param.default])), ...paramValues };
   const codes = def.generateCodes ? def.generateCodes(values) : null;
   const code = codes ? codes[codeFormat] : def.generateCode(values);
@@ -132,14 +124,13 @@ const PatternDetail: React.FC<Props> = ({ relatedEntries = [] }) => {
   return (
     <div className="flex flex-col h-full w-full">
       <div className="flex items-center justify-between gap-3 py-3 border-b border-ink-border">
-        <button
-          onClick={handleBack}
+        <a
+          href="/browse"
           className="text-ink-muted hover:text-ink inline-flex min-h-11 px-2 items-center gap-1.5 text-xs font-medium transition-colors"
-          aria-label="戻る"
         >
-          <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span aria-hidden="true">←</span>
           <span>一覧へ</span>
-        </button>
+        </a>
         <h1 ref={titleRef} tabIndex={-1} className="text-ink text-xl font-medium leading-tight tracking-tight flex-1 font-display">
           {def.title}
         </h1>

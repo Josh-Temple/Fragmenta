@@ -20,6 +20,7 @@ const { styleArt } = require('./style-art.cjs');
 const { patternArt } = require('./pattern-art.cjs');
 const { angleThumb, anglesPosterSvg } = require('./angle-art.cjs');
 const { poseThumb, posesPosterSvg } = require('./pose-art.cjs');
+const {pageSizeFor} = require('./list.mjs');
 const origin = 'https://fragmenta-6ke.pages.dev';
 function materialize(template, emit) {
   const paths = [];
@@ -135,7 +136,7 @@ function materialize(template, emit) {
   );
   for (const [s, [title]] of Object.entries(sections)) {
     const rows = items.filter((r) => r.section === s);
-    const pages = Math.ceil(rows.length / (s === 'composition' ? 36 : 24));
+    const pages = Math.ceil(rows.length / pageSizeFor(s));
     for (let p = 1; p <= pages; p++)
       page(
         '/' + s + (p > 1 ? '/page/' + p : ''),
@@ -191,7 +192,7 @@ function materialize(template, emit) {
   emit('catalog/prompt-builder.json', JSON.stringify(promptBuilderPayload()));
   page(
     '/prompt-builder',
-    '3軸プロンプト・コンボビルダー',
+    '3軸プロンプトビルダー',
     '構図（36件）× カメラ・アングル（24件）× ポーズ・所作（24件）を組み合わせて静止画・動画生成AI向けプロンプトを合成するインタラクティブ・ビルダー。',
     promptBuilder(),
   );
@@ -223,7 +224,7 @@ function materialize(template, emit) {
   emit(
     'llms.txt',
     llms.replaceAll('/#/', '/') +
-      '\n## 正規URLと項目単位の配布\n- 全項目の索引: /catalog/index/search.json\n- 3軸プロンプト・コンボビルダー: /prompt-builder （3軸JSON: /catalog/prompt-builder.json）\n- サイトマップ: /sitemap.xml\n- UIパターン一覧の別名: /ui （正規URL /browse へ転送）\n- 各項目のHTMLにJSONのalternateリンクがあります。publicationStatusは掲載状態、reviewStatus・evidenceStatusは編集上の検証状況です。利用条件は各項目と /licenses を参照してください。\n',
+      '\n## 正規URLと項目単位の配布\n- 全項目の索引: /catalog/index/search.json\n- 3軸プロンプトビルダー: /prompt-builder （3軸JSON: /catalog/prompt-builder.json）\n- サイトマップ: /sitemap.xml\n- UIパターン一覧の別名: /ui （正規URL /browse へ転送）\n- 各項目のHTMLにJSONのalternateリンクがあります。publicationStatusは掲載状態、reviewStatus・evidenceStatusは編集上の検証状況です。利用条件は各項目と /licenses を参照してください。\n',
   );
   const compositionCaseRedirects = items
     .filter((i) => i.section === 'composition')

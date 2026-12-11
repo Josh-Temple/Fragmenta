@@ -1,3 +1,4 @@
+const { lesson } = require('./lessons.cjs');
 const React = require('react');
 const { renderToString } = require('react-dom/server');
 const { StaticRouter, Routes, Route } = require('react-router-dom');
@@ -140,6 +141,7 @@ function sources(data) {
       : para('外部出典の登録は未完了です。'))
   );
 }
+const saveButton='<button type="button" class="action" id="save-item">＋ 保存</button>';
 function heading(item, withTabs = false) {
   const catCrumb =
     item.category && ['composition', 'angles', 'poses', 'styles', 'browse', 'knowledge'].includes(item.section)
@@ -157,7 +159,7 @@ function heading(item, withTabs = false) {
     (item.category ? ' · ' + e(labels[item.category] || item.category) : '') +
     '</p><div class="detail-headline"><h1 tabindex="-1">' +
     e(item.title) +
-    '</h1>' +
+    '</h1>' + saveButton +
     mark(item.status) +
     '</div></header>' +
     (withTabs ? tabs() : '') +
@@ -417,8 +419,9 @@ function knowledge(item) {
     block(
       'status',
       '現在の内容',
-      para('企画段階。掲載中の編集稿は未レビューで、項目全体の根拠は未確認です。') + para(d.summary),
+      para('編集下書きです。参考資料が裏付ける範囲は「出典・権利と検証状況」で確認してください。独立レビューは未完了です。') + para(d.summary),
     ) +
+    lesson(item.id) +
     block(
       'use',
       '用途と注意点',
@@ -462,11 +465,11 @@ function angle(item) {
   const a = 'アングル例',
     b = '対照例';
   const toolbar =
-    '<div class="diagram-bar"><span class="diagram-caption">1変数比較図（左：' +
+    '<div class="diagram-bar"><span class="diagram-caption">画面の比較図（左：' +
     a +
     ' ／ 右：' +
     b +
-    '）　<span class="changed-chip">変えた1要素：' +
+    '）　<span class="changed-chip">比較の条件：' +
     e(g.changed) +
     '</span></span><div class="diagram-tools">' +
     '<div class="seg-group" role="group" aria-label="比較表示モード"><button type="button" data-compare-mode="side" aria-pressed="true">並列</button><button type="button" data-compare-mode="toggle" aria-pressed="false">切替</button><button type="button" data-compare-mode="slider" aria-pressed="false">スライダー</button></div>' +
@@ -532,8 +535,8 @@ function angle(item) {
   const structure =
     block(
       'principle',
-      '1変数比較のポイント',
-      para('変えた1要素：' + g.changed) + para('英語名：' + g.titleEn) + para('別名・検索語：' + g.aliases.join(' / ')),
+      '画面の比較のポイント',
+      para('比較の条件：' + g.changed) + para('英語名：' + g.titleEn) + para('別名・検索語：' + g.aliases.join(' / ')),
     ) +
     (g.relatedCompositionIds?.length
       ? block(
@@ -566,6 +569,7 @@ function angle(item) {
       'sources',
       '出典・権利と検証状況',
       para('カメラ・アングル図鑑は編集下書きです。図解とプロンプト語彙はFragmenta独自設計（MIT準拠）です。') +
+        sources(item.data) +
         para(item.data.rights) +
         '<div class="source-meta-links">' +
         link('/licenses', '権利・利用条件') +
@@ -690,6 +694,7 @@ function pose(item) {
       'sources',
       '出典・権利と検証状況',
       para('ポーズ・所作図鑑は編集下書きです。図解とプロンプト語彙はFragmenta独自設計（MIT準拠）です。') +
+        sources(item.data) +
         para(item.data.rights) +
         '<div class="source-meta-links">' +
         link('/licenses', '権利・利用条件') +
@@ -808,7 +813,7 @@ function detail(item) {
     ]);
     return (
       intro +
-      '<div class="widget-meta">' +
+      '<div class="widget-meta">' + saveButton +
       mark(item.status) +
       '　' +
       link('#sources', '出典・利用条件') +

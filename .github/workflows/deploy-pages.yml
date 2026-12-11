@@ -1,27 +1,26 @@
 name: Deploy Cloudflare Pages
-
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
-      deploy_to_cloudflare:
-        description: Deploy dist/ to Cloudflare Pages
-        type: boolean
-        default: true
-
+      approved_sha:
+        description: Approved full commit SHA on main
+        required: true
+        type: string
 concurrency:
-  group: deploy-cloudflare-pages-${{ github.ref }}
+  group: deploy-cloudflare-pages
   cancel-in-progress: false
-
 permissions:
   contents: read
-
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
+      - name: Require the approved revision
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: test "$GITHUB_SHA" = "$APPROVED_SHA"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -30,6 +29,30 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
+      - name: Verify generated pattern artifacts independently
+        run: node scripts/pattern-artifacts.cjs
+
+      - name: Verify the pattern manifest
+        run: node scripts/pattern-manifest.cjs
+
+      # Routine PR checks exercise the real built React UI without capturing
+      # or uploading PNG files. Full visual evidence is an on-demand,
+      # offline release-candidate activity (see PR #49 acceptance notes).
+      - name: Browser startup smoke test (no image capture)
+        timeout-minutes: 7
+        run: |
+          chrome="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$chrome" ]; then
+            echo "Chromium/Chrome is required for the browser startup check" >&2
+            exit 1
+          fi
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          CHROME_BIN="$chrome" node scripts/browser-smoke.mjs
+
+      - name: Exclude test fixtures from production
+        run: mv dist/pattern-fixtures "$RUNNER_TEMP/pattern-fixtures"
       - uses: actions/upload-artifact@v4
         with:
           name: fragmenta-dist
@@ -38,13 +61,12 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
       - name: Deploy to Cloudflare Pages
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.deploy_to_cloudflare)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo 'Cloudflare Pages の Secrets が未設定です。手動公開には fragmenta-dist を使用できます。' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
-          npx --yes wrangler@4 pages deploy dist --project-name=fragmenta --branch=main
+          npx --yes wrangler@4 pages deploy dist --project-name=fragmenta --branch=main --commit-hash="$GITHUB_SHA"

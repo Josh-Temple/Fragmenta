@@ -37,12 +37,17 @@ export async function hydrate() {
     },
     true,
   );
+  function Ready() {
+    React.useEffect(() => { root!.dataset.ready = 'true'; }, []);
+    return null;
+  }
   hydrateRoot(
     root,
     <BrowserRouter>
       <Routes>
         <Route path={widget.path} element={<Page {...props} />} />
       </Routes>
+      <Ready />
     </BrowserRouter>,
   );
 }

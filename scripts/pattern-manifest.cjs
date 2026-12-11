@@ -1,5 +1,5 @@
-/* 18-pattern output inventory. Runs after scripts/pattern-artifacts.cjs.
- * This creates 20 new HTML fixtures and a 36-row manifest. Browser and OS
+/* 30-pattern output inventory. Runs after scripts/pattern-artifacts.cjs.
+ * This creates 44 new HTML fixtures and a 60-row manifest. Browser and OS
  * clipboard acceptance remain separate tests: this script does not claim them.
  */
 const assert = require('node:assert/strict');
@@ -93,7 +93,7 @@ for (const id of ids) {
       fs.writeFileSync(filePath,
         '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
         '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' +
-        code + '</body></html>');
+        '<main id="artifact-fixture">' + code + '</main></body></html>');
     }
     outputs.push(code);
     records.push({

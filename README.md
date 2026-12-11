@@ -1,6 +1,6 @@
 # Fragmenta
 
-**A live gallery for inspecting web UI patterns, generated code, and AI prompts.**
+**A visual design atlas for comparing examples, composing prompts and reusing web patterns.**
 
 **Pattern license:** Exported pattern implementation code and its example text are available under MIT. Preserve the copyright and permission notice in copies. This grant excludes the site application and third-party dependencies.
 
@@ -27,7 +27,7 @@ The app supports:
 - live browser previews for animated and static patterns
 - top-level browsing across Motion, Interaction, Styles, Components, Layouts, and Text & Effects
 - tag and text search
-- English/Japanese keyword search across the 18 patterns, 24 design styles, and 2 working tools
+- English/Japanese keyword search across the 30 patterns, 24 design styles, and 2 working tools
 - a local-only color contrast checker with WCAG 2.2 AA/AAA thresholds and CSS export
 - a local-only Japanese typography playground with editable sample text and scoped CSS export
 - adjustable parameters
@@ -35,17 +35,25 @@ The app supports:
 - generated AI prompts
 - performance, accessibility, and responsive guidance
 - collections and best-practice guidance
-- a technical implementation guide with code format, parameter tips, integration steps, and host-page checks for all eighteen examples
+- a technical implementation guide with code format, parameter tips, integration steps, and host-page checks for the original eighteen examples
 - three bilingual walkthroughs for loading states, decorative cards, and editorial content
 - pause controls for Skeleton, Glitch Text, and Glass Tilt in Details and their copied output
 - English and Japanese editorial samples with parameters isolated to each instance
 
-The home page starts with working patterns, design references, and tools. Future ideas are grouped separately. Two of the original twelve tool ideas are implemented; ten remain planned. The former empty Saved and Settings routes redirect to Collections and Home. See [the tools guide](docs/TOOLS.md) for scope and verification.
+The home page links six visual intentions to search results and editable combinations. Future ideas are grouped separately. Two of the original twelve tool ideas are implemented; ten remain planned. The former empty Saved and Settings routes redirect to Collections and Home. See [the tools guide](docs/TOOLS.md) for scope and verification.
 
 Current examples include the original animation set plus:
 
 - **Warm Neo-Brutalist Editorial** — a reusable visual style with warm paper tones, heavy type, outlined surfaces, and offset shadows
 - **Editorial Split Layout** — a responsive metadata-rail and reading-column layout
+
+## Current implementation
+
+- `atlas/build.cjs` materializes the HTML documents, sitemap and item JSON. The canonical collection has 36 compositions, 24 camera angles and 24 poses. The 84 retired composition IDs redirect to curated entries.
+- `atlas/catalog.cjs` separates public editorial state from the source planning record. All 180 knowledge entries have drafts. Their sources do not certify every claim. The 24 typography and color comparisons are illustrative.
+- `index.tsx` loads the current client. React hydrates the islands in `atlas/widgets.tsx`. The legacy router in `App.tsx` does not own production routes. Retain shared page modules used by those islands.
+- `atlas/prompt.mjs` builds text in four modes. The optional art direction is an interpretation, not a reproduction guarantee. Image comparisons use local object URLs. Prompt URLs contain the subject. Saved items use local storage and can be exported to JSON.
+- Build checks cover catalog consistency and prompt text. To run browser checks after building, generate fixtures with `node scripts/pattern-artifacts.cjs` and `node scripts/pattern-manifest.cjs`, start `npm run preview`, then run `CHROME_BIN=/path/to/chromium node scripts/browser-smoke.mjs`. Exclude `dist/pattern-fixtures` from release uploads.
 
 ## Architecture direction
 

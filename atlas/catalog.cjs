@@ -1,3 +1,4 @@
+const { background } = require('./references.cjs');
 const { load } = require('../scripts/load-data.cjs');
 const { compositionGuides, compositionCategories, compositionCatalog, compositionBrief } =
   load('data/composition');
@@ -120,6 +121,7 @@ for (const a of cameraAngleGuides) {
     ],
     data: {
       ...a,
+      ...background(a.id),
       aiBrief: cameraAngleBrief(a),
       rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
     },
@@ -141,6 +143,7 @@ for (const p of poseGuides) {
     ],
     data: {
       ...p,
+      ...background(p.id),
       aiBrief: poseBrief(p),
       rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
     },
@@ -191,7 +194,7 @@ for (const c of collections)
     data: { ...c, rights: '収録項目ごとの条件を参照。' },
   });
 for (const k of ideas)
-  add('knowledge', k.id, k.titleJa, k.editorial?.summary || '制作予定の知識項目。', 'proposal', k, {
+  add('knowledge', k.id, k.titleJa, k.editorial?.summary || '制作予定の知識項目。', k.editorial?.summary && k.editorial?.practicalExample ? 'draft' : 'proposal', k, {
     category: k.categoryId,
     keywords: [
       k.titleEn,
