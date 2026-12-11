@@ -1,3 +1,4 @@
+const { lesson } = require('./lessons.cjs');
 const React = require('react');
 const { renderToString } = require('react-dom/server');
 const { StaticRouter, Routes, Route } = require('react-router-dom');
@@ -140,6 +141,7 @@ function sources(data) {
       : para('外部出典の登録は未完了です。'))
   );
 }
+const saveButton='<button type="button" class="action" id="save-item">＋ 保存</button>';
 function heading(item, withTabs = false) {
   const catCrumb =
     item.category && ['composition', 'angles', 'poses', 'styles', 'browse', 'knowledge'].includes(item.section)
@@ -157,7 +159,7 @@ function heading(item, withTabs = false) {
     (item.category ? ' · ' + e(labels[item.category] || item.category) : '') +
     '</p><div class="detail-headline"><h1 tabindex="-1">' +
     e(item.title) +
-    '</h1>' +
+    '</h1>' + saveButton +
     mark(item.status) +
     '</div></header>' +
     (withTabs ? tabs() : '') +
@@ -417,8 +419,9 @@ function knowledge(item) {
     block(
       'status',
       '現在の内容',
-      para('企画段階。掲載中の編集稿は未レビューで、項目全体の根拠は未確認です。') + para(d.summary),
+      para('編集下書きです。参考資料が裏付ける範囲は「出典・権利と検証状況」で確認してください。独立レビューは未完了です。') + para(d.summary),
     ) +
+    lesson(item.id) +
     block(
       'use',
       '用途と注意点',
@@ -808,7 +811,7 @@ function detail(item) {
     ]);
     return (
       intro +
-      '<div class="widget-meta">' +
+      '<div class="widget-meta">' + saveButton +
       mark(item.status) +
       '　' +
       link('#sources', '出典・利用条件') +

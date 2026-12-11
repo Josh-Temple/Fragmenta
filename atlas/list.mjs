@@ -1,4 +1,14 @@
 import { escape as e, link, mark, statuses } from './html.mjs';
+import { suggestions } from './directions.mjs';
+const synonyms = [
+  ['余白', 'ホワイトスペース', 'ネガティブスペース', 'negative space'],
+  ['フォント', '書体', 'タイポグラフィ', 'typography'],
+  ['色合い', '配色', 'カラー', '色彩', 'color', 'colour'],
+  ['見上げ', 'あおり', '煽り', 'ローアングル'],
+  ['俯瞰', '見下ろし', 'ハイアングル'],
+  ['読み込み', 'ローディング', 'loading', 'skeleton'],
+  ['動き', 'アニメーション', 'モーション', 'animation'],
+];
 export const pageSize = 24;
 export const pageSizeFor = (section) => (section === 'composition' || section === 'browse' ? 36 : pageSize);
 const norm = (s) =>
@@ -6,25 +16,35 @@ const norm = (s) =>
     .normalize('NFKC')
     .toLowerCase()
     .trim();
-export function selectRows(rows, params, purposes = []) {
+export function selectRows(rows, params, purposes = [], crossSection = false) {
   const q = norm(params.get('q')),
     terms = q.split(/\s+/).filter(Boolean);
   const purpose = params.get('purpose') || purposes.find((p) => norm(p.titleJa) === q)?.id;
+  const picks =
+    !crossSection && purposes.some((p) => norm(p.titleJa) === q)
+      ? []
+      : suggestions(q).flatMap((d) => d[2].split(' '));
+  const groups = terms.map((t) => synonyms.find((g) => g.includes(t)) || [t]);
   const cat = params.get('category'),
     state = params.get('status'),
     section = params.get('section');
-  return rows.filter(
+  const hits = rows.filter(
     (r) =>
-      (!purpose || r.purposes.includes(purpose)) &&
+      (!purpose || r.purposes.includes(purpose) || (!params.has('purpose') && picks.includes(r.id))) &&
       (!cat || cat === 'all' || r.category === cat) &&
       (!state || r.status === state) &&
       (!section || r.section === section) &&
       (!terms.length ||
         (purpose && purposes.some((p) => p.id === purpose && norm(p.titleJa) === q)) ||
-        terms.every((t) =>
-          norm([r.title, r.id, r.summary, r.keywords, statuses[r.status]].join(' ')).includes(t),
+        picks.includes(r.id) ||
+        groups.every((group) =>
+          group.some((t) =>
+            norm([r.title, r.id, r.summary, r.keywords, statuses[r.status]].join(' ')).includes(t),
+          ),
         )),
   );
+  const rank = (r) => (picks.includes(r.id) ? picks.indexOf(r.id) : picks.length);
+  return picks.length ? hits.sort((a, b) => rank(a) - rank(b)) : hits;
 }
 export function card(item, index, params = new URLSearchParams()) {
   const purpose = params.get('purpose'),

@@ -1,6 +1,10 @@
+import { normalizeToken, buildCombined } from './prompt.mjs';
+import { shelf } from './shelf.mjs';
+import './studio.css';
 import { canonicalLocation } from './paths.mjs';
 import { results, selectRows } from './list.mjs';
 import { escape as e, link, statuses } from './html.mjs';
+import { finishes, suggestions, combo } from './directions.mjs';
 const $ = (sel, base = document) => base.querySelector(sel),
   all = (s, base = document) => Array.from(base.querySelectorAll(s));
 const data = (id) => JSON.parse($(id)?.textContent || 'null');
@@ -87,7 +91,8 @@ function gallery() {
       else a.removeAttribute('aria-current');
     }
     if (badge) {
-      const extraCount = ['q', 'purpose', 'section', 'status'].filter((k) => params.get(k)).length +
+      const extraCount =
+        ['q', 'purpose', 'section', 'status'].filter((k) => params.get(k)).length +
         (catLinks.length === 0 && activeCat ? 1 : 0);
       badge.hidden = extraCount === 0;
       badge.textContent = String(extraCount);
@@ -122,10 +127,20 @@ function gallery() {
   async function apply(params, p, focus = false) {
     const version = ++revision;
     syncChrome(params);
+    const resultsBox = $('#results');
+    resultsBox.setAttribute('aria-busy', 'true');
+    resultsBox.replaceChildren();
+    $('#active-filters').replaceChildren();
+    $('#result-count').textContent = '検索中…';
+    const tip = $('#direction');
+    if (tip) tip.replaceChildren();
     try {
       const [rows, meta] = await fetchData();
       if (version !== revision) return;
-      const selected = selectRows(rows, params, meta.purposes);
+      const pick = suggestions((params.get('q') || '').normalize('NFKC').trim().toLowerCase())[0];
+      if (tip && pick)
+        tip.innerHTML = '<p>' + e(pick[3]) + ' ' + link(combo(pick[2]), 'この組み合わせを試す →') + '</p>';
+      const selected = selectRows(rows, params, meta.purposes, section === 'search');
       const links = new URLSearchParams(params);
       const matched = meta.purposes.find((v) => v.titleJa === params.get('q')?.trim());
       if (matched && !links.has('purpose')) links.set('purpose', matched.id);
@@ -148,7 +163,16 @@ function gallery() {
         $('#result-count').focus();
       }
     } catch {
-      $('#result-count').textContent = '索引を読み込めませんでした。もう一度検索してください。';
+      if (version !== revision) return;
+      $('#result-count').textContent = '索引を読み込めませんでした。';
+      const retry = document.createElement('button');
+      retry.className = 'action';
+      retry.textContent = '再試行';
+      retry.onclick = () => apply(params, p, true);
+      resultsBox.replaceChildren(retry);
+      if (focus) retry.focus();
+    } finally {
+      if (version === revision) resultsBox.removeAttribute('aria-busy');
     }
   }
   function formSubmit(closePopover = true) {
@@ -180,9 +204,7 @@ function gallery() {
   );
   const current = () =>
     Number(
-      new URLSearchParams(location.search).get('page') ||
-        location.pathname.match(/\/page\/(\d+)$/)?.[1] ||
-        1,
+      new URLSearchParams(location.search).get('page') || location.pathname.match(/\/page\/(\d+)$/)?.[1] || 1,
     );
   const initial = new URLSearchParams(location.search);
   if (initial.size) apply(initial, current());
@@ -291,9 +313,7 @@ function detail() {
       if (!pairEl) return;
       const mode = btn.dataset.compareMode;
       pairEl.dataset.mode = mode;
-      all('[data-compare-mode]').forEach((b) =>
-        b.setAttribute('aria-pressed', String(b === btn)),
-      );
+      all('[data-compare-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       if (subbar) subbar.hidden = mode === 'side';
       if (toggleCtrls) toggleCtrls.hidden = mode !== 'toggle';
       if (sliderCtrls) sliderCtrls.hidden = mode !== 'slider';
@@ -303,9 +323,7 @@ function detail() {
     btn.addEventListener('click', () => {
       if (!pairEl) return;
       pairEl.dataset.activeVariant = btn.dataset.variantBtn;
-      all('[data-variant-btn]').forEach((b) =>
-        b.setAttribute('aria-pressed', String(b === btn)),
-      );
+      all('[data-variant-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     }),
   );
   function setSplit(pct) {
@@ -339,9 +357,7 @@ function detail() {
   all('[data-inspect-mode]').forEach((btn) =>
     btn.addEventListener('click', () => {
       const mode = btn.dataset.inspectMode;
-      all('[data-inspect-mode]').forEach((b) =>
-        b.setAttribute('aria-pressed', String(b === btn)),
-      );
+      all('[data-inspect-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       for (const el of [pairEl, wbEl].filter(Boolean)) {
         el.classList.remove('inspect-gray', 'inspect-silhouette', 'inspect-quarter');
         if (mode === 'gray') el.classList.add('inspect-gray');
@@ -373,13 +389,7 @@ function detail() {
     choice = data('#purpose-briefs')?.[purpose];
   if (choice) {
     $('#purpose-context').innerHTML =
-      '<p><strong>' +
-      e(choice.title) +
-      '</strong>　' +
-      e(choice.reason) +
-      ' ' +
-      e(choice.caution) +
-      '</p>';
+      '<p><strong>' + e(choice.title) + '</strong>　' + e(choice.reason) + ' ' + e(choice.caution) + '</p>';
     $('#brief').textContent = choice.brief;
     $('#ai-instruction').textContent = choice.instruction;
     if ($('#ai-visual-preview')) $('#ai-visual-preview').textContent = choice.instruction;
@@ -431,8 +441,7 @@ function carousel() {
     );
   }
   function sync() {
-    const i =
-      track.scrollLeft + track.clientWidth >= track.scrollWidth - 2 ? slides.length - 1 : index();
+    const i = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2 ? slides.length - 1 : index();
     $('#slide-count').textContent = i + 1 + ' / ' + slides.length;
     buttons[0].disabled = i === 0;
     buttons[1].disabled = i === slides.length - 1;
@@ -504,6 +513,38 @@ function injectComboBuilderLink() {
 function promptBuilder() {
   const root = $('[data-prompt-builder]');
   if (!root) return;
+  all('.review-grid > div', root).forEach((slot) => {
+    const input = $('input', slot),
+      img = $('img', slot),
+      remove = $('button', slot),
+      message = $('span', slot);
+    function clear() {
+      if (img.src) URL.revokeObjectURL(img.src);
+      img.removeAttribute('src');
+      img.hidden = remove.hidden = true;
+      input.value = '';
+      message.textContent = '';
+    }
+    remove.onclick = () => {
+      clear();
+      input.focus();
+    };
+    img.onerror = () => {
+      clear();
+      message.textContent = '画像を表示できませんでした。';
+    };
+    input.onchange = () => {
+      const file = input.files[0];
+      if (!file) return;
+      clear();
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 20000000) {
+        message.textContent = '20 MB以下のPNG・JPEG・WebPを選んでください。';
+        return;
+      }
+      img.src = URL.createObjectURL(file);
+      img.hidden = remove.hidden = false;
+    };
+  });
   const payload = data('#prompt-builder-data');
   if (!payload?.axes) return;
   const maps = {
@@ -535,181 +576,27 @@ function promptBuilder() {
     presetBtns: all('[data-pb-preset]', root),
     resetBtn: $('[data-pb-reset]', root),
   };
+  const style = $('#pb-style'),
+    fallback = $('#pb-fallback');
   const validModes = new Set(['still', 'video', 'tokens', 'ja']);
   const state = { c: '', a: '', p: '', s: '', mode: 'still' };
 
-  function normalizeToken(raw) {
-    return String(raw || '').trim().replace(/\s+/g, ' ');
-  }
-  function dedupeTokens(list) {
-    const out = [];
-    const seen = [];
-    for (const raw of list) {
-      const clean = normalizeToken(raw);
-      if (!clean) continue;
-      const lower = clean.toLowerCase();
-      if (seen.some((prev) => prev === lower || prev.includes(lower))) continue;
-      const subsumedIdx = seen.findIndex((prev) => lower.includes(prev));
-      if (subsumedIdx !== -1) {
-        out[subsumedIdx] = clean;
-        seen[subsumedIdx] = lower;
-      } else {
-        out.push(clean);
-        seen.push(lower);
-      }
-    }
-    return out;
-  }
-  function fillTemplate(tpl, subject) {
-    let text = String(tpl || '');
-    const subj = normalizeToken(subject);
-    if (subj) {
-      text = text.replaceAll('{subject}', subj);
-      if (/\b(in|on|at|beside|under|inside|against|through|across|near)\b/i.test(subj)) {
-        text = text
-          .replace(/\s+(?:in|inside|within|across|against)\s+(?:vast\s+)?\{setting\}/gi, '')
-          .replace(/of\s+\{setting\},\s*/gi, '')
-          .replaceAll('{setting}', 'the surrounding environment');
-      } else {
-        text = text.replaceAll('{setting}', 'an atmospheric environment');
-      }
-    } else {
-      text = text
-        .replaceAll('{subject}', 'the subject')
-        .replaceAll('{setting}', 'an atmospheric environment');
-    }
-    return text.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
-  }
-  function buildCombined() {
-    const comp = maps.composition.get(state.c) || null;
-    const angle = maps.angles.get(state.a) || null;
-    const pose = maps.poses.get(state.p) || null;
-    const active = [comp, angle, pose].filter(Boolean);
-    const subj = normalizeToken(state.s);
-    if (!active.length) {
-      return {
-        text: '上のプリセット、または構図・アングル・ポーズの少なくとも1軸を選ぶと、統合プロンプトがここに生成されます。',
-        lang: 'ja',
-        empty: true,
-        avoid: [],
-        guard: [],
-      };
-    }
-    const ordered = [angle, pose, comp].filter(Boolean);
-    const primary = dedupeTokens(ordered.flatMap((x) => x.aiPromptSpec?.primaryTokens || []));
-    const lens =
-      angle?.aiPromptSpec?.modifiers?.lens?.[0] ||
-      comp?.aiPromptSpec?.modifiers?.lens?.[0] ||
-      pose?.aiPromptSpec?.modifiers?.lens?.[0] ||
-      '';
-    const lighting = dedupeTokens(
-      ordered.flatMap((x) => x.aiPromptSpec?.modifiers?.lighting || []),
-    ).slice(0, 2);
-    const motion = dedupeTokens(
-      [angle, comp, pose]
-        .filter(Boolean)
-        .flatMap((x) => x.aiPromptSpec?.modifiers?.motion || []),
-    );
-    const avoid = dedupeTokens(active.flatMap((x) => x.aiPromptSpec?.avoidTokens || []));
-    const guard = dedupeTokens(active.flatMap((x) => x.aiPromptSpec?.negativeHints || []));
-
-    let text = '';
-    let lang = 'en';
-    if (state.mode === 'still') {
-      if (active.length === 1 && active[0].aiPromptSpec?.templates?.stillEn) {
-        const base = fillTemplate(active[0].aiPromptSpec.templates.stillEn, subj);
-        const extras = dedupeTokens([lens, ...lighting]).filter(
-          (tok) => !base.toLowerCase().includes(tok.toLowerCase()),
-        );
-        text = extras.length ? base + ', ' + extras.join(', ') : base;
-      } else {
-        const parts = dedupeTokens([subj, ...primary, lens, ...lighting]);
-        text = parts.join(', ');
-      }
-    } else if (state.mode === 'video') {
-      if (active.length === 1 && active[0].aiPromptSpec?.templates?.videoEn) {
-        const base = fillTemplate(active[0].aiPromptSpec.templates.videoEn, subj);
-        const extras = dedupeTokens([...motion, lens, ...lighting]).filter(
-          (tok) => !base.toLowerCase().includes(tok.toLowerCase()),
-        );
-        text = extras.length ? base + ', ' + extras.join(', ') : base;
-      } else {
-        const parts = dedupeTokens([
-          subj,
-          ...primary,
-          ...motion,
-          lens,
-          ...lighting,
-          'smooth continuous cinematic motion',
-        ]);
-        text = parts.join(', ');
-      }
-    } else if (state.mode === 'tokens') {
-      text = dedupeTokens([subj, ...primary, lens, ...lighting, ...motion]).join(', ');
-    } else {
-      lang = 'ja';
-      const lines = [];
-      if (subj) lines.push('【被写体】' + subj);
-      if (comp) {
-        lines.push(
-          '【構図】' +
-            comp.id +
-            ' ' +
-            comp.titleJa +
-            '（' +
-            comp.titleEn +
-            '）\n  ' +
-            comp.aiInstruction +
-            (comp.aiPromptSpec?.templates?.jaGuide
-              ? '\n  要点: ' + comp.aiPromptSpec.templates.jaGuide
-              : ''),
-        );
-      }
-      if (angle) {
-        lines.push(
-          '【カメラ・アングル】' +
-            angle.id +
-            ' ' +
-            angle.titleJa +
-            '（' +
-            angle.titleEn +
-            '）\n  ' +
-            angle.aiInstruction +
-            (angle.aiPromptSpec?.templates?.jaGuide
-              ? '\n  要点: ' + angle.aiPromptSpec.templates.jaGuide
-              : ''),
-        );
-      }
-      if (pose) {
-        lines.push(
-          '【ポーズ・所作】' +
-            pose.id +
-            ' ' +
-            pose.titleJa +
-            '（' +
-            pose.titleEn +
-            '）\n  ' +
-            pose.aiInstruction +
-            (pose.aiPromptSpec?.templates?.jaGuide
-              ? '\n  要点: ' + pose.aiPromptSpec.templates.jaGuide
-              : ''),
-        );
-      }
-      if (avoid.length) lines.push('【避けるべき曖昧語】' + avoid.join(' / '));
-      if (guard.length) lines.push('【破綻防止ガード】' + guard.join(' / '));
-      text = lines.join('\n\n');
-    }
-    return { text, lang, empty: false, avoid, guard };
-  }
-
   function renderAxisMeta(container, item) {
     if (!container) return;
+    if (container.dataset.current === (item?.id || '')) return;
+    container.dataset.current = item?.id || '';
     if (!item) {
       container.innerHTML = '';
       return;
     }
     container.innerHTML =
-      '<p class="pb-axis-def">' +
+      '<a class="axis-thumb" href="' +
+      e(item.path) +
+      '" aria-label="' +
+      e(item.titleJa) +
+      'の図解"><img width="300" height="200" alt="" src="/art' +
+      e(item.path) +
+      '.svg"></a><p class="pb-axis-def">' +
       e(item.definition) +
       '</p><a class="sheet-jump" href="' +
       e(item.path) +
@@ -752,6 +639,7 @@ function promptBuilder() {
       '</div>';
   }
 
+  document.addEventListener('atlas-sync', syncUrl);
   function syncUrl() {
     const params = new URLSearchParams();
     if (state.c) params.set('c', state.c);
@@ -759,6 +647,8 @@ function promptBuilder() {
     if (state.p) params.set('p', state.p);
     if (state.mode && state.mode !== 'still') params.set('mode', state.mode);
     if (normalizeToken(state.s)) params.set('s', normalizeToken(state.s));
+    if (style.value) params.set('style', style.value);
+    if (!params.size) params.set('empty', '1');
     const url = '/prompt-builder' + (params.size ? '?' + params.toString() : '');
     history.replaceState({}, '', url);
   }
@@ -770,9 +660,7 @@ function promptBuilder() {
     if (els.subject && els.subject.value !== state.s) els.subject.value = state.s;
     if (els.subjectClear) els.subjectClear.hidden = !state.s;
 
-    els.modeBtns.forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.pbMode === state.mode)),
-    );
+    els.modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pbMode === state.mode)));
     els.presetBtns.forEach((b) => {
       const matches = b.dataset.c === state.c && b.dataset.a === state.a && b.dataset.p === state.p;
       b.setAttribute('aria-pressed', String(matches));
@@ -809,15 +697,29 @@ function promptBuilder() {
     if (els.summaryPills) {
       const pills = [
         comp ? '<span class="pb-pill"><b>構図</b> ' + e(comp.id + ' ' + comp.titleJa) + '</span>' : '',
-        angle
-          ? '<span class="pb-pill"><b>アングル</b> ' + e(angle.id + ' ' + angle.titleJa) + '</span>'
-          : '',
+        angle ? '<span class="pb-pill"><b>アングル</b> ' + e(angle.id + ' ' + angle.titleJa) + '</span>' : '',
         pose ? '<span class="pb-pill"><b>ポーズ</b> ' + e(pose.id + ' ' + pose.titleJa) + '</span>' : '',
       ].filter(Boolean);
       els.summaryPills.innerHTML = pills.join('');
     }
 
-    const res = buildCombined();
+    copyRevision++;
+    fallback.hidden = true;
+    const res = buildCombined(state, maps);
+    const finish = finishes[style.value];
+    $('#finish-note').innerHTML = finish
+      ? link('/styles/' + style.value, finish[0] + 'を詳しく見る ↗') + '　' + e(finish[2])
+      : '';
+    if (finish && !res.empty)
+      res.text +=
+        state.mode === 'ja' ? '\n【画風】' + finish[2] : (state.mode === 'tokens' ? ', ' : '\n') + finish[1];
+    $('#pb-fit').textContent =
+      ['A-005', 'A-006'].includes(state.a) &&
+      ['P-001', 'P-003', 'P-005', 'P-013', 'P-014', 'P-015'].includes(state.p)
+        ? '顔の寄りでは足元が写りません。姿勢を見せたい場合は全身（A-002）を試してください。'
+        : state.a === 'A-001' && ['P-019', 'P-020', 'P-023'].includes(state.p)
+          ? '遠景では表情や指先が小さくなります。腰上（A-004）でも比較してみましょう。'
+          : '';
     if (els.output) {
       els.output.textContent = res.text;
       els.output.lang = res.lang;
@@ -826,12 +728,16 @@ function promptBuilder() {
     if (els.copyBtn) els.copyBtn.disabled = res.empty;
     if (els.avoidChips) {
       els.avoidChips.innerHTML = res.avoid.length
-        ? res.avoid.map((t) => '<span class="prompt-chip prompt-chip-avoid" lang="en">' + e(t) + '</span>').join('')
+        ? res.avoid
+            .map((t) => '<span class="prompt-chip prompt-chip-avoid" lang="en">' + e(t) + '</span>')
+            .join('')
         : '<span class="pb-empty-note">項目を選択すると表示されます。</span>';
     }
     if (els.guardChips) {
       els.guardChips.innerHTML = res.guard.length
-        ? res.guard.map((t) => '<span class="prompt-chip prompt-chip-guard" lang="en">' + e(t) + '</span>').join('')
+        ? res.guard
+            .map((t) => '<span class="prompt-chip prompt-chip-guard" lang="en">' + e(t) + '</span>')
+            .join('')
         : '<span class="pb-empty-note">項目を選択すると表示されます。</span>';
     }
     if (els.copyGuardBtn) {
@@ -839,21 +745,28 @@ function promptBuilder() {
       els.copyGuardBtn.dataset.guardText = res.guard.join(', ');
     }
     if (shouldSyncUrl) syncUrl();
+    document.dispatchEvent(new Event('atlas-combo'));
   }
 
-  async function copyText(text, successMsg, fallbackEl) {
+  style.onchange = () => {
+    els.copyStatus.textContent = '';
+    render(true);
+  };
+  let copyRevision = 0;
+  async function copyText(text, successMsg) {
+    const request = ++copyRevision;
+    fallback.hidden = true;
     try {
       await navigator.clipboard.writeText(text);
-      if (els.copyStatus) els.copyStatus.textContent = successMsg;
+      if (request === copyRevision && els.copyStatus) els.copyStatus.textContent = successMsg;
     } catch {
-      if (fallbackEl) {
-        const r = document.createRange();
-        r.selectNodeContents(fallbackEl);
-        const s = getSelection();
-        s.removeAllRanges();
-        s.addRange(r);
-      }
-      if (els.copyStatus) els.copyStatus.textContent = 'テキストを選択しました。手動でコピーできます。';
+      if (request !== copyRevision) return;
+      const field = $('textarea', fallback);
+      fallback.hidden = false;
+      field.value = text;
+      field.focus();
+      field.select();
+      els.copyStatus.textContent = '自動コピーできませんでした。下の欄からコピーしてください。';
     }
   }
 
@@ -897,12 +810,14 @@ function promptBuilder() {
       state.c = maps.composition.has(btn.dataset.c) ? btn.dataset.c : '';
       state.a = maps.angles.has(btn.dataset.a) ? btn.dataset.a : '';
       state.p = maps.poses.has(btn.dataset.p) ? btn.dataset.p : '';
+      style.value = '';
       state.s = btn.dataset.s || '';
       if (els.copyStatus) els.copyStatus.textContent = '';
       render(true);
     }),
   );
   els.resetBtn?.addEventListener('click', () => {
+    style.value = '';
     state.c = '';
     state.a = '';
     state.p = '';
@@ -924,7 +839,7 @@ function promptBuilder() {
   });
   els.copyBtn?.addEventListener('click', () => {
     if (!els.output || els.output.dataset.empty === 'true') return;
-    copyText(els.output.textContent, 'プロンプトをコピーしました。', els.output);
+    copyText(els.output.textContent, 'プロンプトをコピーしました。');
   });
   els.copyUrlBtn?.addEventListener('click', () => {
     syncUrl();
@@ -942,7 +857,9 @@ function promptBuilder() {
   const rawP = (q.get('p') || '').toUpperCase();
   const rawM = q.get('mode') || '';
   const rawS = q.get('s') || '';
-  const hasParams = q.has('c') || q.has('a') || q.has('p') || q.has('s') || q.has('mode');
+  if (Object.hasOwn(finishes, q.get('style'))) style.value = q.get('style');
+  const hasParams =
+    q.has('empty') || !!style.value || q.has('c') || q.has('a') || q.has('p') || q.has('s') || q.has('mode');
   if (hasParams) {
     state.c = maps.composition.has(rawC) ? rawC : '';
     state.a = maps.angles.has(rawA) ? rawA : '';
@@ -969,6 +886,7 @@ else {
   injectComboBuilderLink();
   promptBuilder();
   carousel();
+  shelf();
   if ($('[data-widget]') || $('[data-inspection]')) import('./widgets.tsx').then((m) => m.hydrate());
   window.addEventListener('hashchange', () => {
     const url = canonicalLocation(location.href);

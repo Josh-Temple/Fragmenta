@@ -20,6 +20,7 @@ const { styleArt } = require('./style-art.cjs');
 const { patternArt } = require('./pattern-art.cjs');
 const { angleThumb, anglesPosterSvg } = require('./angle-art.cjs');
 const { poseThumb, posesPosterSvg } = require('./pose-art.cjs');
+const {pageSizeFor} = require('./list.mjs');
 const origin = 'https://fragmenta-6ke.pages.dev';
 function materialize(template, emit) {
   const paths = [];
@@ -135,7 +136,7 @@ function materialize(template, emit) {
   );
   for (const [s, [title]] of Object.entries(sections)) {
     const rows = items.filter((r) => r.section === s);
-    const pages = Math.ceil(rows.length / (s === 'composition' ? 36 : 24));
+    const pages = Math.ceil(rows.length / pageSizeFor(s));
     for (let p = 1; p <= pages; p++)
       page(
         '/' + s + (p > 1 ? '/page/' + p : ''),

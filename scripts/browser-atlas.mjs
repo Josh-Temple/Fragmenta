@@ -29,6 +29,7 @@ export async function verifyAtlas({
         ' && !!document.querySelector("main h1")',
       url,
     );
+    await wait('!document.querySelector("[data-widget]") || document.querySelector("[data-widget]").dataset.ready === "true"', 'interactive '+url);
   }
   const resize = (width) =>
     page.send('Emulation.setDeviceMetricsOverride', {
@@ -90,7 +91,7 @@ export async function verifyAtlas({
       );
   }
   console.log(
-    'PASS Stage 1: five viewport widths, 24 visual cards, X-Ray, two teaching figures, no horizontal overflow.',
+    'PASS Stage 1: five viewport widths, 36 visual cards, X-Ray, two teaching figures, no horizontal overflow.',
   );
   await resize(390);
   await go('/#/composition?id=C-001&purpose=placement', '/composition/C-001');
@@ -236,9 +237,11 @@ export async function verifyAtlas({
   console.log(
     'PASS Stage 3: style comparison and CSS, all 30 pattern prompts, generated code, contrast, typography, and 3-axis prompt combo builder.',
   );
+  const {verifyStudio}=await import('./browser-studio.mjs');
+  await verifyStudio({go,js,click,wait,resize});
   await go('/knowledge?category=visual-history');
   await wait('!!document.querySelector("#active-filters a")', 'knowledge category');
-  assert(await js('document.querySelector(".ledger").innerText.includes("企画段階")'));
+  assert(await js('document.querySelector(".ledger").innerText.includes("編集下書き")'));
   await go('/search?q=NoMatchingFragmentaItem');
   await wait('!!document.querySelector(".empty")', 'empty search');
   for (const route of ['/composition/missing', '/knowledge/missing', '/p/missing', '/styles/missing'])

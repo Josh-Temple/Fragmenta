@@ -51,6 +51,8 @@ jobs:
           trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
           CHROME_BIN="$chrome" node scripts/browser-smoke.mjs
 
+      - name: Exclude test fixtures from production
+        run: mv dist/pattern-fixtures "$RUNNER_TEMP/pattern-fixtures"
       - uses: actions/upload-artifact@v4
         with:
           name: fragmenta-dist
@@ -67,4 +69,4 @@ jobs:
             echo 'Cloudflare Pages の Secrets が未設定です。手動公開には fragmenta-dist を使用できます。' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          npx --yes wrangler@4 pages deploy dist --project-name=fragmenta --branch=main
+          npx --yes wrangler@4 pages deploy dist --project-name=fragmenta --branch=main --commit-hash="$GITHUB_SHA"

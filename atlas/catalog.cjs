@@ -191,7 +191,7 @@ for (const c of collections)
     data: { ...c, rights: '収録項目ごとの条件を参照。' },
   });
 for (const k of ideas)
-  add('knowledge', k.id, k.titleJa, k.editorial?.summary || '制作予定の知識項目。', 'proposal', k, {
+  add('knowledge', k.id, k.titleJa, k.editorial?.summary || '制作予定の知識項目。', k.editorial?.summary && k.editorial?.practicalExample ? 'draft' : 'proposal', k, {
     category: k.categoryId,
     keywords: [
       k.titleEn,
