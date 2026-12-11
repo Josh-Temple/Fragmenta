@@ -1,4 +1,5 @@
 import { practicalExamples } from './patterns/practical-patterns';
+import { plannedBatchAExamples } from './patterns/planned-batch-a';
 
 /**
  * Rights inventory for all entries in data/definitions.tsx.
@@ -23,6 +24,12 @@ export const patternRights: Record<string, PatternRightsRecord> = {
     status: 'CONFIRMED' as const, grantActive: true,
     sourcePath: 'data/patterns/practical-patterns.tsx', outputFormat: 'HTML + native nested CSS',
     dependencyNote: 'Written during the ten-pattern addition; no imported template, remote asset, or runtime script.',
+    sampleTextNote: 'The rights holder authorized MIT for the exported code and sample text.',
+  }])),
+  ...Object.fromEntries(plannedBatchAExamples.map(example => [example.id, {
+    status: 'CONFIRMED' as const, grantActive: true,
+    sourcePath: 'data/patterns/planned-batch-a.tsx', outputFormat: 'HTML + native nested CSS + inline JS (plus Tailwind / React variants)',
+    dependencyNote: 'Written for Fragmenta v2 batch A; no imported template, remote asset, or third-party runtime library.',
     sampleTextNote: 'The rights holder authorized MIT for the exported code and sample text.',
   }])),
   'elastic-button': {
@@ -74,4 +81,3 @@ export const patternRights: Record<string, PatternRightsRecord> = {
     sampleTextNote: 'The rights holder authorized MIT for the exported code and sample text.',
   },
 };
-

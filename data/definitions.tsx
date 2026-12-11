@@ -10,9 +10,11 @@ import { warmNeoBrutalistEditorial } from './patterns/warm-neo-brutalist-editori
 import { editorialSplitLayout } from './patterns/editorial-split-layout';
 
 import { practicalPatterns } from './patterns/practical-patterns';
+import { plannedBatchAPatterns } from './patterns/planned-batch-a';
 
 const originals: Record<string, PatternDefinition> = {
   ...practicalPatterns,
+  ...plannedBatchAPatterns,
   'elastic-button': elasticButton,
   'smart-skeleton': smartSkeleton,
   'glass-tilt': glassTilt,
@@ -70,4 +72,3 @@ export const getPatternKind = (definition: PatternDefinition): PatternKind => {
       return 'motion';
   }
 };
-

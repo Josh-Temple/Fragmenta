@@ -1195,6 +1195,8 @@ try {
     'warm-neo-brutalist-editorial', 'editorial-split-layout', 'inline-validation',
     'article-table-of-contents', 'readable-article', 'native-faq', 'pricing-comparison',
     'release-timeline', 'metric-summary', 'breadcrumb-trail', 'empty-state', 'responsive-data-table',
+    'command-palette', 'modal-dialog-drawer', 'toast-notifications', 'ai-chat-interface',
+    'tabs-segmented-control', 'filter-chips',
   ];
   await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   for (const id of patternIds) {
@@ -1220,7 +1222,7 @@ try {
         }) || observed.overflowing)
       throw new Error('Invalid pattern selection guide ' + id + ': ' + JSON.stringify(observed));
   }
-  console.log('PASS 18 selection guides with two valid related links at 390 CSS px');
+  console.log('PASS 24 selection guides with two valid related links at 390 CSS px');
 
   await page.send('Runtime.evaluate', { expression: "location.hash = '#/p/elastic-button'" });
   await poll(async () => {
