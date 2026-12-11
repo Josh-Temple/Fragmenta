@@ -465,11 +465,11 @@ function angle(item) {
   const a = 'アングル例',
     b = '対照例';
   const toolbar =
-    '<div class="diagram-bar"><span class="diagram-caption">1変数比較図（左：' +
+    '<div class="diagram-bar"><span class="diagram-caption">画面の比較図（左：' +
     a +
     ' ／ 右：' +
     b +
-    '）　<span class="changed-chip">変えた1要素：' +
+    '）　<span class="changed-chip">比較の条件：' +
     e(g.changed) +
     '</span></span><div class="diagram-tools">' +
     '<div class="seg-group" role="group" aria-label="比較表示モード"><button type="button" data-compare-mode="side" aria-pressed="true">並列</button><button type="button" data-compare-mode="toggle" aria-pressed="false">切替</button><button type="button" data-compare-mode="slider" aria-pressed="false">スライダー</button></div>' +
@@ -535,8 +535,8 @@ function angle(item) {
   const structure =
     block(
       'principle',
-      '1変数比較のポイント',
-      para('変えた1要素：' + g.changed) + para('英語名：' + g.titleEn) + para('別名・検索語：' + g.aliases.join(' / ')),
+      '画面の比較のポイント',
+      para('比較の条件：' + g.changed) + para('英語名：' + g.titleEn) + para('別名・検索語：' + g.aliases.join(' / ')),
     ) +
     (g.relatedCompositionIds?.length
       ? block(
@@ -569,6 +569,7 @@ function angle(item) {
       'sources',
       '出典・権利と検証状況',
       para('カメラ・アングル図鑑は編集下書きです。図解とプロンプト語彙はFragmenta独自設計（MIT準拠）です。') +
+        sources(item.data) +
         para(item.data.rights) +
         '<div class="source-meta-links">' +
         link('/licenses', '権利・利用条件') +
@@ -693,6 +694,7 @@ function pose(item) {
       'sources',
       '出典・権利と検証状況',
       para('ポーズ・所作図鑑は編集下書きです。図解とプロンプト語彙はFragmenta独自設計（MIT準拠）です。') +
+        sources(item.data) +
         para(item.data.rights) +
         '<div class="source-meta-links">' +
         link('/licenses', '権利・利用条件') +

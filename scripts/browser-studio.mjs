@@ -38,6 +38,11 @@ export async function verifyStudio({ go, js, click, wait, resize }) {
   );
   await click('#entries button[data-remove="1"]');
   await click('#entries button[data-remove="0"]');
+  await click('#recent summary');
+  await click('#remember');
+  assert.equal(await js('document.querySelectorAll("#recent li").length'), 1);
+  await click('#remember');
+  assert.equal(await js('document.querySelectorAll("#recent li").length'), 0);
   await go('/browse');
   await js('window.originalFetch=fetch; window.fetch=async()=>{throw Error("offline")}');
   await click('a[data-cat]:not([data-cat=""])');

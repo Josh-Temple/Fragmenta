@@ -43,3 +43,12 @@ for (const a of maps.angles.keys()) verify('', a, '');
 for (const p of maps.poses.keys()) verify('', '', p);
 assert.equal(count, (36 * 24 * 24 + 84) * 4);
 console.log('PASS', count, 'prompt text cases and curated discovery links');
+for (const row of rows.filter((r) => ['poses', 'angles', 'composition', 'knowledge'].includes(r.section))) {
+  const doc = read('items' + row.path);
+  assert(
+    doc.sources?.length && doc.sources.every((s) => s.url && s.scope),
+    row.id + ' needs scoped references',
+  );
+  assert.equal(doc.publicationStatus, 'draft', row.id);
+}
+console.log('PASS 264 draft records with scoped references (metadata only)');

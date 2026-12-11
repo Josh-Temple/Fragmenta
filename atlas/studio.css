@@ -357,3 +357,31 @@
   list-style: disc;
   padding-left: 1.2rem;
 }
+#recent {
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+#recent summary,
+#recent label,
+#recent a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.6rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#recent summary::before {
+  content: '＋';
+}
+#recent[open] summary::before {
+  content: '−';
+}
+#recent a {
+  color: var(--cobalt-ink);
+}
+#recent input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}

@@ -753,11 +753,12 @@ function promptBuilder() {
     render(true);
   };
   let copyRevision = 0;
-  async function copyText(text, successMsg) {
+  async function copyText(text, successMsg, remember = false) {
     const request = ++copyRevision;
     fallback.hidden = true;
     try {
       await navigator.clipboard.writeText(text);
+      if (remember && request === copyRevision) document.dispatchEvent(new Event('atlas-copied'));
       if (request === copyRevision && els.copyStatus) els.copyStatus.textContent = successMsg;
     } catch {
       if (request !== copyRevision) return;
@@ -839,7 +840,7 @@ function promptBuilder() {
   });
   els.copyBtn?.addEventListener('click', () => {
     if (!els.output || els.output.dataset.empty === 'true') return;
-    copyText(els.output.textContent, 'プロンプトをコピーしました。');
+    copyText(els.output.textContent, 'プロンプトをコピーしました。', true);
   });
   els.copyUrlBtn?.addEventListener('click', () => {
     syncUrl();

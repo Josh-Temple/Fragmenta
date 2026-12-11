@@ -50,14 +50,14 @@ const footer =
 function home() {
   const groups = [
     ['composition', '36件 · 比較模式図72点 ＋ 作例36点', 'draft'],
-    ['angles', '24件 · 1変数比較 ＋ AI英語・動画語彙', 'draft'],
+    ['angles', '24件 · 比較図とプロンプト', 'draft'],
     ['poses', '24件 · アクションライン ＋ AI英語・動画語彙', 'draft'],
     ['styles', '24系統 · 比較と配合', 'live'],
     ['browse', items.filter(i=>i.section==='browse').length+'実演 · 動作とコード', 'live'],
   ];
   const collectionRows = items.filter((i) => i.section === 'collections');
   return (
-    '<div class="home-heading"><div class="home-title-group"><p class="eyebrow" lang="en">Design Knowledge Atlas</p><h1>デザインの展示室</h1><p class="home-lead">図で見比べ、組み合わせて、プロンプトやコードに。</p></div><form class="home-search" action="/search" role="search"><label class="visually-hidden" for="home-q">名称・用途・IDで検索</label><span class="home-search-box">' +
+    '<div class="home-heading"><div class="home-title-group"><p class="eyebrow" lang="en">Design Knowledge Atlas</p><h1>デザインの展示室</h1><p class="home-lead">図で見比べ、プロンプトやコードに。</p></div><form class="home-search" action="/search" role="search"><label class="visually-hidden" for="home-q">名称・用途・IDで検索</label><span class="home-search-box">' +
     searchIcon +
     '<input id="home-q" name="q" type="search" placeholder="名称・用途・IDで探す"><kbd aria-hidden="true">⌘K /</kbd></span><button type="submit">検索</button></form></div>' + trails() + '<div class="exhibit exhibit-solo">' +
     '<section class="exhibit-section" aria-label="視覚図鑑を選ぶ"><div class="exhibit-track">' +
@@ -144,24 +144,24 @@ function listing(section, page = 1) {
     '</form></div>';
   const addons = {
     composition: [
-      ['/prompt-builder', '3軸プロンプト・コンボビルダーで組み合わせる'],
+      ['/prompt-builder', '3軸プロンプトビルダーで組み合わせる'],
       ['/angles', 'カメラ・アングル図鑑（24件）'],
       ['/poses', 'ポーズ・所作図鑑（24件）'],
     ],
     angles: [
-      ['/prompt-builder', '3軸プロンプト・コンボビルダーで組み合わせる'],
+      ['/prompt-builder', '3軸プロンプトビルダーで組み合わせる'],
       ['/composition', '構図図鑑（36件）'],
       ['/poses', 'ポーズ・所作図鑑（24件）'],
     ],
     poses: [
-      ['/prompt-builder', '3軸プロンプト・コンボビルダーで組み合わせる'],
+      ['/prompt-builder', '3軸プロンプトビルダーで組み合わせる'],
       ['/composition', '構図図鑑（36件）'],
       ['/angles', 'カメラ・アングル図鑑（24件）'],
     ],
     browse: [
       ['/collections', '用途別コレクション（4種）'],
     ],
-    tools: [['/prompt-builder', '3軸プロンプト・コンボビルダー（構図 × アングル × ポーズ）'], ['/tools/upcoming', 'ツールの企画一覧（10件）']],
+    tools: [['/prompt-builder', '3軸プロンプトビルダー（構図 × アングル × ポーズ）'], ['/tools/upcoming', 'ツールの企画一覧（10件）']],
     knowledge: [['/composition', '構図の比較図鑑（36件）']],
   };
   const catStrip =
@@ -178,7 +178,7 @@ function listing(section, page = 1) {
     section === 'composition'
       ? '<p class="catalog-note">1要素を変えた比較設計図と版画調の実戦作例で、視線の流れと空間の力学を確かめる構図図鑑。</p>'
       : section === 'angles'
-        ? '<p class="catalog-note">ショットサイズ・垂直アングル・水平位置・レンズ特性の全24項目を、1変数比較とAI英語／動画プロンプト語彙で体系化した図鑑。</p>'
+        ? '<p class="catalog-note">ショットサイズ・垂直アングル・水平位置・レンズ特性の全24項目を、比較図と静止画・動画用のプロンプトで紹介します。</p>'
         : section === 'poses'
           ? '<p class="catalog-note">立ち姿と重心・体の向きとシルエット・動勢とアクション・手と視線の全24項目を、アクションラインX-RAYとAI英語／動画プロンプト語彙で体系化した図鑑。</p>'
       : section === 'knowledge'
@@ -387,8 +387,8 @@ function promptBuilder() {
   ).join('');
   return (
     '<div class="pb-page" data-prompt-builder>' +
-    crumbs([['展示室', '/'], ['3軸プロンプト・コンボビルダー']]) +
-    '<div class="title-row"><div class="title-main"><p class="eyebrow" lang="en">3-Axis AI Prompt Combo Builder</p><h1>3軸プロンプト・コンボビルダー</h1></div><div class="title-meta"><span class="count">構図 36 × アングル 24 × ポーズ 24</span></div></div>' +
+    crumbs([['展示室', '/'], ['3軸プロンプトビルダー']]) +
+    '<div class="title-row"><div class="title-main"><p class="eyebrow" lang="en">3-Axis AI Prompt Combo Builder</p><h1>3軸プロンプトビルダー</h1></div><div class="title-meta"><span class="count">構図 36 × アングル 24 × ポーズ 24</span></div></div>' +
     '<p class="catalog-note">構図・カメラアングル・ポーズの3軸を組み合わせて、重複語彙を整理した静止画／動画生成AI向けプロンプトと破綻防止ガードを即座に合成できます。</p>' +
     '<nav class="pb-shortcuts" aria-label="ビルダー内の移動"><a href="#pb-output-heading">出力へ ↓</a><a href="#pb-review">画像で確かめる ↓</a></nav><section class="pb-presets" aria-label="おすすめプリセット"><span class="pb-presets-label">1タップ・プリセット</span><div class="pb-preset-list">' +
     presetsHtml +

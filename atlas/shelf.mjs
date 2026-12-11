@@ -26,7 +26,7 @@ export function shelf() {
   dialog.id = 'shelf';
   dialog.setAttribute('aria-labelledby', 'shelf-title');
   dialog.innerHTML =
-    '<div class="dialog-head"><h2 id="shelf-title">保存と比較</h2><form method="dialog"><button class="action">閉じる ×</button></form></div><p>このブラウザに最大100件。2件を選ぶと並べて比較できます。保存した設定には被写体も含まれます。</p><div class="shelf-controls"><button class="action" id="export">JSON出力</button><button class="action" id="import">JSONを追加</button><input type="file" accept=".json" hidden></div><p role="status"></p><section id="comparison"></section><div id="entries"></div>';
+    '<div class="dialog-head"><h2 id="shelf-title">保存と比較</h2><form method="dialog"><button class="action">閉じる ×</button></form></div><p>このブラウザに最大100件。2件を選ぶと並べて比較できます。保存した設定には被写体も含まれます。</p><div class="shelf-controls"><button class="action" id="export">JSON出力</button><button class="action" id="import">JSONを追加</button><input type="file" accept=".json" hidden></div><p role="status"></p><section id="comparison"></section><div id="entries"></div><details id="recent"><summary>最近見た項目とコピーした設定</summary><label><input type="checkbox" id="remember">このタブで履歴を残す（被写体を含む・最新12件）</label><p>オフにすると履歴を消去します。保存一覧とJSON出力には含まれません。</p><ol></ol></details>';
   document.body.append(dialog);
   const get = (s) => dialog.querySelector(s);
   const status = get('[role=status]'),
@@ -56,6 +56,39 @@ export function shelf() {
       note: document.querySelector('meta[name=description]')?.content || '',
     };
   }
+  // History is deliberately opt-in and separate from saved items.
+  const historyKey = key + ':recent';
+  const remember = get('#remember'),
+    recent = get('#recent ol');
+  function historyList(item) {
+    try {
+      const raw = sessionStorage.getItem(historyKey);
+      remember.checked = raw !== null;
+      let records = read(raw || '[]');
+      if (remember.checked && item && valid(item)) {
+        records = [item, ...records.filter((x) => x.path !== item.path)].slice(0, 12);
+        sessionStorage.setItem(historyKey, JSON.stringify(records));
+      }
+      recent.innerHTML = records
+        .map((x) => '<li><a href="' + e(x.path) + '">' + e(x.title) + '</a></li>')
+        .join('');
+    } catch {
+      remember.disabled = true;
+      recent.textContent = '履歴を利用できません。';
+    }
+  }
+  remember.onchange = () => {
+    try {
+      if (remember.checked) sessionStorage.setItem(historyKey, '[]');
+      else sessionStorage.removeItem(historyKey);
+    } catch {
+      status.textContent = '履歴の設定を変更できませんでした。';
+    }
+    historyList(save && !builder ? current() : null);
+  };
+  document.addEventListener('atlas-copied', () => historyList(current()));
+  window.addEventListener('pageshow', () => historyList(save && !builder ? current() : null));
+  historyList();
   function sync() {
     button.setAttribute('aria-label', '保存と比較 ' + list.length + '件');
     if (!save) return;
@@ -131,6 +164,7 @@ export function shelf() {
   button.onclick = () => {
     status.textContent = '';
     load();
+    historyList();
     dialog.showModal();
   };
   if (save)

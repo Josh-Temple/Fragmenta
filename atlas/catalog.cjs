@@ -1,3 +1,4 @@
+const { background } = require('./references.cjs');
 const { load } = require('../scripts/load-data.cjs');
 const { compositionGuides, compositionCategories, compositionCatalog, compositionBrief } =
   load('data/composition');
@@ -120,6 +121,7 @@ for (const a of cameraAngleGuides) {
     ],
     data: {
       ...a,
+      ...background(a.id),
       aiBrief: cameraAngleBrief(a),
       rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
     },
@@ -141,6 +143,7 @@ for (const p of poseGuides) {
     ],
     data: {
       ...p,
+      ...background(p.id),
       aiBrief: poseBrief(p),
       rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
     },
