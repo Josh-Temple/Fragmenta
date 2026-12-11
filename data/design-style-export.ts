@@ -1,5 +1,28 @@
 import { styleSelectionBrief } from './design-style-guidance';
 import type { DesignStyle } from './design-styles';
+import {
+  MIT_TOKEN_HEADER,
+  createStyleCssVariables,
+  createStyleTailwindTheme,
+  createStyleJsonTokens,
+  createStyleTokenBundle,
+  getDesignStyleAiPrompt,
+  type TokenFormat,
+  type DesignStyleTokenBundle,
+  type DesignStyleAiPromptSpec,
+} from './design-style-ai-prompts';
+
+export {
+  MIT_TOKEN_HEADER,
+  createStyleCssVariables,
+  createStyleTailwindTheme,
+  createStyleJsonTokens,
+  createStyleTokenBundle,
+  getDesignStyleAiPrompt,
+  type TokenFormat,
+  type DesignStyleTokenBundle,
+  type DesignStyleAiPromptSpec,
+};
 
 export type DemoScreen = 'dashboard' | 'article';
 
@@ -10,6 +33,12 @@ const fontValues = {
 };
 
 export const designFont = (style: DesignStyle): string => fontValues[style.tokens.font];
+
+export const createStyleTokens = (style: DesignStyle, format: TokenFormat): string => {
+  if (format === 'css') return createStyleCssVariables(style);
+  if (format === 'tailwind') return createStyleTailwindTheme(style);
+  return createStyleJsonTokens(style);
+};
 
 export const createStylePrompt = (style: DesignStyle, screen: DemoScreen): string => [
   '日本語の' + (screen === 'dashboard' ? 'Webダッシュボード' : '記事サイト') + 'を「' + style.name + '（' + style.ja + '）」の方向性でデザインしてください。',
@@ -28,6 +57,7 @@ export const createStylePrompt = (style: DesignStyle, screen: DemoScreen): strin
 export const createStyleCss = (style: DesignStyle): string => {
   const t = style.tokens;
   return [
+    MIT_TOKEN_HEADER,
     '/* ' + style.name + ': illustrative design tokens, not a complete UI implementation */',
     '.fragmenta-style-' + style.id + ' {',
     '  --style-bg: ' + t.background + ';',
