@@ -78,6 +78,8 @@ const breakBlocks = [0, 1, 2, 3, 4, 5]
   .join('');
 
 // 100% pure-abstract 3:2 Swiss-graphic thumbnails (no figurative clip-art remnants).
+const silhouetteBird = 'M76 82 Q104 42 138 68 Q154 56 174 62 Q156 76 150 92 Q122 104 94 96 L72 106 L82 90 Z';
+
 const abstractPaths = {
   // 1. Placement & Grid
   'C-001':
@@ -237,11 +239,7 @@ const abstractPaths = {
     graphite +
     '"/>',
   'C-025':
-    '<path fill="' +
-    ink +
-    '" d="M0 0H108C108 38 78 56 78 88C78 118 112 134 112 164C112 180 102 192 92 200H0ZM300 0H192C192 38 222 56 222 88C222 118 188 134 188 164C188 180 198 192 208 200H300Z"/><circle cx="150" cy="88" r="24" fill="' +
-    red +
-    '"/>',
+    `<g transform="translate(-60 -39) scale(1.7)"><path d="${silhouetteBird}" fill="${ink}"/><circle cx="152" cy="66" r="2.2" fill="${paper}"/></g>`,
   'C-027':
     '<rect x="20" y="42" width="108" height="116" fill="' +
     mist +
@@ -460,7 +458,7 @@ const abstractGuides = {
   'C-023': 'M56 72h226M270 64l12 8l-12 8',
   // 4. Grouping & Gestalt
   'C-013': 'M34 24h84v140H34ZM184 88h56v76h-56ZM118 94L184 126',
-  'C-025': 'M108 0C108 38 78 56 78 88C78 118 112 134 112 164C112 180 102 192 92 200M192 0C192 38 222 56 222 88C222 118 188 134 188 164C188 180 198 192 208 200M126 88a24 24 0 1 0 48 0a24 24 0 1 0-48 0',
+  'C-025': 'M69.2 100.4 Q116.8 32.4 174.6 76.6 Q201.8 56.2 235.8 66.4 Q205.2 90.2 195 117.4 Q147.4 137.8 99.8 124.2 L62.4 141.2 L79.4 114 Z',
   'C-027': 'M20 42h108v116H20ZM172 42h108v116H172Z',
   'C-028': 'M24 64h252M92 24v142M208 24v142',
   'C-029': 'M146 100a52 52 0 1 0 104 0a52 52 0 1 0-104 0',
