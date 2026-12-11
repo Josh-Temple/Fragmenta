@@ -1,3 +1,5 @@
+import { plannedBatchBChoices } from './patterns/planned-batch-b-meta';
+
 export interface PatternChoice {
   useJa: string;
   avoidJa: string;
@@ -9,6 +11,7 @@ export interface PatternChoice {
 
 // Selection advice describes the existing examples; it does not grant reuse rights.
 export const patternChoices: Readonly<Record<string, PatternChoice>> = {
+  ...plannedBatchBChoices,
   'elastic-button': {
     useJa: "短い決定ボタンを押した手応えとして、控えめな反応を返したいとき。",
     avoidJa: "密集したツールバーでは移動で押す位置を見失いやすい。",

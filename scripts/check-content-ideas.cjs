@@ -36,10 +36,13 @@ const styleIds = new Set([...styleRegistry.matchAll(/"id": "([^"]+)"/g)].map(m =
 const definitions = read('data/definitions.tsx');
 const practical = read('data/patterns/practical-patterns.tsx');
 const batchA = read('data/patterns/planned-batch-a.tsx');
+const batchBSource = read('data/patterns/planned-batch-b.tsx');
+const batchB = batchBSource.slice(batchBSource.indexOf('export const plannedBatchBPatterns'));
 const patternIds = new Set([
   ...[...definitions.matchAll(/^\s*'([^']+)':\s*\w+[, ]*$/gm)].map(m => m[1]),
   ...[...practical.matchAll(/^\s*id:\s*'([^']+)'/gm)].map(m => m[1]),
   ...[...batchA.matchAll(/^\s*id:\s*'([^']+)'/gm)].map(m => m[1]),
+  ...[...batchB.matchAll(/^\s*id:\s*'([^']+)'/gm)].map(m => m[1]),
 ]);
 const headings = [...doc.matchAll(/^### (idea-[a-z0-9-]+)$/gm)].map(m => m[1]);
 if (headings.length !== 180 || new Set(headings).size !== 180) fail('Markdown index out of sync');
@@ -94,7 +97,7 @@ for (const item of data.ideas) {
     }
   }
 }
-if (styleIds.size !== 24 || patternIds.size !== 24) fail('Existing registry counts changed unexpectedly');
+if (styleIds.size !== 24 || patternIds.size !== 30) fail('Existing registry counts changed unexpectedly');
 for (const [id, source] of Object.entries(data.sourceCatalog)) {
   if (!source.title || !source.publisher || !source.url?.startsWith('https://') || !/^\d{4}-\d{2}-\d{2}$/.test(source.checkedOn) || !source.scope || !source.rights) fail('Invalid source metadata: ' + id);
 }

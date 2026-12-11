@@ -1,5 +1,6 @@
 import { practicalExamples } from './patterns/practical-patterns';
 import { plannedBatchAExamples } from './patterns/planned-batch-a';
+import { plannedBatchBGuides } from './patterns/planned-batch-b-meta';
 
 export interface PatternGuide {
   codeFormat: string;
@@ -12,6 +13,7 @@ export interface PatternGuide {
 
 // Describe the current generated examples, not certified components.
 export const patternGuides: Record<string, PatternGuide> = {
+  ...plannedBatchBGuides,
   ...Object.fromEntries(plannedBatchAExamples.map(example => [example.id, {
     codeFormat: 'HTML + CSS + インラインJS（Tailwind / React版あり）',
     useWhen: example.description,

@@ -37,11 +37,11 @@ const totals = {
   angles: 24,
   poses: 24,
   styles: 24,
-  browse: 24,
+  browse: 30,
   tools: 2,
   collections: 4,
   knowledge: 180,
-  upcoming: 6,
+  upcoming: 0,
   'tools/upcoming': 10,
 };
 for (const [key, n] of Object.entries(totals))

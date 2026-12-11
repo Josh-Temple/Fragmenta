@@ -11,10 +11,12 @@ import { editorialSplitLayout } from './patterns/editorial-split-layout';
 
 import { practicalPatterns } from './patterns/practical-patterns';
 import { plannedBatchAPatterns } from './patterns/planned-batch-a';
+import { plannedBatchBPatterns } from './patterns/planned-batch-b';
 
 const originals: Record<string, PatternDefinition> = {
   ...practicalPatterns,
   ...plannedBatchAPatterns,
+  ...Object.fromEntries(plannedBatchBPatterns.map((p) => [p.id, p])),
   'elastic-button': elasticButton,
   'smart-skeleton': smartSkeleton,
   'glass-tilt': glassTilt,
