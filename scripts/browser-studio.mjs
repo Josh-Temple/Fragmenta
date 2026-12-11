@@ -23,6 +23,7 @@ export async function verifyStudio({ go, js, click, wait, resize }) {
   }
   await go('/search?q=疾走感');
   await wait('!!document.querySelector("#direction a")', 'direction');
+  assert(await js('getComputedStyle(document.querySelector("#direction a")).textDecorationLine.includes("underline")'));
   await click('#direction a');
   await wait('document.querySelector("#pb-output")?.textContent.includes("vintage chrome")', 'finish');
   await click('#save-item');
@@ -43,6 +44,9 @@ export async function verifyStudio({ go, js, click, wait, resize }) {
   assert.equal(await js('document.querySelectorAll("#recent li").length'), 1);
   await click('#remember');
   assert.equal(await js('document.querySelectorAll("#recent li").length'), 0);
+  await go('/p/elastic-button');
+  await click('[data-widget] a[href="/browse"]');
+  await wait('location.pathname==="/browse" && !!document.querySelector(".specimen")', 'back to pattern list');
   await go('/browse');
   await js('window.originalFetch=fetch; window.fetch=async()=>{throw Error("offline")}');
   await click('a[data-cat]:not([data-cat=""])');

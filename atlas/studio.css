@@ -385,3 +385,4 @@
   height: 22px;
   flex-shrink: 0;
 }
+#direction a { text-decoration: underline; }
