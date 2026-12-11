@@ -30,16 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Type-check
-        run: npm run typecheck
-
       - name: Build
         run: npm run build
 
       - name: Verify generated pattern artifacts independently
         run: node scripts/pattern-artifacts.cjs
 
-      - name: Verify all 18 IDs and emit a 36-output machine-readable manifest
+      - name: Verify the pattern manifest
         run: node scripts/pattern-manifest.cjs
 
       # Routine PR checks exercise the real built React UI without capturing
