@@ -36,7 +36,8 @@ const styleIds = new Set([...styleRegistry.matchAll(/"id": "([^"]+)"/g)].map(m =
 const definitions = read('data/definitions.tsx');
 const practical = read('data/patterns/practical-patterns.tsx');
 const batchA = read('data/patterns/planned-batch-a.tsx');
-const batchB = read('data/patterns/planned-batch-b.tsx');
+const batchBSource = read('data/patterns/planned-batch-b.tsx');
+const batchB = batchBSource.slice(batchBSource.indexOf('export const plannedBatchBPatterns'));
 const patternIds = new Set([
   ...[...definitions.matchAll(/^\s*'([^']+)':\s*\w+[, ]*$/gm)].map(m => m[1]),
   ...[...practical.matchAll(/^\s*id:\s*'([^']+)'/gm)].map(m => m[1]),
