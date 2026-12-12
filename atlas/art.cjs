@@ -78,7 +78,7 @@ const breakBlocks = [0, 1, 2, 3, 4, 5]
   .join('');
 
 // 100% pure-abstract 3:2 Swiss-graphic thumbnails (no figurative clip-art remnants).
-const silhouetteBird = 'M76 82 Q104 42 138 68 Q154 56 174 62 Q156 76 150 92 Q122 104 94 96 L72 106 L82 90 Z';
+const heron = require('./heron.json');
 
 const abstractPaths = {
   // 1. Placement & Grid
@@ -238,8 +238,7 @@ const abstractPaths = {
     '"/><rect x="248" y="116" width="34" height="48" fill="' +
     graphite +
     '"/>',
-  'C-025':
-    `<g transform="translate(-60 -39) scale(1.7)"><path d="${silhouetteBird}" fill="${ink}"/><circle cx="152" cy="66" r="2.2" fill="${paper}"/></g>`,
+  'C-025': '<image href="data:image/webp;base64,' + heron + '" width="300" height="200" preserveAspectRatio="xMidYMid meet"/>',
   'C-027':
     '<rect x="20" y="42" width="108" height="116" fill="' +
     mist +
@@ -458,7 +457,7 @@ const abstractGuides = {
   'C-023': 'M56 72h226M270 64l12 8l-12 8',
   // 4. Grouping & Gestalt
   'C-013': 'M34 24h84v140H34ZM184 88h56v76h-56ZM118 94L184 126',
-  'C-025': 'M69.2 100.4 Q116.8 32.4 174.6 76.6 Q201.8 56.2 235.8 66.4 Q205.2 90.2 195 117.4 Q147.4 137.8 99.8 124.2 L62.4 141.2 L79.4 114 Z',
+  'C-025': 'M122.6 57.2 L125.5 44.8 L133.2 38.6 L143 39.5 L148.5 43.8 L175.3 49.8 L147 49.8 L134.5 52.2 L132.2 57.2',
   'C-027': 'M20 42h108v116H20ZM172 42h108v116H172Z',
   'C-028': 'M24 64h252M92 24v142M208 24v142',
   'C-029': 'M146 100a52 52 0 1 0 104 0a52 52 0 1 0-104 0',
@@ -637,11 +636,10 @@ const woodblockExamples = {
       '<line x1="154" y1="100" x2="168" y2="112" stroke-width="1.4"/>',
   },
   'C-025': {
-    src: '/art/composition/woodblock/C-025.jpg',
-    caption: '明るい和紙の地に対して真っ黒な鷺のシルエットと朱の太陽を一切の背景ノイズなしで分離し、一瞬で外形を読ませる。',
-    overlay:
-      '<rect x="58" y="22" width="132" height="156" stroke-width="1.3" stroke-dasharray="4 3"/>' +
-      '<circle cx="162" cy="46" r="24" stroke-width="1.4"/>',
+    src: '/art/composition/C-025.svg',
+    alt: '淡い空に立つ黒い鷺。長いくちばしが朱色の太陽に重なる。',
+    caption: '朱色の太陽に重なる、くちばしの先に注目してください。下の拡大図で、太陽だけを黒にするとどう見えるでしょうか。',
+    overlay: '<path d="M133 39 L143 39.5 L148.5 43.8 L175.3 49.8 L147 49.8 L134.5 52.2" stroke-width="1.2" stroke-dasharray="3 2"/>',
   },
   'C-027': {
     src: '/art/composition/woodblock/C-027.jpg',

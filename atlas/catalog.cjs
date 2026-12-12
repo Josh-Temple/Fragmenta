@@ -145,7 +145,7 @@ for (const p of poseGuides) {
       ...p,
       ...background(p.id),
       aiBrief: poseBrief(p),
-      rights: 'Fragmenta独自の幾何模式図・AIプロンプト語彙（MIT準拠）。利用条件は /licenses を参照。',
+      rights: '人体図はMannequin.jsで作成した静止画です。プログラム本体のGPLと生成画像の利用条件は異なります。利用条件は /licenses を参照。',
     },
   });
 }

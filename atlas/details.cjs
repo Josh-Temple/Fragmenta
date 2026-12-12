@@ -189,8 +189,8 @@ function composition(item) {
     d = item.data.discovery;
   const compList = items.filter((x) => x.section === 'composition'),
     compIdx = compList.indexOf(item);
-  const a = '配置例',
-    b = '対照例';
+  const a = g.id === 'C-025' ? '朱色の円' : '配置例',
+    b = g.id === 'C-025' ? '黒い円' : '対照例';
   const wb = woodblockExamples[g.id];
   const woodblockStage = wb
     ? '<div class="woodblock-stage" data-woodblock="' +
@@ -198,8 +198,8 @@ function composition(item) {
       '"><div class="woodblock-head"><span class="woodblock-kicker"><i class="wb-dot" aria-hidden="true"></i>実戦作例（版画調）＋ <span lang="en">X-RAY</span> 構造線</span><button class="action xray-btn" type="button" data-wb-xray aria-pressed="false"><span lang="en">X-RAY</span> 強調</button></div><div class="woodblock-frame"><div class="woodblock-scaler"><img src="' +
       e(wb.src) +
       '" alt="' +
-      e(g.titleJa) +
-      'の版画調実戦作例" width="954" height="640"><svg class="woodblock-overlay" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="var(--cobalt)">' +
+      e(wb.alt || g.titleJa + 'の版画調実戦作例') +
+      '" width="954" height="640"><svg class="woodblock-overlay" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="var(--cobalt)">' +
       wb.overlay +
       '</g></svg></div></div><p class="woodblock-caption"><strong>作例のポイント</strong>' +
       e(wb.caption) +
@@ -207,9 +207,9 @@ function composition(item) {
     : '';
   const isSpecial = false;
   const toolbar =
-    '<div class="diagram-bar"><span class="diagram-caption">比較模式図（左：' +
+    '<div class="diagram-bar"><span class="diagram-caption">比較模式図（' +
     a +
-    ' ／ 右：' +
+    ' ／ ' +
     b +
     '）' +
     (g.changed ? '　<span class="changed-chip">変えた1要素：' + e(g.changed) + '</span>' : '') +
@@ -590,15 +590,15 @@ function pose(item) {
   const a = 'ポーズ例',
     b = '対照例';
   const toolbar =
-    '<div class="diagram-bar"><span class="diagram-caption">1変数比較図（左：' +
+    '<div class="diagram-bar"><span class="diagram-caption">ポーズ比較（' +
     a +
-    ' ／ 右：' +
+    ' ／ ' +
     b +
-    '）　<span class="changed-chip">変えた1要素：' +
+    '）　<span class="changed-chip">見比べる点：' +
     e(g.changed) +
     '</span></span><div class="diagram-tools">' +
     '<div class="seg-group" role="group" aria-label="比較表示モード"><button type="button" data-compare-mode="side" aria-pressed="true">並列</button><button type="button" data-compare-mode="toggle" aria-pressed="false">切替</button><button type="button" data-compare-mode="slider" aria-pressed="false">スライダー</button></div>' +
-    '<button class="action xray-btn" type="button" data-thirds-toggle aria-pressed="false"><span lang="en">X-RAY</span> 軸・重心を強調</button></div></div>' +
+    '<button class="action xray-btn" type="button" data-thirds-toggle aria-pressed="false"><span lang="en">X-RAY</span> 肩・腰と体軸を強調</button></div></div>' +
     '<div class="compare-subbar" data-compare-subbar hidden><div class="seg-group" data-toggle-controls role="group" aria-label="表示する例の切替"><button type="button" data-variant-btn="example" aria-pressed="true">' +
     a +
     'を見る</button><button type="button" data-variant-btn="comparison" aria-pressed="false">' +
@@ -693,7 +693,7 @@ function pose(item) {
     block(
       'sources',
       '出典・権利と検証状況',
-      para('ポーズ・所作図鑑は編集下書きです。図解とプロンプト語彙はFragmenta独自設計（MIT準拠）です。') +
+      link('https://boytchev.github.io/mannequin.js/docs/licence.html', 'Mannequin.js の利用条件（英語）') +
         sources(item.data) +
         para(item.data.rights) +
         '<div class="source-meta-links">' +

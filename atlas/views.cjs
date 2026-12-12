@@ -51,7 +51,7 @@ function home() {
   const groups = [
     ['composition', '36件 · 比較模式図72点 ＋ 作例36点', 'draft'],
     ['angles', '24件 · 比較図とプロンプト', 'draft'],
-    ['poses', '24件 · アクションライン ＋ AI英語・動画語彙', 'draft'],
+    ['poses', '24組の3Dポーズ比較 · AI英語・動画語彙', 'draft'],
     ['styles', '24系統 · 比較と配合', 'live'],
     ['browse', items.filter(i=>i.section==='browse').length+'実演 · 動作とコード', 'live'],
   ];
