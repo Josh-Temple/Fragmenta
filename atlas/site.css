@@ -2509,3 +2509,10 @@ dialog input {
     flex: 1 1 auto;
   }
 }
+
+/* Keep the silhouette test and the rendered figures unobstructed until X-RAY is enabled. */
+.pair[data-thirds="C-025"]:not(.accent-guides) .composition-guides,
+.pair[data-thirds^="P-"]:not(.accent-guides) .composition-guides,
+.woodblock-stage[data-woodblock="C-025"]:not(.accent-guides) .woodblock-overlay {
+  opacity: 0;
+}

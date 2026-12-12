@@ -17,25 +17,20 @@ module.exports = {
       '背景の模様が細かくコントラストが高いため、地が前に出て図と競合する',
       '図の面積が広すぎて、どちらが背景か逆転して見える',
     ],
-    example: '明るい無地の背景（地）の上に、暗いシルエットの鳥（図）を高い明暗差で置いた。',
-    contrast: '同じ鳥の形・同じ大きさのまま、背景と鳥の明暗差を小さくして背景に細かい縞を重ねた。',
-    changed: '図と地の明暗差・背景の単純さ（高対比・無地 → 低対比・縞模様）',
-    comparisonPoint: '左図は鳥の形が瞬時に「図」として手前に浮く。右図は同じ輪郭でも背景の縞と近い明度に溶け込み、鳥の形を取り出すのに時間がかかる。',
-    aiInstruction: '明るい無地の背景に、高いコントラストの濃いシルエットで主題を一つ置く。背景には模様や強い明暗差を入れず、図と地を明快に分ける。',
+    example: '朱色の円の中まで、黒いくちばしの先をたどれます。',
+    contrast: '円も黒にすると、頭と円がつながり、くちばしの先が見えなくなります。',
+    changed: 'くちばしの後ろにある円の色（朱色と黒）',
+    comparisonPoint: '首からくちばしの先まで、輪郭を目で追ってください。鳥の形と位置は同じです。背景を変えた部分だけ、境界が消えます。構造線を強調すると、隠れた輪郭を確認できます。',
+    aiInstruction: '淡い空を背景に、長い首の鷺を黒いシルエットで描く。くちばしの後ろに朱色の太陽を置き、先端まで輪郭が読めるようにする。',
     figure() {
-      const birdShape = (fill) => L.path('M76 82 Q104 42 138 68 Q154 56 174 62 Q156 76 150 92 Q122 104 94 96 L72 106 L82 90 Z', fill);
-      const scene = (weak) => [
-        weak ? Array.from({ length: 12 }, (_, i) => L.rect(0, i * 13, W, 6, C.sand)) : null,
-        birdShape(weak ? C.stone : C.ink),
-        L.circle(152, 66, 2.2, C.paper),
-      ];
+      // Close-up of the same contour. Only the disc fill varies.
+      const bird = 'M53 147 L65 116 L58 96 L34 83 L23 54 L32 22 L57 5 L86 8 L101 19 L188 38 L97 38 L61 44 L55 56 L60 68 L83 80 L96 114 L91 147 Z';
+      const scene = (color) => [L.circle(151, 54, 53, color), L.path(bird, C.ink)];
+      const contour = [g.path('M86 8 L101 19 L188 38 L97 38 L61 44')];
       return {
-        example: scene(false),
-        comparison: scene(true),
-        guides: {
-          example: [g.label(18, 22, '地（背景）'), g.label(108, 122, '図（主題）')],
-          comparison: [g.label(18, 22, '図と地が競合')],
-        },
+        example: scene(C.red),
+        comparison: scene(C.ink),
+        guides: { example: contour, comparison: contour },
       };
     },
   },

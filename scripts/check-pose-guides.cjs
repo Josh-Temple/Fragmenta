@@ -27,6 +27,13 @@ for (const cat of source.categories) {
 }
 
 for (const g of source.guides) {
+  const pair = require('../atlas/pose-plates/' + g.id + '.json');
+  assert(pair.example.src !== pair.comparison.src, 'identical poses: ' + g.id);
+  for (const [variant, plate] of Object.entries(pair)) {
+    const bytes = Buffer.from(plate.src, 'base64');
+    assert(bytes.toString('ascii', 8, 12) === 'WEBP' && bytes.readUInt32LE(4) + 8 === bytes.length, 'invalid WebP: ' + g.id);
+    assert(/^M[MLH0-9 ,.-]+$/.test(plate.guide) && poseArt(g, variant).includes(plate.src), 'invalid plate: ' + g.id);
+  }
   assert(cats.has(g.categoryId), 'unknown category: ' + g.id);
   assert(typeof g.titleJa === 'string' && g.titleJa.length >= 3, 'missing titleJa: ' + g.id);
   assert(typeof g.titleEn === 'string' && g.titleEn.length >= 3, 'missing titleEn: ' + g.id);
