@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "Fragmenta NEXT Phase 2 Pilot (4 high-impact UI Patterns v2)",
+  "patterns": [
+    {
+      "id": "modal-dialog-drawer",
+      "version": "2.0.0",
+      "audit": {
+        "deterministic": [
+          {
+            "rule_id": "a11y-dialog-semantics",
+            "severity": "error",
+            "source": "bad_good_diff",
+            "check": "source_must_match",
+            "pattern": "<dialog\\b|role=[\"']dialog[\"']",
+            "fix_hint": "Use native <dialog> or add role=\"dialog\" with aria-modal=\"true\"."
+          },
+          {
+            "rule_id": "a11y-dialog-label",
+            "severity": "error",
+            "source": "wcag_name_role_value",
+            "check": "source_must_match",
+            "pattern": "aria-labelledby=|aria-label=",
+            "fix_hint": "Provide an accessible dialog title using aria-labelledby or aria-label."
+          },
+          {
+            "rule_id": "mobile-360-no-fixed-width",
+            "severity": "error",
+            "source": "360px_durability",
+            "check": "source_must_not_match",
+            "pattern": "(?<![a-z0-9:-])w-\\[(?:3[6-9]\\d|[4-9]\\d{2}|\\d{4,})px\\]|(?<!max-)width:\\s*(?:3[6-9]\\d|[4-9]\\d{2}|\\d{4,})px",
+            "fix_hint": "Replace fixed width >= 360px with w-full max-w-[...] plus viewport padding."
+          },
+          {
+            "rule_id": "keyboard-focus-visible",
+            "severity": "warn",
+            "source": "wcag_keyboard",
+            "check": "tag_attr_combo",
+            "if_tag_matches": "\\boutline-none\\b",
+            "then_tag_must_match": "focus-visible:(?:ring|outline)",
+            "fix_hint": "Never strip focus outline without providing focus-visible:ring or focus-visible:outline."
+          }
+        ],
+        "semantic_rubric": [
+          "Escape key and backdrop click both dismiss the modal and restore focus to the trigger element.",
+          "Tab and Shift+Tab focus stay trapped inside the open dialog.",
+          "Primary action uses at most one accent color; destructive action is visually separated."
+        ]
+      },
+      "fixtures": {
+        "good": [
+          {
+            "name": "responsive-accessible-dialog",
+            "code": "<div role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlg-title\" className=\"w-full max-w-[480px] p-6\">\n  <h2 id=\"dlg-title\">Confirm</h2>\n  <button className=\"focus-visible:ring-2 outline-none\">Close</button>\n</div>"
+          },
+          {
+            "name": "desktop-breakpoint-width-and-comment-ignored",
+            "code": "// w-[600px] old layout\n<dialog aria-label=\"Settings\" className=\"w-full md:w-[520px]\">\n  <button>Done</button>\n</dialog>"
+          }
+        ],
+        "bad": [
+          {
+            "name": "missing-dialog-role-and-fixed-width",
+            "code": "<div className=\"w-[480px] bg-white p-6\">\n  <h2>Confirm</h2>\n  <button className=\"outline-none\">Close</button>\n</div>",
+            "expect_rules": ["a11y-dialog-semantics", "a11y-dialog-label", "mobile-360-no-fixed-width", "keyboard-focus-visible"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "command-palette",
+      "version": "2.0.0",
+      "audit": {
+        "deterministic": [
+          {
+            "rule_id": "a11y-combobox-or-listbox",
+            "severity": "error",
+            "source": "wcag_name_role_value",
+            "check": "source_must_match",
+            "pattern": "role=[\"'](?:combobox|listbox)[\"']",
+            "fix_hint": "Use role=\"combobox\" on the search input and role=\"listbox\" on the results list."
+          },
+          {
+            "rule_id": "mobile-360-no-fixed-width",
+            "severity": "error",
+            "source": "360px_durability",
+            "check": "source_must_not_match",
+            "pattern": "(?<![a-z0-9:-])w-\\[(?:3[6-9]\\d|[4-9]\\d{2}|\\d{4,})px\\]|(?<!max-)width:\\s*(?:3[6-9]\\d|[4-9]\\d{2}|\\d{4,})px",
+            "fix_hint": "Use w-full max-w-xl with horizontal margin instead of fixed >=360px width."
+          },
+          {
+            "rule_id": "keyboard-navigation-hooks",
+            "severity": "warn",
+            "source": "wcag_keyboard",
+            "check": "source_must_match",
+            "pattern": "ArrowDown|ArrowUp|aria-activedescendant",
+            "fix_hint": "Support ArrowUp/ArrowDown navigation and sync aria-activedescendant."
+          }
+        ],
+        "semantic_rubric": [
+          "Cmd/Ctrl+K toggles the palette and focuses the search input immediately.",
+          "Enter executes the highlighted command; Escape closes and restores prior focus."
+        ]
+      },
+      "fixtures": {
+        "good": [
+          {
+            "name": "accessible-command-palette",
+            "code": "<div role=\"dialog\" aria-label=\"Command palette\" className=\"w-full max-w-lg\">\n  <input role=\"combobox\" aria-expanded=\"true\" aria-activedescendant=\"cmd-1\" />\n  <ul role=\"listbox\"><li id=\"cmd-1\" role=\"option\">Open File</li></ul>\n</div>"
+          }
+        ],
+        "bad": [
+          {
+            "name": "div-soup-palette",
+            "code": "<div className=\"w-[640px]\"><input placeholder=\"Search...\" /><div>Open File</div></div>",
+            "expect_rules": ["a11y-combobox-or-listbox", "mobile-360-no-fixed-width", "keyboard-navigation-hooks"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tabs-segmented-control",
+      "version": "2.0.0",
+      "audit": {
+        "deterministic": [
+          {
+            "rule_id": "a11y-tablist-role",
+            "severity": "error",
+            "source": "wcag_name_role_value",
+            "check": "source_must_match",
+            "pattern": "role=[\"']tablist[\"']",
+            "fix_hint": "Wrap tab triggers in a container with role=\"tablist\"."
+          },
+          {
+            "rule_id": "a11y-tab-selected-state",
+            "severity": "error",
+            "source": "wcag_name_role_value",
+            "check": "tag_attr_combo",
+            "if_tag_matches": "role=[\"']tab[\"']",
+            "then_tag_must_match": "aria-selected=",
+            "fix_hint": "Every element with role=\"tab\" must declare aria-selected."
+          },
+          {
+            "rule_id": "mobile-360-tab-overflow",
+            "severity": "warn",
+            "source": "360px_durability",
+            "check": "source_must_match",
+            "pattern": "overflow-x-auto|flex-wrap|\\bgrid\\b|overflow-x:\\s*auto",
+            "fix_hint": "Prevent 360px horizontal overflow using overflow-x-auto, flex-wrap, or responsive grid."
+          }
+        ],
+        "semantic_rubric": [
+          "Left/Right arrow keys move focus between tabs while Tab key moves into the active tabpanel.",
+          "Active tab links to its panel via aria-controls and aria-labelledby."
+        ]
+      },
+      "fixtures": {
+        "good": [
+          {
+            "name": "accessible-scrollable-tabs",
+            "code": "<div role=\"tablist\" className=\"flex overflow-x-auto\">\n  <button role=\"tab\" aria-selected=\"true\">Overview</button>\n  <button role=\"tab\" aria-selected=\"false\">Specs</button>\n</div>"
+          }
+        ],
+        "bad": [
+          {
+            "name": "missing-aria-selected-and-overflow",
+            "code": "<div className=\"flex\">\n  <button role=\"tab\">Overview</button>\n</div>",
+            "expect_rules": ["a11y-tablist-role", "a11y-tab-selected-state", "mobile-360-tab-overflow"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "file-upload-dropzone",
+      "version": "2.0.0",
+      "audit": {
+        "deterministic": [
+          {
+            "rule_id": "a11y-native-file-input",
+            "severity": "error",
+            "source": "bad_good_diff",
+            "check": "source_must_match",
+            "pattern": "<input[^>]*type=[\"']file[\"']",
+            "fix_hint": "Always include a real <input type=\"file\"> so keyboard and touch users can pick files without drag-and-drop."
+          },
+          {
+            "rule_id": "a11y-file-input-label",
+            "severity": "error",
+            "source": "wcag_name_role_value",
+            "check": "source_must_match",
+            "pattern": "<label\\b|aria-label=|aria-labelledby=",
+            "fix_hint": "Associate the file input with a visible <label> or accessible aria-label."
+          },
+          {
+            "rule_id": "mobile-360-no-fixed-width",
+            "severity": "error",
+            "source": "360px_durability",
+            "check": "source_must_not_match",
+            "pattern": "(?<![a-z0-9:-])w-\\[(?:3[6-9]\\d|[4-9]\\d{2}|\\d{4,})px\\]|(?<!max-)width:\\s*(?:3[6-9]\\d|[4-9]\\d{2}|\\d{4,})px",
+            "fix_hint": "Use w-full max-w-[...] so the dropzone fits 360px viewports cleanly."
+          }
+        ],
+        "semantic_rubric": [
+          "Dropzone shows clear drag-over visual feedback and announces selected file names or validation errors via aria-live.",
+          "File type/size limits are displayed before selection, not only after an error."
+        ]
+      },
+      "fixtures": {
+        "good": [
+          {
+            "name": "accessible-dropzone",
+            "code": "<label className=\"block w-full max-w-md border-dashed p-6\">\n  <span>Upload PNG or PDF</span>\n  <input type=\"file\" className=\"sr-only\" />\n</label>"
+          }
+        ],
+        "bad": [
+          {
+            "name": "drop-only-div-fixed-width",
+            "code": "<div onDrop={handleDrop} className=\"w-[420px] border-dashed p-6\">Drop files here</div>",
+            "expect_rules": ["a11y-native-file-input", "a11y-file-input-label", "mobile-360-no-fixed-width"]
+          }
+        ]
+      }
+    }
+  ]
+}
