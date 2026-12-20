@@ -231,6 +231,7 @@ function renderAgentLlmsSection(catalog) {
     '- Individual Pure Markdown Spec: /p/{id}.md',
     '- Individual Multi-Format JSON + Audit Rules: /api/v1/fragments/{id}.json',
     '- Portable Agent Skill: /skills/fragmenta-next/SKILL.md',
+    '- Remote MCP (Streamable HTTP): /mcp',
     '',
     ...section('UI Patterns (v2)', byKind('ui-pattern')),
     ...section('Design Styles (v2)', byKind('design-style')),
@@ -322,6 +323,10 @@ export function emitAll({ repoRoot, outDir, skillDir, jsonOnly }) {
   writeFile(path.join(targetSkillDir, 'references/catalog.json'), JSON.stringify({ schemaVersion: 1, items: catalog }, null, 2) + '\n');
   writeFile(path.join(targetSkillDir, 'references/audit-rules.json'), JSON.stringify(auditBundle, null, 2) + '\n');
 
+  const auditCoreSrc = path.join(repoRoot, 'scripts/audit-core.mjs');
+  if (fs.existsSync(auditCoreSrc)) {
+    writeFile(path.join(targetSkillDir, 'scripts/audit-core.mjs'), fs.readFileSync(auditCoreSrc, 'utf8'));
+  }
   const auditEngineSrc = path.join(repoRoot, 'scripts/audit-engine.mjs');
   if (fs.existsSync(auditEngineSrc)) {
     writeFile(path.join(targetSkillDir, 'scripts/audit.mjs'), fs.readFileSync(auditEngineSrc, 'utf8'));
