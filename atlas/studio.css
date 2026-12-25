@@ -31,7 +31,7 @@
 }
 #direction p,
 #pb-fit:not(:empty) {
-  border-left: 3px solid var(--cobalt);
+  border: 1px solid var(--rule-strong);
   padding: 0.6rem 1rem;
   margin: 1rem 0;
   background: var(--surface);

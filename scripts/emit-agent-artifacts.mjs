@@ -144,9 +144,25 @@ function loadCanonicalSources(repoRoot, jsonOnly) {
     ...normalizeAtlas(poses.guides ?? poses.poses ?? poses.items, 'pose-gesture', 'pose-'),
   ];
 
+  const emittedIds = new Set([...uiPatterns, ...designStyles, ...atlasItems].map((x) => x.id));
+  const auditPacks = (auditBundle.patterns ?? [])
+    .filter((p) => !emittedIds.has(p.id) && p.audit)
+    .map((p) => ({
+      id: p.id,
+      kind: 'audit-pack',
+      title: p.title ?? p.id,
+      summary: p.summary ?? '',
+      category: p.category ?? 'audit-pack',
+      tags: p.tags ?? ['audit'],
+      license: 'MIT',
+      prompt: '',
+      brief: '',
+      audit: p.audit,
+    }));
+
   return {
     auditBundle,
-    fragments: [...uiPatterns, ...designStyles, ...atlasItems],
+    fragments: [...uiPatterns, ...designStyles, ...atlasItems, ...auditPacks],
   };
 }
 
@@ -234,6 +250,7 @@ function renderAgentLlmsSection(catalog) {
     '- Remote MCP (Streamable HTTP): /mcp',
     '',
     ...section('UI Patterns (v2)', byKind('ui-pattern')),
+    ...section('Cross-Cutting Audit Packs', byKind('audit-pack')),
     ...section('Design Styles (v2)', byKind('design-style')),
     ...section('Composition, Camera & Pose Atlas', [
       ...byKind('composition'),

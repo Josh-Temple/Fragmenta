@@ -176,13 +176,13 @@ function listing(section, page = 1) {
       : '';
   const statusStatement =
     section === 'composition'
-      ? '<p class="catalog-note">1要素を変えた比較設計図と版画調の実戦作例で、視線の流れと空間の力学を確かめる構図図鑑。</p>'
+      ? '<p class="catalog-note">1変数比較図と作例で視線の流れを学ぶ構図図鑑（36件）。</p>'
       : section === 'angles'
-        ? '<p class="catalog-note">ショットサイズ・垂直アングル・水平位置・レンズ特性の全24項目を、比較図と静止画・動画用のプロンプトで紹介します。</p>'
+        ? '<p class="catalog-note">ショット・角度・レンズの24項目を比較図とAI語彙で収録。</p>'
         : section === 'poses'
-          ? '<p class="catalog-note">立ち姿と重心・体の向きとシルエット・動勢とアクション・手と視線の全24項目を、アクションラインX-RAYとAI英語／動画プロンプト語彙で体系化した図鑑。</p>'
+          ? '<p class="catalog-note">重心・動勢・所作の24項目をX-RAYとAI語彙で収録。</p>'
       : section === 'knowledge'
-        ? '<p class="catalog-note">15分類・180件の編集下書き。各項目に実例と確認事項があります。● は公開中の作例へのリンクを示します。</p>'
+        ? '<p class="catalog-note">15分類・180件の編集下書き（● は公開作例あり）。</p>'
         : section === 'tools'
           ? '<p class="catalog-note">公開中の実用ワークベンチ2件（● 検証済・公開中）と、共通フレームで拡張予定の企画10件（○ 企画段階）です。</p>'
           : '';
