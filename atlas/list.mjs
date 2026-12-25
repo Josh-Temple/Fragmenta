@@ -9,6 +9,7 @@ const synonyms = [
   ['読み込み', 'ローディング', 'loading', 'skeleton'],
   ['動き', 'アニメーション', 'モーション', 'animation'],
 ];
+const isExceptionStatus = (status) => status === 'draft' || status === 'proposal';
 export const pageSize = 24;
 export const pageSizeFor = (section) => (section === 'composition' || section === 'browse' ? 36 : pageSize);
 const norm = (s) =>
@@ -71,7 +72,7 @@ export function card(item, index, params = new URLSearchParams()) {
     '</span><span class="caption"><span class="caption-title">' +
     e(item.title) +
     '</span>' +
-    (item.section === 'composition' ? '' : mark(item.status, false)) +
+    (isExceptionStatus(item.status) ? mark(item.status, false) : '') +
     '</span></a>'
   );
 }
@@ -118,7 +119,7 @@ export function results(rows, section, p, params, visual) {
                   r.linkedCount +
                   '</span>'
                 : '') +
-              mark(r.status) +
+              (isExceptionStatus(r.status) ? mark(r.status) : '') +
               '</span></a></li>',
           )
           .join('') +

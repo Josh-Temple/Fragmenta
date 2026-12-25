@@ -62,7 +62,12 @@
           {
             "name": "missing-dialog-role-and-fixed-width",
             "code": "<div className=\"w-[480px] bg-white p-6\">\n  <h2>Confirm</h2>\n  <button className=\"outline-none\">Close</button>\n</div>",
-            "expect_rules": ["a11y-dialog-semantics", "a11y-dialog-label", "mobile-360-no-fixed-width", "keyboard-focus-visible"]
+            "expect_rules": [
+              "a11y-dialog-semantics",
+              "a11y-dialog-label",
+              "mobile-360-no-fixed-width",
+              "keyboard-focus-visible"
+            ]
           }
         ]
       }
@@ -113,7 +118,11 @@
           {
             "name": "div-soup-palette",
             "code": "<div className=\"w-[640px]\"><input placeholder=\"Search...\" /><div>Open File</div></div>",
-            "expect_rules": ["a11y-combobox-or-listbox", "mobile-360-no-fixed-width", "keyboard-navigation-hooks"]
+            "expect_rules": [
+              "a11y-combobox-or-listbox",
+              "mobile-360-no-fixed-width",
+              "keyboard-navigation-hooks"
+            ]
           }
         ]
       }
@@ -165,7 +174,11 @@
           {
             "name": "missing-aria-selected-and-overflow",
             "code": "<div className=\"flex\">\n  <button role=\"tab\">Overview</button>\n</div>",
-            "expect_rules": ["a11y-tablist-role", "a11y-tab-selected-state", "mobile-360-tab-overflow"]
+            "expect_rules": [
+              "a11y-tablist-role",
+              "a11y-tab-selected-state",
+              "mobile-360-tab-overflow"
+            ]
           }
         ]
       }
@@ -216,7 +229,112 @@
           {
             "name": "drop-only-div-fixed-width",
             "code": "<div onDrop={handleDrop} className=\"w-[420px] border-dashed p-6\">Drop files here</div>",
-            "expect_rules": ["a11y-native-file-input", "a11y-file-input-label", "mobile-360-no-fixed-width"]
+            "expect_rules": [
+              "a11y-native-file-input",
+              "a11y-file-input-label",
+              "mobile-360-no-fixed-width"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "anti-slop-ui",
+      "version": "1.0.0",
+      "title": "Anti-Slop UI Audit Pack (10 Principles)",
+      "summary": "Cross-cutting UI quality audit pack to eliminate AI-generated slop patterns (colored left borders, nested modals, greeting fluff, normal-state badges, image CLS, tiny View links, and redundant copy).",
+      "category": "ui-hygiene",
+      "tags": [
+        "anti-slop",
+        "unslop",
+        "ui-review",
+        "cls",
+        "accessibility",
+        "copywriting"
+      ],
+      "audit": {
+        "deterministic": [
+          {
+            "rule_id": "unslop-no-colored-left-border",
+            "severity": "warn",
+            "source": "unslop_part1_#1",
+            "check": "source_must_not_match",
+            "pattern": "\\bborder-l-[248]\\b[^\"']*\\bborder-(?:blue|red|green|amber|yellow|purple|indigo|pink|emerald|rose|violet|cyan|sky|teal|orange)-|border-left:\\s*[2-9]px\\s+solid\\s+(?!var\\(--rule|transparent|currentColor)",
+            "fix_hint": "Remove decorative colored left accent borders from list/card items; rely on clean spacing and typography instead."
+          },
+          {
+            "rule_id": "unslop-no-nested-modal",
+            "severity": "error",
+            "source": "unslop_part1_#3",
+            "check": "source_must_not_match",
+            "pattern": "<dialog\\b[\\s\\S]*<dialog\\b|role=[\"']dialog[\"'][\\s\\S]*role=[\"']dialog[\"']",
+            "fix_hint": "Never nest modals inside modals. Replace secondary dialogs with inline controls, autocomplete dropdowns, or dedicated pages."
+          },
+          {
+            "rule_id": "unslop-no-greeting-fluff",
+            "severity": "warn",
+            "source": "unslop_part1_#5",
+            "check": "source_must_not_match",
+            "flags": "mi",
+            "pattern": "Welcome back,\\s*\\w+|Here is what(?:'s| is) happening today",
+            "fix_hint": "Delete generic greeting fluff from utility/dashboard headers and surface primary data immediately."
+          },
+          {
+            "rule_id": "unslop-no-normal-state-badge",
+            "severity": "warn",
+            "source": "unslop_part1_#6",
+            "check": "source_must_not_match",
+            "flags": "mi",
+            "pattern": "<span\\b[^>]*rounded-full[^>]*>\\s*(?:On time|Delivered|Active|Normal|Completed|OK|検証済)\\s*<\\/span>",
+            "fix_hint": "Reserve badges strictly for exceptions requiring attention (e.g., Delayed, Failed, Draft). Drop badges on normal/completed rows."
+          },
+          {
+            "rule_id": "unslop-no-layout-shift-img",
+            "severity": "error",
+            "source": "unslop_part1_#7",
+            "check": "tag_attr_combo",
+            "if_tag_matches": "^<img\\b",
+            "then_tag_must_match": "(?:\\bwidth=|\\baspect-|\\bsize-)",
+            "fix_hint": "Reserve image space upfront using explicit width/height attributes or CSS aspect-* classes to prevent Cumulative Layout Shift (CLS)."
+          },
+          {
+            "rule_id": "unslop-full-row-clickable",
+            "severity": "warn",
+            "source": "unslop_part1_#8",
+            "check": "source_must_not_match",
+            "flags": "mi",
+            "pattern": "<a\\b[^>]*>\\s*(?:View|Details|Open|詳細|見る)\\s*<\\/a>",
+            "fix_hint": "Make the entire list row clickable (e.g., wrapping anchor or stretched link with subtle chevron) instead of a tiny 'View' link."
+          }
+        ],
+        "semantic_rubric": [
+          "#2 Delete extra text: Remove self-evident helper sentences beneath headings, inputs, and primary buttons.",
+          "#4 Write plain copy: Replace witty or marketing-style labels with direct functional nouns and verbs (e.g., 'Files', 'Upload files', 'Storage').",
+          "#5 Critique it, then delete more: Run a second deletion pass to remove decorative KPI cards, redundant filter tabs, and low-value metadata lines.",
+          "#6 Badges are for exceptions: Visually highlight only abnormal or actionable states; keep normal states plain.",
+          "#9 Study real apps: Align checkout totals, primary CTAs, and form structure with established real-world mental models.",
+          "#10 Use one skeleton: Standardize on a single simple skeleton loader pattern instead of cycling multiple mismatched skeleton shapes."
+        ]
+      },
+      "fixtures": {
+        "good": [
+          {
+            "name": "clean-clickable-list-with-exception-badge-and-reserved-img",
+            "code": "<section>\n  <h2>Shipments</h2>\n  <ul>\n    <li>\n      <a href=\"/shipments/1\" className=\"flex items-center justify-between p-4 hover:bg-neutral-50\">\n        <img src=\"/thumb.jpg\" width=\"80\" height=\"60\" alt=\"\" />\n        <span>Antwerp to Bergen</span>\n        <span className=\"rounded-full bg-red-100 px-2 py-0.5 text-red-700\">Delayed</span>\n      </a>\n    </li>\n  </ul>\n</section>"
+          }
+        ],
+        "bad": [
+          {
+            "name": "slop-ui-all-6-deterministic-violations",
+            "code": "<div className=\"border-l-4 border-blue-500 p-4\">\n  <p>Welcome back, Sam. Here is what is happening today.</p>\n  <img src=\"/room.jpg\" alt=\"Room\" />\n  <span className=\"rounded-full bg-green-100 px-2\">On time</span>\n  <a href=\"/patients/1\">View</a>\n  <dialog open><dialog open>Nested</dialog></dialog>\n</div>",
+            "expect_rules": [
+              "unslop-no-colored-left-border",
+              "unslop-no-nested-modal",
+              "unslop-no-greeting-fluff",
+              "unslop-no-normal-state-badge",
+              "unslop-no-layout-shift-img",
+              "unslop-full-row-clickable"
+            ]
           }
         ]
       }
